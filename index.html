@@ -58,7 +58,7 @@
       --olive-bronze: #6b5b3e;
 
       /* Hero Variant Grounds */
-      --ground-open: #f2e9d8;
+      --ground-open: #f5efe1;
       --ground-lotus: #e1e9ed;
       --ground-seaglass: #dce7e0;
       --ground-citrus: #40121c;
@@ -116,7 +116,7 @@
       outline-offset: 3px;
     }
 
-    /* Fixed Top Bar (Reel Choreography: tiny wordmark centered, two tiny links at edges) */
+    /* Fixed Top Bar — v7 reference layout: wordmark left, subtitle center, three outlined icon buttons right */
     .top-bar {
       position: fixed;
       top: 0;
@@ -126,11 +126,17 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 16px 20px;
+      gap: 12px;
+      padding: 16px 24px;
       pointer-events: none;
       color: var(--ink);
       background-color: transparent;
-      transition: background-color 280ms var(--ease-editorial);
+      border-bottom: 1px solid transparent;
+      transition: background-color 280ms var(--ease-editorial), border-color 280ms var(--ease-editorial), color 280ms var(--ease-editorial);
+    }
+
+    .top-bar.is-state-0 {
+      border-bottom-color: rgba(22, 17, 11, 0.14);
     }
 
     .top-bar.is-scrolled {
@@ -147,30 +153,63 @@
       background-color: rgba(44, 10, 18, 0.94);
     }
 
-    .top-bar__link,
-    .top-bar__wordmark {
+    .top-bar__wordmark,
+    .top-bar__icon-btn {
       pointer-events: auto;
       text-decoration: none;
-      transition: opacity 240ms var(--ease-editorial);
-    }
-
-    .top-bar__link {
-      font-size: 12px;
-      font-weight: 500;
-      letter-spacing: 0.04em;
-      opacity: 0.78;
-      padding: 4px 2px;
-    }
-
-    .top-bar__link:hover {
-      opacity: 1;
     }
 
     .top-bar__wordmark {
       font-family: var(--font-serif);
       font-weight: 400;
       font-size: 17px;
-      letter-spacing: -0.01em;
+      letter-spacing: 0.06em;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: opacity 240ms var(--ease-editorial);
+    }
+
+    .top-bar__wordmark:hover {
+      opacity: 0.78;
+    }
+
+    .top-bar__center {
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+      text-align: center;
+      opacity: 0.88;
+    }
+
+    .top-bar__actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .top-bar__icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      border: 1.5px solid currentColor;
+      background: transparent;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      padding: 0;
+      transition: background-color 220ms var(--ease-editorial), transform 220ms var(--ease-editorial);
+    }
+
+    .top-bar__icon-btn:hover {
+      background-color: rgba(22, 17, 11, 0.06);
+      transform: translateY(-1px);
+    }
+
+    .top-bar.is-dark .top-bar__icon-btn:hover {
+      background-color: rgba(242, 233, 216, 0.12);
     }
 
     /* Fixed 3D Candle Canvas spanning Act 1 & Act 2 */
@@ -189,18 +228,17 @@
       opacity: 1;
     }
 
-    /* Poster-First Candle Fallback / Pre-WebGL Layer */
+    /* Poster-First Candle Fallback / Pre-WebGL Layer (v7: oversized Sacred Amber in right column) */
     .candle-poster {
       position: absolute;
-      /* Split hero (v3 revert): poster sits in the right column, where the jar lives */
-      left: 74%;
+      left: 70%;
       top: 52%;
-      transform: translate(-50%, -44%);
-      width: clamp(190px, 40vw, 280px);
+      transform: translate(-50%, -48%);
+      width: clamp(270px, 30vw, 440px);
       height: auto;
       border-radius: 20px;
-      -webkit-mask-image: radial-gradient(ellipse 74% 70% at 50% 46%, #000 56%, transparent 78%);
-      mask-image: radial-gradient(ellipse 74% 70% at 50% 46%, #000 56%, transparent 78%);
+      -webkit-mask-image: radial-gradient(ellipse 46% 48% at 50% 52%, #000 44%, transparent 96%);
+      mask-image: radial-gradient(ellipse 46% 48% at 50% 52%, #000 44%, transparent 96%);
       z-index: 14;
       pointer-events: none;
       opacity: 1;
@@ -222,15 +260,29 @@
       background-color: var(--ground-open);
     }
 
+    /* .hero-stage uses a 100dvh grid track with sticky layers so .hero-stage-back (z<=14),
+       fixed #candle-canvas (z=15), .ref-hero (z=17), and .hero-footer (z=22) interleave cleanly
+       in the root stacking context without trapping child z-indices behind the WebGL canvas. */
     .hero-stage {
+      position: relative;
+      height: 100%;
+      width: 100%;
+      display: grid;
+      grid-template-rows: 100vh;
+      grid-template-rows: 100dvh;
+      align-items: start;
+      color: var(--stage-ink);
+    }
+
+    .hero-stage-back {
+      grid-area: 1 / 1;
       position: sticky;
       top: 0;
       height: 100vh;
       height: 100dvh;
       width: 100%;
       overflow: hidden;
-      isolation: isolate;
-      color: var(--stage-ink);
+      z-index: 14;
     }
 
     .hero-stage[data-theme="dark"] {
@@ -366,14 +418,17 @@
 
     /* Bottom Stage UI: caption left, thumbnail switcher center, scroll hint right */
     .hero-footer {
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: clamp(20px, 4vh, 34px);
+      grid-area: 1 / 1;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      height: 100dvh;
+      width: 100%;
       z-index: 22;
-      padding: 0 clamp(16px, 4vw, 48px);
+      padding: 0 clamp(16px, 4vw, 48px) clamp(20px, 4vh, 34px);
       display: grid;
       grid-template-columns: 1fr auto 1fr;
+      align-content: end;
       align-items: end;
       gap: 12px;
       pointer-events: none;
@@ -485,6 +540,394 @@
     @keyframes scroll-pulse {
       0%, 100% { transform: scaleY(0.5); opacity: 0.4; }
       50% { transform: scaleY(1); opacity: 0.95; }
+    }
+
+    /* ================================================================
+       v7 STATE-0 REFERENCE HERO LAYER (Editorial Split + Literal Props)
+       ================================================================ */
+    /* Back layer (z=7 inside hero-stage-back, behind WebGL candle z=15) */
+    .ref-hero-back {
+      position: absolute;
+      inset: 0;
+      z-index: 7;
+      pointer-events: none;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 450ms var(--ease-editorial), visibility 450ms var(--ease-editorial);
+    }
+
+    .ref-glow {
+      position: absolute;
+      left: 72%;
+      top: 52%;
+      width: clamp(460px, 56vw, 820px);
+      aspect-ratio: 1;
+      transform: translate(-50%, -50%);
+      background: radial-gradient(circle, rgba(217, 164, 65, 0.14) 0%, rgba(217, 164, 65, 0) 68%);
+      pointer-events: none;
+    }
+
+    .ref-arc {
+      position: absolute;
+      left: 76.2vw;
+      top: 129vh;
+      width: clamp(920px, 90vw, 1400px);
+      aspect-ratio: 1;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      border: 86px solid #c98a3d;
+      pointer-events: none;
+    }
+
+    /* Foreground reference layer (z=17, sticky over WebGL candle z=15, below footer z=22) */
+    .ref-hero {
+      grid-area: 1 / 1;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      height: 100dvh;
+      width: 100%;
+      z-index: 17;
+      overflow: hidden;
+      pointer-events: none;
+      opacity: 0;
+      visibility: hidden;
+      --px: 0;
+      --py: 0;
+      transition: opacity 450ms var(--ease-editorial), visibility 450ms var(--ease-editorial);
+    }
+
+    .hero-stage[data-state="0"] .ref-hero,
+    .hero-stage[data-state="0"] .ref-hero-back {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    /* Hide legacy opening furniture in state 0 (keep DOM intact for states 1–3) */
+    .hero-stage[data-state="0"] .hero-headline-wrap,
+    .hero-stage[data-state="0"] .hero-caption,
+    .hero-stage[data-state="0"] .scroll-hint,
+    .hero-stage[data-state="0"] .floater-group[data-floaters="0"] {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .hero-headline-wrap,
+    .hero-caption {
+      transition: opacity 380ms var(--ease-editorial), visibility 380ms var(--ease-editorial), transform 640ms var(--ease-editorial);
+    }
+
+    .hero-stage[data-state="0"] .thumb-btn {
+      width: 40px;
+      height: 40px;
+    }
+
+    /* State-0 Headline + Tilted Amber Selection Box */
+    .ref-headline {
+      position: absolute;
+      left: 5vw;
+      top: 33vh;
+      font-family: var(--font-display);
+      font-weight: 560;
+      font-size: clamp(56px, 6.4vw, 96px);
+      line-height: 1.02;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      text-transform: none;
+      pointer-events: none;
+    }
+
+    .ref-headline-row {
+      display: block;
+      white-space: nowrap;
+    }
+
+    .ref-headline-hello {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.22em;
+    }
+
+    .ref-arrow {
+      width: 0.85em;
+      height: 0.48em;
+      display: inline-block;
+      vertical-align: middle;
+      transform: translateY(0.03em);
+      animation: ref-arrow-nudge 2.6s ease-in-out infinite;
+    }
+
+    @keyframes ref-arrow-nudge {
+      0%, 100% { transform: translate3d(0, 0.03em, 0); }
+      50% { transform: translate3d(6px, 0.03em, 0); }
+    }
+
+    .ref-morya-wrap {
+      position: relative;
+      display: inline-block;
+      z-index: 1;
+    }
+
+    .ref-select-box {
+      position: absolute;
+      inset: -4% -3.5%;
+      transform: rotate(-2.4deg);
+      pointer-events: none;
+    }
+
+    .ref-select-frame {
+      position: absolute;
+      inset: 0;
+      border: 2px solid #c98a3d;
+      clip-path: inset(0 100% 0 0);
+      animation: ref-box-draw 900ms var(--ease-editorial) 350ms forwards;
+    }
+
+    @keyframes ref-box-draw {
+      from { clip-path: inset(0 100% 0 0); }
+      to { clip-path: inset(0 0 0 0); }
+    }
+
+    .ref-handle {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      background-color: #f5efe1;
+      border: 2px solid #c98a3d;
+      transform: scale(0);
+      animation: ref-handle-pop 320ms var(--ease-editorial) var(--hd, 1180ms) forwards;
+    }
+
+    .ref-handle--tl { top: -6px; left: -6px; --hd: 1180ms; }
+    .ref-handle--tr { top: -6px; right: -6px; --hd: 1240ms; }
+    .ref-handle--br { bottom: -6px; right: -6px; --hd: 1300ms; }
+    .ref-handle--bl { bottom: -6px; left: -6px; --hd: 1360ms; }
+
+    @keyframes ref-handle-pop {
+      from { transform: scale(0); }
+      to { transform: scale(1); }
+    }
+
+    /* Reference Floating Props: outer wrapper handles placement + pointer parallax; inner handles idle float */
+    .ref-prop {
+      position: absolute;
+      pointer-events: none;
+      will-change: transform;
+      transform: translate3d(calc(var(--px, 0) * var(--depth, 10px)), calc(var(--py, 0) * var(--depth, 10px)), 0);
+    }
+
+    .ref-prop__float {
+      width: 100%;
+      height: 100%;
+      will-change: transform;
+      animation: ref-prop-float var(--dur, 6s) ease-in-out var(--delay, 0s) infinite alternate;
+    }
+
+    .ref-prop svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      filter: drop-shadow(0 18px 22px rgba(90, 58, 16, 0.22));
+    }
+
+    @keyframes ref-prop-float {
+      0% { transform: translate3d(0, -8px, 0) rotate(calc(var(--rot, 0deg) - 2deg)); }
+      100% { transform: translate3d(0, 8px, 0) rotate(calc(var(--rot, 0deg) + 2deg)); }
+    }
+
+    .ref-prop--camera { left: 9vw; top: 15.5vh; width: clamp(118px, 10.4vw, 154px); }
+    .ref-prop--crystal-1 { left: 41vw; top: 31vh; width: clamp(48px, 4.4vw, 66px); }
+    .ref-prop--crystal-2 { right: 4vw; top: 20.5vh; width: clamp(54px, 4.9vw, 72px); }
+    .ref-prop--crystal-3 { left: 55.6vw; bottom: 8vh; width: clamp(48px, 4.3vw, 64px); }
+    .ref-prop--chart { left: 38vw; top: 62vh; width: clamp(195px, 16.2vw, 235px); height: clamp(160px, 13.3vw, 193px); }
+    .ref-prop--calendar { right: 4.5vw; bottom: 13.5vh; width: clamp(74px, 6.4vw, 94px); }
+
+    /* Frosted-Glass Chart Card */
+    .ref-chart-card {
+      width: 100%;
+      height: 100%;
+      padding: 15px 16px 14px;
+      border-radius: 18px;
+      background: rgba(255, 253, 246, 0.34);
+      backdrop-filter: blur(14px) saturate(1.2);
+      -webkit-backdrop-filter: blur(14px) saturate(1.2);
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      box-shadow: 0 18px 36px rgba(90, 58, 16, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.58);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .ref-chart-head,
+    .ref-chart-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .ref-chart-bars {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      flex: 1;
+    }
+
+    .ref-skel {
+      display: block;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.72);
+    }
+
+    .ref-skel--w1 { width: 58%; }
+    .ref-skel--w2 { width: 34%; opacity: 0.85; }
+    .ref-skel--w3 { width: 52%; }
+    .ref-skel--w4 { width: 40%; opacity: 0.85; }
+
+    .ref-toggle {
+      width: 36px;
+      height: 18px;
+      border-radius: 999px;
+      padding: 2px;
+      background: rgba(255, 255, 255, 0.24);
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .ref-toggle__knob {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.78);
+    }
+
+    .ref-chart-plot {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      align-items: stretch;
+    }
+
+    .ref-chart-svg {
+      width: 100%;
+      height: 100%;
+      filter: none;
+    }
+
+    .ref-chart-wave {
+      filter: drop-shadow(0 0 6px rgba(232, 180, 90, 0.82));
+    }
+
+    .ref-slider {
+      position: relative;
+      width: 58px;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.42);
+      flex-shrink: 0;
+    }
+
+    .ref-slider__knob {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      width: 16px;
+      height: 10px;
+      border-radius: 999px;
+      background: #e0aa54;
+      transform: translateY(-50%);
+      box-shadow: 0 2px 5px rgba(140, 86, 18, 0.28);
+    }
+
+    /* Ethereal Smoke Wisp Above the Flame */
+    .ref-smoke {
+      position: absolute;
+      left: 72vw;
+      top: 5.5vh;
+      width: clamp(56px, 5.2vw, 78px);
+      height: 15vh;
+      transform: translateX(-50%);
+      pointer-events: none;
+    }
+
+    .ref-smoke__svg {
+      width: 100%;
+      height: 100%;
+      filter: blur(2.4px);
+      transform-origin: 50% 100%;
+      animation: ref-smoke-sway 5.6s ease-in-out infinite alternate;
+    }
+
+    @keyframes ref-smoke-sway {
+      0% { transform: translate3d(-3px, 2px, 0) scaleX(0.95); opacity: 0.62; }
+      100% { transform: translate3d(4px, -6px, 0) scaleX(1.06); opacity: 0.88; }
+    }
+
+    /* Bottom-Left Brand Lockup + Bottom-Right EXPLORE Pill */
+    .ref-lockup {
+      position: absolute;
+      left: 4vw;
+      bottom: 4.5vh;
+      color: var(--ink);
+      pointer-events: none;
+    }
+
+    .ref-lockup__top {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: var(--font-sans);
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      line-height: 1.25;
+    }
+
+    .ref-lockup__lotus {
+      width: 18px;
+      height: 14px;
+      flex-shrink: 0;
+    }
+
+    .ref-lockup__sub {
+      margin-top: 3px;
+      font-family: var(--font-sans);
+      font-weight: 500;
+      font-size: 10.5px;
+      letter-spacing: 0.04em;
+      line-height: 1.35;
+      color: rgba(22, 17, 11, 0.86);
+    }
+
+    .ref-explore-btn {
+      position: absolute;
+      right: 11vw;
+      bottom: 4vh;
+      pointer-events: auto;
+      background-color: #c98a3d;
+      color: var(--soft-cream);
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 0.08em;
+      padding: 15px 38px;
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(154, 96, 26, 0.24);
+      transition: background-color 240ms var(--ease-editorial), transform 240ms var(--ease-editorial), box-shadow 240ms var(--ease-editorial);
+    }
+
+    .ref-explore-btn:hover {
+      background-color: #b4762a;
+      transform: translateY(-1px);
+      box-shadow: 0 14px 28px rgba(154, 96, 26, 0.3);
     }
 
     /* ================================================================
@@ -885,7 +1328,112 @@
        ================================================================ */
     @media (max-width: 768px) {
       .top-bar {
-        padding: 14px 16px;
+        padding: 12px 14px;
+        gap: 8px;
+      }
+
+      .top-bar__wordmark {
+        font-size: 15px;
+        letter-spacing: 0.04em;
+      }
+
+      .top-bar__center {
+        font-size: 11px;
+      }
+
+      .top-bar__actions {
+        gap: 6px;
+      }
+
+      .top-bar__icon-btn {
+        width: 30px;
+        height: 30px;
+        border-radius: 7px;
+      }
+
+      .candle-poster {
+        left: 64%;
+        top: 58%;
+        width: 57vw;
+      }
+
+      /* v7 State-0 Reference Hero — 390px / 360px Phone Refinement */
+      .ref-arc {
+        left: 104vw;
+        top: 110vh;
+        width: clamp(540px, 160vw, 660px);
+        border-width: 54px;
+      }
+
+      .ref-glow {
+        left: 68%;
+        top: 60%;
+        width: 82vw;
+      }
+
+      .ref-headline {
+        left: 6vw;
+        top: 20vh;
+        font-size: clamp(38px, 11.8vw, 52px);
+      }
+
+      .ref-handle {
+        width: 8px;
+        height: 8px;
+      }
+
+      .ref-handle--tl { top: -5px; left: -5px; }
+      .ref-handle--tr { top: -5px; right: -5px; }
+      .ref-handle--br { bottom: -5px; right: -5px; }
+      .ref-handle--bl { bottom: -5px; left: -5px; }
+
+      .ref-prop--camera { left: 7vw; top: 10.5vh; width: 84px; }
+      .ref-prop--crystal-1 { left: 24vw; top: 47vh; width: 35px; }
+      .ref-prop--crystal-2 { right: 5vw; top: 18.5vh; width: 39px; }
+      .ref-prop--crystal-3 { left: auto; right: 9vw; bottom: 28px; width: 34px; }
+      .ref-prop--chart { left: 4vw; top: clamp(405px, 60vh, 508px); width: 128px; height: 106px; }
+      .ref-prop--calendar { right: 7vw; bottom: 158px; width: 50px; }
+
+      .ref-chart-card {
+        padding: 10px 11px 9px;
+        border-radius: 14px;
+        gap: 5px;
+      }
+
+      .ref-skel { height: 4px; }
+      .ref-toggle { width: 26px; height: 13px; }
+      .ref-toggle__knob { width: 8px; height: 8px; }
+      .ref-slider { width: 38px; height: 4px; }
+      .ref-slider__knob { width: 11px; height: 7px; right: 8px; }
+
+      .ref-smoke {
+        left: 67.5vw;
+        top: 28vh;
+        width: 48px;
+        height: 12vh;
+      }
+
+      .ref-lockup {
+        left: 5vw;
+        bottom: 96px;
+        max-width: 52vw;
+        text-shadow: 0 1px 0 rgba(245, 239, 225, 0.65);
+      }
+
+      .ref-lockup__top {
+        font-size: 11px;
+        gap: 5px;
+      }
+
+      .ref-lockup__sub {
+        font-size: 9.5px;
+      }
+
+      .ref-explore-btn {
+        right: 6vw;
+        bottom: 96px;
+        padding: 13px 24px;
+        font-size: 13px;
       }
 
       /* Split hero (v3 revert): phone sizes keep each line inside the left column */
@@ -915,8 +1463,9 @@
         grid-template-areas:
           "caption hint"
           "switcher switcher";
+        align-content: end;
         row-gap: 14px;
-        bottom: 18px;
+        padding-bottom: 18px;
       }
 
       .hero-caption {
@@ -967,6 +1516,12 @@
       }
     }
 
+    @media (max-width: 374px) {
+      .top-bar__center {
+        display: none;
+      }
+    }
+
     /* Reduced Motion Fallback: static candle visual + wax path fully flowed with all nodes lit */
     @media (prefers-reduced-motion: reduce) {
       html {
@@ -974,8 +1529,33 @@
       }
 
       .floater,
-      .scroll-hint__line {
+      .scroll-hint__line,
+      .ref-arrow,
+      .ref-select-frame,
+      .ref-handle,
+      .ref-prop__float,
+      .ref-smoke__svg {
         animation: none !important;
+      }
+
+      .ref-select-frame {
+        clip-path: inset(0 0 0 0);
+      }
+
+      .ref-handle {
+        transform: scale(1);
+      }
+
+      .ref-prop {
+        transform: none !important;
+      }
+
+      .ref-prop__float {
+        transform: rotate(var(--rot, 0deg)) !important;
+      }
+
+      .ref-smoke__svg {
+        opacity: 0.48;
       }
 
       .hero-wrap {
@@ -987,10 +1567,27 @@
 </head>
 <body>
 
-  <header class="top-bar" id="top-bar">
-    <a class="top-bar__link" href="#products">Collection</a>
-    <a class="top-bar__wordmark" href="#hero-stage-wrap">Morya Melts</a>
-    <a class="top-bar__link" href="#close">Order</a>
+  <header class="top-bar is-state-0" id="top-bar">
+    <a class="top-bar__wordmark" href="#hero-stage-wrap">MORYA MELTS</a>
+    <span class="top-bar__center">Sacred Amber WebGL Hero</span>
+    <div class="top-bar__actions">
+      <button type="button" class="top-bar__icon-btn" id="btn-top-collection" aria-label="Go to the collection" title="Go to the collection">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path fill-rule="evenodd" clip-rule="evenodd" d="M12.4 2.4c.1 2.8-1.9 4.7-3.4 6.4C7.3 10.6 6 12.2 6 14.7A6 6 0 0 0 18 14.7c0-4.1-2.9-7.9-5.6-12.3ZM12 18.8a2.3 2.3 0 0 1-2.3-2.3c0-1.5 1.1-2.6 2.3-3.9 1.2 1.3 2.3 2.4 2.3 3.9a2.3 2.3 0 0 1-2.3 2.3Z"/>
+        </svg>
+      </button>
+      <button type="button" class="top-bar__icon-btn" id="btn-top-explore" aria-label="Explore the candles" title="Explore the candles">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M7.5 4.8a1 1 0 0 1 1.5-.86l11 6.9a1 1 0 0 1 0 1.7l-11 6.9A1 1 0 0 1 7.5 18.6V4.8Z"/>
+        </svg>
+      </button>
+      <button type="button" class="top-bar__icon-btn" id="btn-top-reset" aria-label="Back to the hero" title="Back to the hero">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
+          <path d="M3 3v5h5"/>
+        </svg>
+      </button>
+    </div>
   </header>
 
   <canvas id="candle-canvas" aria-hidden="true"></canvas>
@@ -999,57 +1596,323 @@
     <!-- ACT 1: PINNED STAGE -->
     <div class="hero-wrap" id="hero-stage-wrap">
       <section class="hero-stage" id="hero-stage" data-state="0" data-theme="light" aria-label="Featured Scented Candles">
-        <div class="stage-bg" id="stage-bg"></div>
-        <div class="stage-wipe" id="stage-wipe"></div>
+        <div class="hero-stage-back">
+          <div class="stage-bg" id="stage-bg"></div>
+          <div class="stage-wipe" id="stage-wipe"></div>
 
-        <!-- Ambient Floaters per variant (subtle, low opacity, candle world) -->
-        <div class="floaters" id="floaters" aria-hidden="true">
-          <!-- State 0: Opening shards -->
-          <div class="floater-group is-active" data-floaters="0">
-            <svg class="floater" style="left:9%;top:22%;width:58px;--dur:14s;--dx:12px;--dy:-18px;--r0:-12deg;--r1:8deg" viewBox="0 0 64 40"><path d="M4 26 L44 6 L60 18 L18 36 Z" fill="rgba(255,253,246,0.6)" stroke="rgba(180,118,42,0.18)"/></svg>
-            <svg class="floater" style="right:10%;top:28%;width:50px;--dur:16s;--delay:-4s;--dx:-14px;--dy:15px;--r0:16deg;--r1:-6deg" viewBox="0 0 64 40"><path d="M6 12 L52 4 L58 28 L12 32 Z" fill="rgba(255,253,246,0.55)" stroke="rgba(180,118,42,0.16)"/></svg>
-            <svg class="floater" style="left:16%;bottom:24%;width:44px;--dur:13s;--delay:-2s;--dx:9px;--dy:14px;--r0:8deg;--r1:24deg" viewBox="0 0 56 36"><path d="M8 24 C18 6, 40 4, 48 16 C38 28, 18 32, 8 24 Z" fill="rgba(217,203,166,0.45)"/></svg>
-            <svg class="floater" style="right:14%;bottom:22%;width:42px;--dur:15s;--delay:-6s;--dx:-10px;--dy:-14px;--r0:-8deg;--r1:10deg" viewBox="0 0 56 36"><path d="M4 18 L40 6 L52 24 L16 32 Z" fill="rgba(255,253,246,0.5)"/></svg>
+          <!-- State-0 warm radial glow + amber arc sitting behind the 3D WebGL candle -->
+          <div class="ref-hero-back" aria-hidden="true">
+            <div class="ref-glow"></div>
+            <div class="ref-arc"></div>
           </div>
 
-          <!-- State 1: Lotus Pond (soft lotus petals) -->
-          <div class="floater-group" data-floaters="1">
-            <svg class="floater" style="left:12%;top:54%;width:36px;--dur:13s;--dx:14px;--dy:-16px;--r0:-14deg;--r1:12deg" viewBox="0 0 48 64"><path d="M24 4 C38 20, 42 42, 24 60 C6 42, 10 20, 24 4 Z" fill="rgba(229,186,193,0.55)"/></svg>
-            <svg class="floater" style="left:42%;top:20%;width:28px;--dur:15s;--delay:-3s;--dx:-10px;--dy:14px;--r0:22deg;--r1:4deg" viewBox="0 0 48 64"><path d="M24 6 C36 22, 38 42, 24 58 C10 42, 12 22, 24 6 Z" fill="rgba(255,253,246,0.68)"/></svg>
-            <svg class="floater" style="right:10%;top:18%;width:38px;--dur:14s;--delay:-5s;--dx:-16px;--dy:12px;--r0:-20deg;--r1:8deg" viewBox="0 0 48 64"><path d="M24 4 C38 20, 42 42, 24 60 C6 42, 10 20, 24 4 Z" fill="rgba(218,175,184,0.48)"/></svg>
-            <svg class="floater" style="left:28%;bottom:20%;width:30px;--dur:16s;--delay:-7s;--dx:12px;--dy:-18px;--r0:10deg;--r1:32deg" viewBox="0 0 48 64"><path d="M24 8 C35 24, 37 42, 24 56 C11 42, 13 24, 24 8 Z" fill="rgba(255,253,246,0.6)"/></svg>
-            <svg class="floater" style="right:16%;bottom:24%;width:32px;--dur:12s;--delay:-2s;--dx:-8px;--dy:-14px;--r0:28deg;--r1:6deg" viewBox="0 0 48 64"><path d="M24 6 C36 22, 38 42, 24 58 C10 42, 12 22, 24 6 Z" fill="rgba(162,188,205,0.45)"/></svg>
+          <!-- Ambient Floaters per variant (subtle, low opacity, candle world) -->
+          <div class="floaters" id="floaters" aria-hidden="true">
+            <!-- State 0: Opening shards (hidden in v7 state 0) -->
+            <div class="floater-group is-active" data-floaters="0">
+              <svg class="floater" style="left:9%;top:22%;width:58px;--dur:14s;--dx:12px;--dy:-18px;--r0:-12deg;--r1:8deg" viewBox="0 0 64 40"><path d="M4 26 L44 6 L60 18 L18 36 Z" fill="rgba(255,253,246,0.6)" stroke="rgba(180,118,42,0.18)"/></svg>
+              <svg class="floater" style="right:10%;top:28%;width:50px;--dur:16s;--delay:-4s;--dx:-14px;--dy:15px;--r0:16deg;--r1:-6deg" viewBox="0 0 64 40"><path d="M6 12 L52 4 L58 28 L12 32 Z" fill="rgba(255,253,246,0.55)" stroke="rgba(180,118,42,0.16)"/></svg>
+              <svg class="floater" style="left:16%;bottom:24%;width:44px;--dur:13s;--delay:-2s;--dx:9px;--dy:14px;--r0:8deg;--r1:24deg" viewBox="0 0 56 36"><path d="M8 24 C18 6, 40 4, 48 16 C38 28, 18 32, 8 24 Z" fill="rgba(217,203,166,0.45)"/></svg>
+              <svg class="floater" style="right:14%;bottom:22%;width:42px;--dur:15s;--delay:-6s;--dx:-10px;--dy:-14px;--r0:-8deg;--r1:10deg" viewBox="0 0 56 36"><path d="M4 18 L40 6 L52 24 L16 32 Z" fill="rgba(255,253,246,0.5)"/></svg>
+            </div>
+
+            <!-- State 1: Lotus Pond (soft lotus petals) -->
+            <div class="floater-group" data-floaters="1">
+              <svg class="floater" style="left:12%;top:54%;width:36px;--dur:13s;--dx:14px;--dy:-16px;--r0:-14deg;--r1:12deg" viewBox="0 0 48 64"><path d="M24 4 C38 20, 42 42, 24 60 C6 42, 10 20, 24 4 Z" fill="rgba(229,186,193,0.55)"/></svg>
+              <svg class="floater" style="left:42%;top:20%;width:28px;--dur:15s;--delay:-3s;--dx:-10px;--dy:14px;--r0:22deg;--r1:4deg" viewBox="0 0 48 64"><path d="M24 6 C36 22, 38 42, 24 58 C10 42, 12 22, 24 6 Z" fill="rgba(255,253,246,0.68)"/></svg>
+              <svg class="floater" style="right:10%;top:18%;width:38px;--dur:14s;--delay:-5s;--dx:-16px;--dy:12px;--r0:-20deg;--r1:8deg" viewBox="0 0 48 64"><path d="M24 4 C38 20, 42 42, 24 60 C6 42, 10 20, 24 4 Z" fill="rgba(218,175,184,0.48)"/></svg>
+              <svg class="floater" style="left:28%;bottom:20%;width:30px;--dur:16s;--delay:-7s;--dx:12px;--dy:-18px;--r0:10deg;--r1:32deg" viewBox="0 0 48 64"><path d="M24 8 C35 24, 37 42, 24 56 C11 42, 13 24, 24 8 Z" fill="rgba(255,253,246,0.6)"/></svg>
+              <svg class="floater" style="right:16%;bottom:24%;width:32px;--dur:12s;--delay:-2s;--dx:-8px;--dy:-14px;--r0:28deg;--r1:6deg" viewBox="0 0 48 64"><path d="M24 6 C36 22, 38 42, 24 58 C10 42, 12 22, 24 6 Z" fill="rgba(162,188,205,0.45)"/></svg>
+            </div>
+
+            <!-- State 2: Sea Glass (pale wax drops / frosted sea-glass shards) -->
+            <div class="floater-group" data-floaters="2">
+              <svg class="floater" style="left:10%;top:58%;width:42px;--dur:14s;--dx:10px;--dy:-15px;--r0:-10deg;--r1:10deg" viewBox="0 0 54 44"><path d="M10 14 L38 4 L48 26 L18 38 Z" fill="rgba(132,175,163,0.42)" stroke="rgba(255,253,246,0.5)"/></svg>
+              <svg class="floater" style="left:44%;top:22%;width:24px;--dur:12s;--delay:-3s;--dx:8px;--dy:16px;--r0:0deg;--r1:18deg" viewBox="0 0 36 44"><path d="M18 4 C26 18, 32 28, 18 40 C4 28, 10 18, 18 4 Z" fill="rgba(255,253,246,0.65)"/></svg>
+              <svg class="floater" style="right:12%;top:20%;width:36px;--dur:15s;--delay:-4s;--dx:-14px;--dy:12px;--r0:14deg;--r1:-12deg" viewBox="0 0 54 44"><path d="M8 20 L34 6 L46 22 L22 38 Z" fill="rgba(155,191,179,0.48)"/></svg>
+              <svg class="floater" style="left:26%;bottom:22%;width:28px;--dur:13s;--delay:-6s;--dx:12px;--dy:-12px;--r0:-16deg;--r1:8deg" viewBox="0 0 36 44"><path d="M18 5 C25 18, 30 28, 18 39 C6 28, 11 18, 18 5 Z" fill="rgba(220,235,228,0.7)"/></svg>
+              <svg class="floater" style="right:15%;bottom:25%;width:38px;--dur:16s;--delay:-1s;--dx:-10px;--dy:-16px;--r0:20deg;--r1:-4deg" viewBox="0 0 54 44"><path d="M12 10 L44 12 L38 36 L6 30 Z" fill="rgba(132,175,163,0.38)"/></svg>
+            </div>
+
+            <!-- State 3: Citrus & Cinnamon (warm dust motes / cinnamon-toned flecks) -->
+            <div class="floater-group" data-floaters="3">
+              <svg class="floater" style="left:11%;top:56%;width:22px;--dur:11s;--dx:12px;--dy:-20px;--r0:0deg;--r1:25deg" viewBox="0 0 28 28"><circle cx="14" cy="14" r="7" fill="rgba(217,203,166,0.58)"/></svg>
+              <svg class="floater" style="left:40%;top:22%;width:32px;--dur:14s;--delay:-2s;--dx:-12px;--dy:14px;--r0:-18deg;--r1:12deg" viewBox="0 0 44 26"><rect x="6" y="7" width="30" height="10" rx="5" fill="rgba(180,118,42,0.55)"/></svg>
+              <svg class="floater" style="right:11%;top:22%;width:18px;--dur:12s;--delay:-5s;--dx:-8px;--dy:-16px;--r0:0deg;--r1:10deg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5.5" fill="rgba(242,233,216,0.5)"/></svg>
+              <svg class="floater" style="left:28%;bottom:22%;width:26px;--dur:15s;--delay:-4s;--dx:14px;--dy:-12px;--r0:24deg;--r1:-8deg" viewBox="0 0 40 24"><rect x="5" y="7" width="28" height="8" rx="4" fill="rgba(201,161,137,0.48)"/></svg>
+              <svg class="floater" style="right:14%;bottom:24%;width:20px;--dur:13s;--delay:-7s;--dx:-10px;--dy:-18px;--r0:0deg;--r1:18deg" viewBox="0 0 28 28"><circle cx="14" cy="14" r="6" fill="rgba(180,118,42,0.6)"/></svg>
+            </div>
           </div>
 
-          <!-- State 2: Sea Glass (pale wax drops / frosted sea-glass shards) -->
-          <div class="floater-group" data-floaters="2">
-            <svg class="floater" style="left:10%;top:58%;width:42px;--dur:14s;--dx:10px;--dy:-15px;--r0:-10deg;--r1:10deg" viewBox="0 0 54 44"><path d="M10 14 L38 4 L48 26 L18 38 Z" fill="rgba(132,175,163,0.42)" stroke="rgba(255,253,246,0.5)"/></svg>
-            <svg class="floater" style="left:44%;top:22%;width:24px;--dur:12s;--delay:-3s;--dx:8px;--dy:16px;--r0:0deg;--r1:18deg" viewBox="0 0 36 44"><path d="M18 4 C26 18, 32 28, 18 40 C4 28, 10 18, 18 4 Z" fill="rgba(255,253,246,0.65)"/></svg>
-            <svg class="floater" style="right:12%;top:20%;width:36px;--dur:15s;--delay:-4s;--dx:-14px;--dy:12px;--r0:14deg;--r1:-12deg" viewBox="0 0 54 44"><path d="M8 20 L34 6 L46 22 L22 38 Z" fill="rgba(155,191,179,0.48)"/></svg>
-            <svg class="floater" style="left:26%;bottom:22%;width:28px;--dur:13s;--delay:-6s;--dx:12px;--dy:-12px;--r0:-16deg;--r1:8deg" viewBox="0 0 36 44"><path d="M18 5 C25 18, 30 28, 18 39 C6 28, 11 18, 18 5 Z" fill="rgba(220,235,228,0.7)"/></svg>
-            <svg class="floater" style="right:15%;bottom:25%;width:38px;--dur:16s;--delay:-1s;--dx:-10px;--dy:-16px;--r0:20deg;--r1:-4deg" viewBox="0 0 54 44"><path d="M12 10 L44 12 L38 36 L6 30 Z" fill="rgba(132,175,163,0.38)"/></svg>
-          </div>
+          <!-- Poster Candle for instant paint before WebGL ready (Sacred Amber in state 0) -->
+          <img class="candle-poster" id="candle-poster" src="assets/sacred-amber-poster.webp" alt="" aria-hidden="true" />
 
-          <!-- State 3: Citrus & Cinnamon (warm dust motes / cinnamon-toned flecks) -->
-          <div class="floater-group" data-floaters="3">
-            <svg class="floater" style="left:11%;top:56%;width:22px;--dur:11s;--dx:12px;--dy:-20px;--r0:0deg;--r1:25deg" viewBox="0 0 28 28"><circle cx="14" cy="14" r="7" fill="rgba(217,203,166,0.58)"/></svg>
-            <svg class="floater" style="left:40%;top:22%;width:32px;--dur:14s;--delay:-2s;--dx:-12px;--dy:14px;--r0:-18deg;--r1:12deg" viewBox="0 0 44 26"><rect x="6" y="7" width="30" height="10" rx="5" fill="rgba(180,118,42,0.55)"/></svg>
-            <svg class="floater" style="right:11%;top:22%;width:18px;--dur:12s;--delay:-5s;--dx:-8px;--dy:-16px;--r0:0deg;--r1:10deg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5.5" fill="rgba(242,233,216,0.5)"/></svg>
-            <svg class="floater" style="left:28%;bottom:22%;width:26px;--dur:15s;--delay:-4s;--dx:14px;--dy:-12px;--r0:24deg;--r1:-8deg" viewBox="0 0 40 24"><rect x="5" y="7" width="28" height="8" rx="4" fill="rgba(201,161,137,0.48)"/></svg>
-            <svg class="floater" style="right:14%;bottom:24%;width:20px;--dur:13s;--delay:-7s;--dx:-10px;--dy:-18px;--r0:0deg;--r1:18deg" viewBox="0 0 28 28"><circle cx="14" cy="14" r="6" fill="rgba(180,118,42,0.6)"/></svg>
+          <!-- Variant Headline (States 1–3 behind candle; hidden in State 0) -->
+          <div class="hero-headline-wrap">
+            <div class="lockup-script" aria-hidden="true">handmade, in small batches.</div>
+            <div class="hero-headline" id="hero-headline" aria-live="polite">
+              <span class="hero-line" data-line="0">MORYA</span>
+              <span class="hero-line" data-line="1">MELTS</span>
+            </div>
           </div>
         </div>
 
-        <!-- Poster Candle for instant paint before WebGL ready -->
-        <img class="candle-poster" id="candle-poster" src="assets/sacred-botanicals-poster.webp" alt="" aria-hidden="true" />
+        <!-- v7 State-0 Reference Hero Layer -->
+        <div class="ref-hero" id="ref-hero">
+          <!-- Ethereal smoke wisp over the flame -->
+          <div class="ref-smoke" aria-hidden="true">
+            <svg class="ref-smoke__svg" viewBox="0 0 80 180" fill="none">
+              <defs>
+                <linearGradient id="ref-smoke-grad" x1="40" y1="175" x2="40" y2="5" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+                  <stop offset="22%" stop-color="#ffffff" stop-opacity="0.88"/>
+                  <stop offset="68%" stop-color="#ffffff" stop-opacity="0.56"/>
+                  <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+                </linearGradient>
+                <linearGradient id="ref-smoke-soft" x1="40" y1="175" x2="40" y2="5" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#b9a68a" stop-opacity="0"/>
+                  <stop offset="22%" stop-color="#b9a68a" stop-opacity="0.46"/>
+                  <stop offset="68%" stop-color="#b9a68a" stop-opacity="0.28"/>
+                  <stop offset="100%" stop-color="#b9a68a" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+              <path d="M40 172 C32 146, 52 126, 38 98 C24 72, 54 50, 36 16" stroke="url(#ref-smoke-soft)" stroke-width="8" stroke-linecap="round"/>
+              <path d="M40 172 C32 146, 52 126, 38 98 C24 72, 54 50, 36 16" stroke="url(#ref-smoke-grad)" stroke-width="4.5" stroke-linecap="round"/>
+              <path d="M44 166 C56 142, 30 116, 48 86 C60 64, 34 40, 46 12" stroke="url(#ref-smoke-soft)" stroke-width="5" stroke-linecap="round" opacity="0.72"/>
+              <path d="M44 166 C56 142, 30 116, 48 86 C60 64, 34 40, 46 12" stroke="url(#ref-smoke-grad)" stroke-width="2.6" stroke-linecap="round" opacity="0.82"/>
+            </svg>
+          </div>
 
-        <!-- Giant Two-Line Headline -->
-        <div class="hero-headline-wrap">
-          <div class="lockup-script" aria-hidden="true">handmade, in small batches.</div>
-          <h1 class="hero-headline" id="hero-headline" aria-live="polite">
-            <span class="hero-line" data-line="0">MORYA</span>
-            <span class="hero-line" data-line="1">MELTS</span>
+          <!-- Reference Headline -->
+          <h1 class="ref-headline">
+            <span class="ref-headline-row">
+              <span class="ref-headline-hello">
+                <span>Hello</span>
+                <svg class="ref-arrow" viewBox="0 0 68 36" fill="none" aria-hidden="true">
+                  <path d="M4 18 H60 M44 6 L61 18 L44 30" stroke="#16110b" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+            </span>
+            <span class="ref-headline-row">
+              <span class="ref-morya-wrap">
+                MORYA
+                <span class="ref-select-box" aria-hidden="true">
+                  <span class="ref-select-frame"></span>
+                  <span class="ref-handle ref-handle--tl"></span>
+                  <span class="ref-handle ref-handle--tr"></span>
+                  <span class="ref-handle ref-handle--br"></span>
+                  <span class="ref-handle ref-handle--bl"></span>
+                </span>
+              </span>
+            </span>
+            <span class="ref-headline-row">is glowing</span>
           </h1>
+
+          <!-- Prop a: 3D Purple/Gold Camera (top-left) -->
+          <div class="ref-prop ref-prop--camera" aria-hidden="true" style="--depth:12px;--dur:6.2s;--delay:-0.8s;--rot:-6deg">
+            <div class="ref-prop__float">
+              <svg viewBox="0 0 180 148" fill="none">
+                <defs>
+                  <linearGradient id="cam-gold" x1="18" y1="16" x2="164" y2="72" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#f2d7a4"/>
+                    <stop offset="45%" stop-color="#e3c08a"/>
+                    <stop offset="100%" stop-color="#c49a58"/>
+                  </linearGradient>
+                  <linearGradient id="cam-gold-side" x1="16" y1="24" x2="40" y2="62" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#d5ad70"/>
+                    <stop offset="100%" stop-color="#a87c3e"/>
+                  </linearGradient>
+                  <linearGradient id="cam-purple" x1="36" y1="54" x2="168" y2="132" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#895479"/>
+                    <stop offset="55%" stop-color="#7d4a6e"/>
+                    <stop offset="100%" stop-color="#5f3554"/>
+                  </linearGradient>
+                  <linearGradient id="cam-purple-side" x1="16" y1="56" x2="36" y2="128" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#6b3d5e"/>
+                    <stop offset="100%" stop-color="#48253f"/>
+                  </linearGradient>
+                  <linearGradient id="cam-ring" x1="72" y1="52" x2="136" y2="118" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#f4dbb0"/>
+                    <stop offset="55%" stop-color="#d4aa6a"/>
+                    <stop offset="100%" stop-color="#9e7437"/>
+                  </linearGradient>
+                  <radialGradient id="cam-glass" cx="42%" cy="38%" r="60%">
+                    <stop offset="0%" stop-color="#5a4977"/>
+                    <stop offset="45%" stop-color="#2a2438"/>
+                    <stop offset="100%" stop-color="#171320"/>
+                  </radialGradient>
+                </defs>
+                <rect x="131" y="21" width="18" height="10" rx="4" fill="url(#cam-gold)"/>
+                <rect x="131" y="21" width="7" height="10" rx="3" fill="#b78a47"/>
+                <path d="M18 52 C18 40 24 32 34 30 L48 28 L48 124 L32 126 C23 127 18 120 18 110 Z" fill="url(#cam-purple-side)"/>
+                <rect x="28" y="54" width="136" height="74" rx="18" fill="url(#cam-purple)"/>
+                <path d="M28 56 V44 C28 34 35 28 45 28 H62 C68 20 75 16 86 16 H112 C122 16 128 20 133 28 H148 C157 28 164 34 164 44 V56 Z" fill="url(#cam-gold)"/>
+                <path d="M18 56 V47 C18 37 25 30 35 29 L46 28 C37 31 32 37 32 46 V56 Z" fill="url(#cam-gold-side)"/>
+                <path d="M48 31 H146" stroke="rgba(255,250,236,0.55)" stroke-width="2" stroke-linecap="round"/>
+                <line x1="28" y1="56" x2="164" y2="56" stroke="rgba(60,30,45,0.28)" stroke-width="1.5"/>
+                <rect x="44" y="36" width="18" height="13" rx="4" fill="#3a2c44" stroke="#b38748" stroke-width="1.5"/>
+                <rect x="47" y="38.5" width="12" height="8" rx="2.5" fill="#231c2c"/>
+                <ellipse cx="51" cy="41.5" rx="2.5" ry="1.3" fill="rgba(220,200,245,0.55)"/>
+                <circle cx="144" cy="42" r="5" fill="#d9c6b0" stroke="#a67e42" stroke-width="1.4"/>
+                <circle cx="143" cy="41" r="1.8" fill="#fff7ea"/>
+                <circle cx="102" cy="87" r="35" fill="#472740"/>
+                <circle cx="105" cy="87" r="34" fill="url(#cam-ring)"/>
+                <circle cx="105" cy="87" r="28" fill="#352a3f"/>
+                <circle cx="105" cy="87" r="25" fill="url(#cam-ring)"/>
+                <circle cx="105" cy="87" r="21" fill="#1b1625"/>
+                <circle cx="105" cy="87" r="18" fill="url(#cam-glass)"/>
+                <path d="M93 79 A14 14 0 0 1 114 75" stroke="#b891dc" stroke-width="3" stroke-linecap="round" opacity="0.68"/>
+                <circle cx="98" cy="79" r="3.4" fill="rgba(255,250,255,0.82)"/>
+                <circle cx="111" cy="95" r="2.2" fill="rgba(165,120,210,0.48)"/>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Prop b1: Amber Crystal left of jar rim -->
+          <div class="ref-prop ref-prop--crystal-1" aria-hidden="true" style="--depth:10px;--dur:5.4s;--delay:-2.1s;--rot:-12deg">
+            <div class="ref-prop__float">
+              <svg viewBox="0 0 80 80" fill="none">
+                <polygon points="16,24 44,10 68,28 58,64 24,62 10,44" fill="#d97e16"/>
+                <polygon points="16,24 44,10 42,36 22,42" fill="#f2a93b"/>
+                <polygon points="44,10 68,28 52,40 42,36" fill="#ffd98a"/>
+                <polygon points="68,28 58,64 52,40" fill="#b85e08"/>
+                <polygon points="42,36 52,40 58,64 24,62" fill="#d97e16"/>
+                <polygon points="10,44 22,42 24,62" fill="#b85e08"/>
+                <polygon points="22,42 42,36 24,62" fill="#f2a93b"/>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Prop b2: Amber Crystal top-right of jar -->
+          <div class="ref-prop ref-prop--crystal-2" aria-hidden="true" style="--depth:16px;--dur:6.1s;--delay:-3.4s;--rot:18deg">
+            <div class="ref-prop__float">
+              <svg viewBox="0 0 80 80" fill="none">
+                <polygon points="28,8 62,18 68,52 40,72 14,56 16,26" fill="#d97e16"/>
+                <polygon points="28,8 62,18 44,34 24,28" fill="#ffd98a"/>
+                <polygon points="62,18 68,52 44,34" fill="#f2a93b"/>
+                <polygon points="44,34 68,52 40,72 34,50" fill="#b85e08"/>
+                <polygon points="16,26 24,28 34,50 14,56" fill="#f2a93b"/>
+                <polygon points="24,28 44,34 34,50" fill="#e89422"/>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Prop b3: Amber Crystal low inside the arc -->
+          <div class="ref-prop ref-prop--crystal-3" aria-hidden="true" style="--depth:8px;--dur:5.8s;--delay:-1.5s;--rot:24deg">
+            <div class="ref-prop__float">
+              <svg viewBox="0 0 80 80" fill="none">
+                <polygon points="18,18 52,12 68,36 54,66 20,62 12,38" fill="#d97e16"/>
+                <polygon points="18,18 52,12 46,34 22,38" fill="#ffd98a"/>
+                <polygon points="52,12 68,36 46,34" fill="#f2a93b"/>
+                <polygon points="46,34 68,36 54,66 36,52" fill="#b85e08"/>
+                <polygon points="12,38 22,38 36,52 20,62" fill="#f2a93b"/>
+                <polygon points="22,38 46,34 36,52" fill="#e0891e"/>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Prop c: Frosted-Glass Chart Card overlapping jar lower-left -->
+          <div class="ref-prop ref-prop--chart" aria-hidden="true" style="--depth:14px;--dur:6.6s;--delay:-2.7s;--rot:2deg">
+            <div class="ref-prop__float">
+              <div class="ref-chart-card">
+                <div class="ref-chart-head">
+                  <div class="ref-chart-bars">
+                    <span class="ref-skel ref-skel--w1"></span>
+                    <span class="ref-skel ref-skel--w2"></span>
+                  </div>
+                  <span class="ref-toggle"><span class="ref-toggle__knob"></span></span>
+                </div>
+                <div class="ref-chart-plot">
+                  <svg class="ref-chart-svg" viewBox="0 0 210 92" preserveAspectRatio="none" fill="none">
+                    <defs>
+                      <linearGradient id="ref-wave-fill" x1="0" y1="0" x2="0" y2="92" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#e8b45a" stop-opacity="0.28"/>
+                        <stop offset="100%" stop-color="#e8b45a" stop-opacity="0"/>
+                      </linearGradient>
+                    </defs>
+                    <g stroke="rgba(255,255,255,0.28)" stroke-width="1">
+                      <line x1="22" y1="6" x2="22" y2="84"/>
+                      <line x1="52" y1="6" x2="52" y2="84"/>
+                      <line x1="82" y1="6" x2="82" y2="84"/>
+                      <line x1="112" y1="6" x2="112" y2="84"/>
+                      <line x1="142" y1="6" x2="142" y2="84"/>
+                      <line x1="172" y1="6" x2="172" y2="84"/>
+                      <line x1="198" y1="6" x2="198" y2="84"/>
+                    </g>
+                    <path d="M4 66 C18 66, 26 42, 42 42 C58 42, 66 72, 82 72 C98 72, 110 18, 128 18 C146 18, 156 64, 174 64 C188 64, 196 46, 206 46 L206 86 L4 86 Z" fill="url(#ref-wave-fill)"/>
+                    <path class="ref-chart-wave" d="M4 66 C18 66, 26 42, 42 42 C58 42, 66 72, 82 72 C98 72, 110 18, 128 18 C146 18, 156 64, 174 64 C188 64, 196 46, 206 46" stroke="#e8b45a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+                <div class="ref-chart-foot">
+                  <div class="ref-chart-bars">
+                    <span class="ref-skel ref-skel--w3"></span>
+                    <span class="ref-skel ref-skel--w4"></span>
+                  </div>
+                  <span class="ref-slider"><span class="ref-slider__knob"></span></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Prop d: Calendar (bottom-right, inside the arc) -->
+          <div class="ref-prop ref-prop--calendar" aria-hidden="true" style="--depth:9px;--dur:5.6s;--delay:-4.2s;--rot:9deg">
+            <div class="ref-prop__float">
+              <svg viewBox="0 0 110 112" fill="none">
+                <defs>
+                  <linearGradient id="cal-page" x1="12" y1="20" x2="98" y2="104" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#fffaf0"/>
+                    <stop offset="100%" stop-color="#f0e4cd"/>
+                  </linearGradient>
+                  <linearGradient id="cal-head" x1="12" y1="20" x2="98" y2="44" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#e3b16f"/>
+                    <stop offset="100%" stop-color="#cc9148"/>
+                  </linearGradient>
+                  <linearGradient id="cal-ring" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#eef0f3"/>
+                    <stop offset="55%" stop-color="#b8bfc9"/>
+                    <stop offset="100%" stop-color="#7c848f"/>
+                  </linearGradient>
+                </defs>
+                <rect x="16" y="26" width="84" height="78" rx="14" fill="#dfd0b4"/>
+                <rect x="12" y="22" width="86" height="78" rx="14" fill="url(#cal-page)"/>
+                <path d="M12 36 C12 28.27 18.27 22 26 22 H84 C91.73 22 98 28.27 98 36 V44 H12 Z" fill="url(#cal-head)"/>
+                <circle cx="35" cy="29" r="4" fill="#8f5d24" opacity="0.55"/>
+                <circle cx="75" cy="29" r="4" fill="#8f5d24" opacity="0.55"/>
+                <rect x="31" y="9" width="8" height="22" rx="4" fill="url(#cal-ring)" stroke="#7a828c" stroke-width="0.8"/>
+                <rect x="71" y="9" width="8" height="22" rx="4" fill="url(#cal-ring)" stroke="#7a828c" stroke-width="0.8"/>
+                <rect x="23" y="54" width="12" height="10" rx="2.5" fill="#e8dcc4"/>
+                <rect x="40" y="54" width="12" height="10" rx="2.5" fill="#e8dcc4"/>
+                <rect x="57" y="54" width="12" height="10" rx="2.5" fill="#e0aa54"/>
+                <rect x="74" y="54" width="12" height="10" rx="2.5" fill="#e8dcc4"/>
+                <rect x="23" y="69" width="12" height="10" rx="2.5" fill="#e8dcc4"/>
+                <rect x="40" y="69" width="12" height="10" rx="2.5" fill="#e0aa54"/>
+                <rect x="57" y="69" width="12" height="10" rx="2.5" fill="#e8dcc4"/>
+                <rect x="74" y="69" width="12" height="10" rx="2.5" fill="#e8dcc4"/>
+                <rect x="23" y="84" width="12" height="10" rx="2.5" fill="#e8dcc4"/>
+                <rect x="40" y="84" width="12" height="10" rx="2.5" fill="#e8dcc4"/>
+                <rect x="57" y="84" width="12" height="10" rx="2.5" fill="#e8dcc4"/>
+                <rect x="74" y="84" width="12" height="10" rx="2.5" fill="#e8dcc4"/>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Bottom-left Brand Lockup -->
+          <div class="ref-lockup">
+            <div class="ref-lockup__top">
+              <svg class="ref-lockup__lotus" viewBox="0 0 36 28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 4 C22 10, 22 18, 18 24 C14 18, 14 10, 18 4 Z"/>
+                <path d="M18 24 C11 20, 9 13, 11 7 C15 11, 17 17, 18 24 Z"/>
+                <path d="M18 24 C25 20, 27 13, 25 7 C21 11, 19 17, 18 24 Z"/>
+                <path d="M18 24 C9 23, 4 19, 4 13 C10 15, 14 19, 18 24 Z"/>
+                <path d="M18 24 C27 23, 32 19, 32 13 C26 15, 22 19, 18 24 Z"/>
+              </svg>
+              <span>MORYA MELTS &bull;</span>
+            </div>
+            <div class="ref-lockup__sub">MORYA MELTS &bull; HAND-POURED BOTANICAL WAX &bull; SACRED AMBER NO. 01</div>
+          </div>
+
+          <!-- Bottom-right EXPLORE Pill -->
+          <button type="button" class="ref-explore-btn" id="ref-explore-btn">EXPLORE</button>
         </div>
 
         <!-- Bottom Caption + Variant Switcher + Scroll Hint -->
@@ -1290,7 +2153,7 @@
         lines: ['MORYA', 'MELTS'],
         captionTitle: 'Handmade Scented Candles',
         captionSub: '',
-        ground: '#f2e9d8',
+        ground: '#f5efe1',
         theme: 'light',
         waxHex: '#eeddb9',
         rimHex: '#fff0d0',
@@ -1555,6 +2418,7 @@
 
       scrollHint.classList.toggle('is-faded', nextIdx > 0);
       syncJarAppearance(nextState);
+      updateTopBarTheme();
     }
 
     // Variant Scroll Ranges within Pinned Stage [0..1]
@@ -1581,12 +2445,19 @@
       requestAnimationFrame(step);
     }
 
+    function scrollToVariant(v) {
+      const maxStageScroll = heroWrap.offsetHeight - window.innerHeight;
+      if (reducedMotion && maxStageScroll <= 1) {
+        applyHeroState(v, false);
+        return;
+      }
+      const targetY = heroWrap.offsetTop + Math.max(1, maxStageScroll) * VARIANT_SCROLL_TARGETS[v];
+      smoothScrollTo(targetY, 520);
+    }
+
     thumbBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
-        const v = Number(btn.dataset.variant);
-        const maxStageScroll = Math.max(1, heroWrap.offsetHeight - window.innerHeight);
-        const targetY = heroWrap.offsetTop + maxStageScroll * VARIANT_SCROLL_TARGETS[v];
-        smoothScrollTo(targetY, 520);
+        scrollToVariant(Number(btn.dataset.variant));
       });
     });
 
@@ -1600,6 +2471,66 @@
         }
       });
     });
+
+    // v7 reference hero + top bar controls
+    const refHero = document.getElementById('ref-hero');
+    const refExploreBtn = document.getElementById('ref-explore-btn');
+    const btnTopCollection = document.getElementById('btn-top-collection');
+    const btnTopExplore = document.getElementById('btn-top-explore');
+    const btnTopReset = document.getElementById('btn-top-reset');
+
+    if (refExploreBtn) {
+      refExploreBtn.addEventListener('click', () => scrollToVariant(1));
+    }
+    if (btnTopExplore) {
+      btnTopExplore.addEventListener('click', () => scrollToVariant(1));
+    }
+    if (btnTopCollection) {
+      btnTopCollection.addEventListener('click', () => {
+        const productsEl = document.getElementById('products');
+        if (productsEl) smoothScrollTo(productsEl.offsetTop, 620);
+      });
+    }
+    if (btnTopReset) {
+      btnTopReset.addEventListener('click', () => {
+        if (reducedMotion && heroWrap.offsetHeight <= window.innerHeight) {
+          applyHeroState(0, false);
+        }
+        smoothScrollTo(0, 520);
+      });
+    }
+
+    // Fine-pointer parallax for state-0 props (rAF-lerped, disabled in reduced motion)
+    if (refHero && !reducedMotion && window.matchMedia('(pointer: fine)').matches) {
+      let curPx = 0, curPy = 0, tgtPx = 0, tgtPy = 0, parallaxRaf = null;
+      const stepParallax = () => {
+        curPx += (tgtPx - curPx) * 0.12;
+        curPy += (tgtPy - curPy) * 0.12;
+        refHero.style.setProperty('--px', curPx.toFixed(4));
+        refHero.style.setProperty('--py', curPy.toFixed(4));
+        if (Math.abs(curPx - tgtPx) > 0.002 || Math.abs(curPy - tgtPy) > 0.002) {
+          parallaxRaf = requestAnimationFrame(stepParallax);
+        } else {
+          parallaxRaf = null;
+        }
+      };
+      const kickParallax = () => {
+        if (!parallaxRaf) parallaxRaf = requestAnimationFrame(stepParallax);
+      };
+      heroStage.addEventListener('pointermove', (e) => {
+        if (activeStateIdx !== 0) return;
+        const w = window.innerWidth || 1;
+        const h = window.innerHeight || 1;
+        tgtPx = Math.max(-1, Math.min(1, (e.clientX / w - 0.5) * 2));
+        tgtPy = Math.max(-1, Math.min(1, (e.clientY / h - 0.5) * 2));
+        kickParallax();
+      }, { passive: true });
+      heroStage.addEventListener('pointerleave', () => {
+        tgtPx = 0;
+        tgtPy = 0;
+        kickParallax();
+      });
+    }
 
     /* ================================================================
        THREE.JS PROCEDURAL LIT CANDLE (<= 600 KB gzipped layer)
@@ -2294,10 +3225,11 @@
       }
     }
 
-    // Per-state jar skin: Sacred Amber for the Citrus state, Sacred Botanicals otherwise
+    // Per-state jar skin: Sacred Amber for Opening (0) and Citrus (3), Sacred Botanicals for states 1–2
     function updateJarVisibility() {
       if (!amberJarGroup || !botJarGroup) return;
-      const isAmber = STATES[activeStateIdx].id === 3;
+      const id = STATES[activeStateIdx].id;
+      const isAmber = id === 0 || id === 3;
       amberJarGroup.visible = isAmber;
       botJarGroup.visible = !isAmber;
     }
@@ -2384,7 +3316,7 @@
 
       candleGroup = new THREE.Group();
       scene.add(candleGroup);
-      // Two-jar architecture: separate child groups for Sacred Amber (state 3) and Sacred Botanicals
+      // Two-jar architecture: separate child groups for Sacred Amber (states 0 & 3) and Sacred Botanicals
       amberJarGroup = new THREE.Group();
       candleGroup.add(amberJarGroup);
       botJarGroup = new THREE.Group();
@@ -2662,6 +3594,7 @@
       });
       flameMesh = new THREE.Mesh(flameGeo, flameMat);
       flameMesh.position.set(-0.004, 0.478, 0);
+      flameMesh.scale.set(0.72, 0.92, 0.72);
       candleGroup.add(flameMesh);
 
       // Soft warm glow halo sprite behind flame
@@ -2681,11 +3614,11 @@
         transparent: true,
         blending: THREE.AdditiveBlending,
         depthWrite: false,
-        opacity: 0.62
+        opacity: 0.40
       });
       haloSprite = new THREE.Sprite(haloMat);
       haloSprite.position.set(-0.004, 0.59, -0.02);
-      haloSprite.scale.set(0.68, 0.68, 1);
+      haloSprite.scale.set(0.50, 0.50, 1);
       candleGroup.add(haloSprite);
 
       // Warm PointLight emitting locally onto wax melt pool and glass rim
@@ -2765,21 +3698,22 @@
       const inVariant = smoothstep(0.11, 0.22, stageP);
       const baseScale = isMobile ? Math.min(0.92, visW * 0.50) : Math.min(1.36, visW * 0.24);
 
-      // Split hero (v3 revert): the jar lives in the RIGHT column in every hero
-      // state, opening included — text block left, jar never behind the headline
-      const splitX = isMobile ? visW * 0.24 : Math.min(1.22, visW * 0.23);
-      const openX = splitX;
-      const openY = isMobile ? -0.08 : -0.18;
+      // Opening state (v7 reference): oversized Sacred Amber jar right, overlapping the amber arc,
+      // blending smoothly into the split-hero variant pose as the user scrolls past 0.11..0.22
+      const openX = isMobile ? visW * 0.14 : visW * 0.20;
+      const openY = isMobile ? -0.24 : 0.03;
+      const openScaleMul = isMobile ? 1.03 : 1.27;
 
-      // Variant pose: same right column, subtle dial-reel tilt, never clipped
-      const variantX = splitX;
+      // Variant pose: right column, subtle dial-reel tilt, never clipped
+      const variantX = isMobile ? visW * 0.24 : Math.min(1.22, visW * 0.23);
       const variantY = isMobile ? -0.34 : -0.14;
+      const variantScaleMul = isMobile ? 0.94 : 1.02;
 
       let targetX = THREE.MathUtils.lerp(openX, variantX, inVariant);
       let targetY = THREE.MathUtils.lerp(openY, variantY, inVariant);
-      let targetScale = baseScale * THREE.MathUtils.lerp(1.0, isMobile ? 0.94 : 1.02, inVariant);
+      let targetScale = baseScale * THREE.MathUtils.lerp(openScaleMul, variantScaleMul, inVariant);
       let targetTiltZ = THREE.MathUtils.lerp(0.0, -0.09, inVariant);
-      let targetTiltX = THREE.MathUtils.lerp(0.03, 0.08, inVariant);
+      let targetTiltX = THREE.MathUtils.lerp(0.16, 0.08, inVariant);
 
       // Act 2 Descent: blend smoothly into #candle-land-target live viewport rect
       const landRect = landTarget.getBoundingClientRect();
@@ -2822,7 +3756,7 @@
         flameMat.uniforms.uTime.value = elapsedSec;
         const flicker = 1.75 + Math.sin(elapsedSec * 13.7) * 0.2 + Math.cos(elapsedSec * 23.1) * 0.12;
         flameLight.intensity = flicker;
-        haloSprite.material.opacity = 0.56 + Math.sin(elapsedSec * 11.3) * 0.08;
+        haloSprite.material.opacity = 0.36 + Math.sin(elapsedSec * 11.3) * 0.05;
       }
     }
 
@@ -2834,6 +3768,7 @@
       const pastHero = heroRect.bottom <= 48;
       topBar.classList.toggle('is-dark', overDarkHero || overDarkClose);
       topBar.classList.toggle('is-scrolled', pastHero);
+      topBar.classList.toggle('is-state-0', !pastHero && activeStateIdx === 0);
     }
 
     function initWaxPath() {
