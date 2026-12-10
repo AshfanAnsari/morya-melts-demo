@@ -1041,7 +1041,7 @@
         </div>
 
         <!-- Poster Candle for instant paint before WebGL ready -->
-        <img class="candle-poster" id="candle-poster" src="assets/sacred-amber-poster.webp" alt="" aria-hidden="true" />
+        <img class="candle-poster" id="candle-poster" src="assets/sacred-botanicals-poster.webp" alt="" aria-hidden="true" />
 
         <!-- Giant Two-Line Headline -->
         <div class="hero-headline-wrap">
@@ -1604,8 +1604,9 @@
     /* ================================================================
        THREE.JS PROCEDURAL LIT CANDLE (<= 600 KB gzipped layer)
        ================================================================ */
-    let renderer, scene, camera, candleGroup, waxMat, glassRimLight, flameLight, flameMat, flameMesh, haloSprite;
+    let renderer, scene, camera, candleGroup, amberJarGroup, botJarGroup, waxMat, glassRimLight, flameLight, flameMat, flameMesh, haloSprite;
     let labelFrontMat, labelCanvas, labelCtx, labelTexture;
+    let botCanvas, botCtx, botTexture, bandCanvas, bandCtx, bandTexture;
     let glReady = false;
     let renderActive = true;
     let rafId = null;
@@ -1643,6 +1644,273 @@
       ctx.arc(0, 6, 3.5, 0, Math.PI * 2);
       ctx.fill();
       ctx.restore();
+    }
+
+    // One petal/leaf silhouette from origin, pointing up (-y)
+    function petalPath(ctx, len, wid) {
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.quadraticCurveTo(wid, -len * 0.45, 0, -len);
+      ctx.quadraticCurveTo(-wid, -len * 0.45, 0, 0);
+      ctx.closePath();
+    }
+
+    function drawLeaf(ctx, x, y, len, angleDeg, fill) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate((angleDeg * Math.PI) / 180);
+      petalPath(ctx, len, len * 0.34);
+      ctx.fillStyle = fill;
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(20,32,14,0.35)';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(0, -4);
+      ctx.lineTo(0, -len + 6);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function drawPeony(ctx, x, y, r) {
+      const rings = [
+        { n: 9, f: 1.0, fill: '#d97f8a' },
+        { n: 7, f: 0.68, fill: '#e59aa1' },
+        { n: 5, f: 0.42, fill: '#eeb3b6' }
+      ];
+      rings.forEach((ring, ri) => {
+        for (let i = 0; i < ring.n; i++) {
+          const a = (i / ring.n) * Math.PI * 2 + ri * 0.5;
+          ctx.save();
+          ctx.translate(x, y);
+          ctx.rotate(a);
+          ctx.translate(0, -r * 0.30 * ring.f);
+          petalPath(ctx, r * ring.f, r * ring.f * 0.60);
+          ctx.fillStyle = ring.fill;
+          ctx.globalAlpha = 0.96;
+          ctx.fill();
+          ctx.restore();
+        }
+      });
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = '#a03d4a';
+      ctx.beginPath();
+      ctx.arc(x, y, r * 0.15, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#e9cd77';
+      for (let i = 0; i < 7; i++) {
+        const a = (i / 7) * Math.PI * 2;
+        ctx.beginPath();
+        ctx.arc(x + Math.cos(a) * r * 0.09, y + Math.sin(a) * r * 0.09, 2.4, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    function drawMarigold(ctx, x, y, r) {
+      const rings = [
+        { n: 14, f: 1.0, fill: '#cf701d' },
+        { n: 10, f: 0.62, fill: '#e08a2e' },
+        { n: 7, f: 0.36, fill: '#e79b3f' }
+      ];
+      rings.forEach((ring, ri) => {
+        for (let i = 0; i < ring.n; i++) {
+          const a = (i / ring.n) * Math.PI * 2 + ri * 0.35;
+          ctx.save();
+          ctx.translate(x, y);
+          ctx.rotate(a);
+          ctx.translate(0, -r * 0.26 * ring.f);
+          petalPath(ctx, r * ring.f, r * ring.f * 0.30);
+          ctx.fillStyle = ring.fill;
+          ctx.globalAlpha = 0.97;
+          ctx.fill();
+          ctx.restore();
+        }
+      });
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = '#b85c10';
+      ctx.beginPath();
+      ctx.arc(x, y, r * 0.14, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#f4b942';
+      for (let i = 0; i < 6; i++) {
+        const a = (i / 6) * Math.PI * 2 + 0.4;
+        ctx.beginPath();
+        ctx.arc(x + Math.cos(a) * r * 0.08, y + Math.sin(a) * r * 0.08, 2.2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    function drawBlueFlower(ctx, x, y, r) {
+      for (let i = 0; i < 5; i++) {
+        const a = (i / 5) * Math.PI * 2;
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(a);
+        ctx.translate(0, -r * 0.42);
+        petalPath(ctx, r * 0.72, r * 0.72 * 0.52);
+        ctx.fillStyle = '#7d94c4';
+        ctx.fill();
+        ctx.restore();
+      }
+      ctx.fillStyle = '#e8ca7d';
+      ctx.beginPath();
+      ctx.arc(x, y, r * 0.20, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    function drawBud(ctx, x, y, s, angleDeg) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate((angleDeg * Math.PI) / 180);
+      petalPath(ctx, 34 * s, 15 * s);
+      ctx.fillStyle = '#c95f6d';
+      ctx.fill();
+      ctx.restore();
+      drawLeaf(ctx, x, y + 4, 30 * s, angleDeg + 140, '#476f36');
+      drawLeaf(ctx, x, y + 4, 30 * s, angleDeg - 140, '#567f42');
+    }
+
+    // Four-point gold sparkle
+    function drawStar4(ctx, x, y, r) {
+      ctx.beginPath();
+      ctx.moveTo(0 + x, -r + y);
+      ctx.quadraticCurveTo(x + r * 0.16, y - r * 0.16, x + r, y);
+      ctx.quadraticCurveTo(x + r * 0.16, y + r * 0.16, x, y + r);
+      ctx.quadraticCurveTo(x - r * 0.16, y + r * 0.16, x - r, y);
+      ctx.quadraticCurveTo(x - r * 0.16, y - r * 0.16, x, y - r);
+      ctx.closePath();
+      ctx.fillStyle = '#e9cd77';
+      ctx.fill();
+    }
+
+    // Small hummingbird silhouette with colour blocks (reads as a bird at texture scale)
+    function drawHummingbird(ctx, x, y, s, flip) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.scale(flip * s, s);
+      // Tail feathers fanning down-left
+      ctx.strokeStyle = '#3d7a72';
+      ctx.lineWidth = 5;
+      ctx.lineCap = 'round';
+      for (const dy of [30, 42, 52]) {
+        ctx.beginPath();
+        ctx.moveTo(-34, 8);
+        ctx.lineTo(-74, dy);
+        ctx.stroke();
+      }
+      // Far wing (violet)
+      ctx.fillStyle = 'rgba(122,84,164,0.75)';
+      ctx.beginPath();
+      ctx.moveTo(-4, -8);
+      ctx.quadraticCurveTo(-26, -52, -52, -58);
+      ctx.quadraticCurveTo(-30, -22, -14, -4);
+      ctx.closePath();
+      ctx.fill();
+      // Body
+      ctx.fillStyle = '#3f8f6e';
+      ctx.save();
+      ctx.translate(0, 0);
+      ctx.rotate(-0.30);
+      ctx.beginPath();
+      ctx.ellipse(0, 0, 31, 19, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+      // Pale belly
+      ctx.fillStyle = '#9fd4a8';
+      ctx.beginPath();
+      ctx.ellipse(4, 8, 20, 9, -0.30, 0, Math.PI * 2);
+      ctx.fill();
+      // Near wing (brighter violet)
+      ctx.fillStyle = 'rgba(146,104,190,0.9)';
+      ctx.beginPath();
+      ctx.moveTo(-2, -10);
+      ctx.quadraticCurveTo(-18, -60, -44, -72);
+      ctx.quadraticCurveTo(-24, -28, -10, -6);
+      ctx.closePath();
+      ctx.fill();
+      // Head + ruby gorget
+      ctx.fillStyle = '#35795c';
+      ctx.beginPath();
+      ctx.arc(27, -15, 13, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#c2486b';
+      ctx.beginPath();
+      ctx.arc(24, -6, 7, 0, Math.PI * 2);
+      ctx.fill();
+      // Eye
+      ctx.fillStyle = '#141210';
+      ctx.beginPath();
+      ctx.arc(31, -18, 2.4, 0, Math.PI * 2);
+      ctx.fill();
+      // Long thin beak
+      ctx.strokeStyle = '#2b2118';
+      ctx.lineWidth = 3.5;
+      ctx.beginPath();
+      ctx.moveTo(38, -15);
+      ctx.lineTo(88, -9);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // Lotus in engraved dark bronze for the gold medallion (mirrors drawLotusMark)
+    function drawLotusDark(ctx, cx, baseY, scale) {
+      const angles = [-54, -36, -18, 0, 18, 36, 54];
+      const scales = [0.55, 0.72, 0.88, 1.0, 0.88, 0.72, 0.55];
+      ctx.save();
+      ctx.translate(cx, baseY);
+      ctx.scale(scale, scale);
+      ctx.strokeStyle = '#5f471a';
+      ctx.fillStyle = '#5f471a';
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.lineWidth = 6;
+      angles.forEach((deg, idx) => {
+        const s = scales[idx];
+        ctx.save();
+        ctx.rotate((deg * Math.PI) / 180);
+        ctx.scale(s, s);
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.quadraticCurveTo(17, -40, 0, -82);
+        ctx.quadraticCurveTo(-17, -40, 0, 0);
+        ctx.stroke();
+        ctx.restore();
+      });
+      ctx.lineWidth = 5;
+      ctx.beginPath();
+      ctx.arc(0, -72, 76, Math.PI * 0.22, Math.PI * 0.78);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(0, 6, 3.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    // One laurel branch: leaves sampled along a quadratic stem
+    function drawLaurel(ctx, cx, cy, side) {
+      const x0 = cx + side * 16, y0 = cy + 66;
+      const x1 = cx + side * 96, y1 = cy + 30;
+      const x2 = cx + side * 88, y2 = cy - 58;
+      ctx.strokeStyle = '#5f471a';
+      ctx.lineWidth = 3.5;
+      ctx.beginPath();
+      ctx.moveTo(x0, y0);
+      ctx.quadraticCurveTo(x1, y1, x2, y2);
+      ctx.stroke();
+      for (let i = 0; i < 6; i++) {
+        const t = 0.12 + (i / 6) * 0.82;
+        const px = (1 - t) * (1 - t) * x0 + 2 * (1 - t) * t * x1 + t * t * x2;
+        const py = (1 - t) * (1 - t) * y0 + 2 * (1 - t) * t * y1 + t * t * y2;
+        const tx = 2 * (1 - t) * (x1 - x0) + 2 * t * (x2 - x1);
+        const ty = 2 * (1 - t) * (y1 - y0) + 2 * t * (y2 - y1);
+        const tang = (Math.atan2(ty, tx) * 180) / Math.PI;
+        ctx.save();
+        ctx.translate(px, py);
+        ctx.rotate(((tang + 90 + side * 38) * Math.PI) / 180);
+        petalPath(ctx, 30, 10);
+        ctx.fillStyle = '#5f471a';
+        ctx.fill();
+        ctx.restore();
+      }
     }
 
     function drawJarLabel() {
@@ -1730,10 +1998,293 @@
       if (labelTexture) labelTexture.needsUpdate = true;
     }
 
+    // Antique-gold scrollwork rim band texture for Sacred Botanicals (2048x128)
+    function drawRimBand() {
+      if (!bandCtx) return;
+      const ctx = bandCtx;
+      const w = bandCanvas.width, h = bandCanvas.height;
+      const g = ctx.createLinearGradient(0, 0, 0, h);
+      g.addColorStop(0, '#97762f');
+      g.addColorStop(0.5, '#7c5f22');
+      g.addColorStop(1, '#8a6a29');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, w, h);
+      // Pinstripes
+      ctx.fillStyle = '#e8ca7d';
+      ctx.fillRect(0, 6, w, 3);
+      ctx.fillRect(0, 119, w, 3);
+      ctx.fillStyle = '#4a380f';
+      ctx.fillRect(0, 14, w, 2);
+      ctx.fillRect(0, 112, w, 2);
+      // Repeating engraved scroll motif, one cell every 128px (divides 2048 exactly)
+      for (let cell = 0; cell < w; cell += 128) {
+        const cx = cell + 64;
+        for (const pass of [0, 1]) {
+          ctx.strokeStyle = pass === 0 ? 'rgba(240,214,140,0.35)' : 'rgba(56,40,10,0.85)';
+          ctx.lineWidth = pass === 0 ? 2 : 4.5;
+          const oy = pass === 0 ? -2 : 0;
+          ctx.beginPath();
+          ctx.arc(cx - 30, 64 + oy, 16, -0.4, 3.6);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(cx - 30, 64 + oy, 7, -0.4, 3.6);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(cx + 30, 64 + oy, 16, Math.PI - 3.6, Math.PI + 0.4);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(cx + 30, 64 + oy, 7, Math.PI - 3.6, Math.PI + 0.4);
+          ctx.stroke();
+        }
+        // Centre diamond
+        ctx.save();
+        ctx.translate(cx, 64);
+        ctx.rotate(Math.PI / 4);
+        ctx.fillStyle = 'rgba(232,202,125,0.30)';
+        ctx.strokeStyle = 'rgba(56,40,10,0.85)';
+        ctx.lineWidth = 2.5;
+        ctx.fillRect(-7, -7, 14, 14);
+        ctx.strokeRect(-7, -7, 14, 14);
+        ctx.restore();
+      }
+      if (bandTexture) bandTexture.needsUpdate = true;
+    }
+
+    // Full-wrap hand-painted botanical texture with front medallion and back seal (2048x1024)
+    function drawBotanicalWrap() {
+      if (!botCtx) return;
+      const ctx = botCtx;
+      const w = botCanvas.width;
+      const h = botCanvas.height;
+
+      // Deep green painted ground with vertical falloff
+      const g = ctx.createLinearGradient(0, 0, 0, h);
+      g.addColorStop(0, '#5c7038');
+      g.addColorStop(0.35, '#43582a');
+      g.addColorStop(0.75, '#33461f');
+      g.addColorStop(1, '#243318');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, w, h);
+
+      // Soft warm glow behind the medallion
+      const glow = ctx.createRadialGradient(512, 520, 40, 512, 520, 430);
+      glow.addColorStop(0, 'rgba(233,214,150,0.20)');
+      glow.addColorStop(1, 'rgba(233,214,150,0)');
+      ctx.fillStyle = glow;
+      ctx.fillRect(0, 0, w, h);
+
+      // Winding stems behind the flowers
+      ctx.strokeStyle = '#2f4423';
+      ctx.lineWidth = 7;
+      ctx.lineCap = 'round';
+      const stems = [
+        [120, 980, 200, 640, 190, 300],
+        [900, 990, 850, 660, 880, 330],
+        [1080, 990, 1200, 620, 1180, 310],
+        [1620, 990, 1700, 640, 1560, 230],
+        [1980, 990, 1900, 620, 1880, 440]
+      ];
+      stems.forEach(([x0, y0, x1, y1, x2, y2]) => {
+        ctx.beginPath();
+        ctx.moveTo(x0, y0);
+        ctx.quadraticCurveTo(x1, y1, x2, y2);
+        ctx.stroke();
+      });
+
+      // Leaf scatter along the stems (greens + a teal accent leaf now and then)
+      const leafGreens = ['#476f36', '#567f42', '#6d9a58'];
+      const leafSpots = [
+        [150, 820, 74, -38], [215, 700, 66, 30], [140, 560, 70, -55], [240, 430, 60, 42],
+        [860, 830, 76, 38], [820, 690, 64, -30], [905, 560, 70, 55], [800, 430, 58, -42],
+        [1150, 830, 72, -34], [1230, 700, 62, 28], [1130, 560, 68, -50], [1245, 420, 56, 40],
+        [1660, 840, 74, 34], [1600, 700, 64, -28], [1740, 580, 70, 52], [1520, 400, 58, -40],
+        [1930, 830, 70, -30], [1860, 690, 62, 30], [1960, 560, 64, -48],
+        [420, 880, 66, -42], [620, 900, 70, 36], [1450, 900, 66, -36], [350, 160, 58, 150],
+        [700, 150, 60, 205], [1300, 140, 58, 160], [1800, 150, 60, 195]
+      ];
+      leafSpots.forEach(([x, y, len, ang], i) => {
+        drawLeaf(ctx, x, y, len, ang, i % 5 === 4 ? '#3d7a72' : leafGreens[i % 3]);
+      });
+
+      // Wrap-around flower clusters (back + sides, seen as the jar rotates)
+      drawMarigold(ctx, 1180, 300, 78);
+      drawPeony(ctx, 1560, 215, 64);
+      drawPeony(ctx, 1885, 435, 84);
+      drawPeony(ctx, 1330, 765, 88);
+      drawMarigold(ctx, 1720, 825, 74);
+      drawMarigold(ctx, 1995, 865, 56);
+      drawBlueFlower(ctx, 1210, 560, 26);
+      drawBlueFlower(ctx, 1830, 645, 24);
+      drawBud(ctx, 1090, 470, 1.0, -24);
+      drawBud(ctx, 1690, 350, 1.1, 20);
+      drawBud(ctx, 1470, 600, 0.9, -14);
+
+      // Front clusters flanking the medallion
+      drawPeony(ctx, 196, 286, 92);
+      drawMarigold(ctx, 872, 318, 76);
+      drawPeony(ctx, 168, 742, 84);
+      drawMarigold(ctx, 884, 768, 88);
+      drawBlueFlower(ctx, 300, 468, 26);
+      drawBlueFlower(ctx, 742, 452, 24);
+      drawBud(ctx, 330, 830, 1.0, 18);
+      drawBud(ctx, 700, 180, 1.0, -160);
+      drawBud(ctx, 250, 150, 0.9, 168);
+
+      // Gold star sparkles (fixed positions, kept clear of the medallion rect 250..775 x 270..810)
+      const stars = [
+        [120, 120, 16], [420, 90, 12], [660, 130, 18], [960, 180, 14], [1120, 120, 16],
+        [1420, 90, 13], [1760, 120, 17], [2010, 260, 13], [90, 430, 13], [980, 520, 15],
+        [1080, 700, 13], [1290, 460, 16], [1560, 560, 12], [1900, 700, 15], [480, 930, 15],
+        [760, 950, 12], [1180, 940, 16], [1620, 950, 13], [60, 700, 12], [1030, 880, 12]
+      ];
+      stars.forEach(([x, y, r]) => drawStar4(ctx, x, y, r));
+
+      // Hummingbirds flanking the medallion, beaks toward it
+      drawHummingbird(ctx, 208, 600, 1.0, 1);
+      drawHummingbird(ctx, 816, 600, 1.0, -1);
+
+      // ---- Central gold medallion (front, centred x=512) ----
+      const plaque = new Path2D();
+      plaque.moveTo(512, 285);
+      plaque.bezierCurveTo(560, 300, 585, 330, 640, 345);
+      plaque.bezierCurveTo(715, 365, 747, 430, 747, 520);
+      plaque.bezierCurveTo(747, 620, 700, 690, 620, 730);
+      plaque.bezierCurveTo(565, 756, 540, 772, 512, 795);
+      plaque.bezierCurveTo(484, 772, 459, 756, 404, 730);
+      plaque.bezierCurveTo(324, 690, 277, 620, 277, 520);
+      plaque.bezierCurveTo(277, 430, 309, 365, 384, 345);
+      plaque.bezierCurveTo(439, 330, 464, 300, 512, 285);
+      plaque.closePath();
+      const pg = ctx.createLinearGradient(0, 285, 0, 795);
+      pg.addColorStop(0, '#b08d3e');
+      pg.addColorStop(0.5, '#8a6a29');
+      pg.addColorStop(1, '#a07c33');
+      ctx.fillStyle = pg;
+      ctx.fill(plaque);
+      ctx.strokeStyle = '#e8ca7d';
+      ctx.lineWidth = 5;
+      ctx.stroke(plaque);
+      // Inset engraved field
+      ctx.save();
+      ctx.translate(512, 540);
+      ctx.scale(0.92, 0.92);
+      ctx.translate(-512, -540);
+      ctx.fillStyle = 'rgba(90,66,20,0.28)';
+      ctx.fill(plaque);
+      ctx.strokeStyle = 'rgba(70,52,16,0.85)';
+      ctx.lineWidth = 3;
+      ctx.stroke(plaque);
+      ctx.restore();
+      // Finial diamonds, top and bottom
+      for (const fy of [272, 808]) {
+        ctx.save();
+        ctx.translate(512, fy);
+        ctx.rotate(Math.PI / 4);
+        ctx.fillStyle = '#e8ca7d';
+        ctx.fillRect(-8, -8, 16, 16);
+        ctx.restore();
+      }
+
+      const hasLS = 'letterSpacing' in ctx;
+      // Arched "MORYA MELTS" over the lotus (letters along an arc, embossed)
+      const archText = 'MORYA MELTS';
+      const archR = 158;
+      const archCx = 512, archCy = 548;
+      const spread = 2.05; // radians total
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.font = '600 55px Fraunces, Georgia, serif';
+      for (let pass = 0; pass < 2; pass++) {
+        ctx.fillStyle = pass === 0 ? 'rgba(240,214,140,0.55)' : '#503c13';
+        const oy = pass === 0 ? 1.6 : 0;
+        for (let i = 0; i < archText.length; i++) {
+          const t = archText.length === 1 ? 0.5 : i / (archText.length - 1);
+          const ang = -spread / 2 + t * spread;
+          const lx = archCx + Math.sin(ang) * archR;
+          const ly = archCy - Math.cos(ang) * archR + oy;
+          ctx.save();
+          ctx.translate(lx, ly);
+          ctx.rotate(ang);
+          ctx.fillText(archText[i], 0, 0);
+          ctx.restore();
+        }
+      }
+      // Lotus + laurel at the medallion heart
+      drawLaurel(ctx, 512, 486, -1);
+      drawLaurel(ctx, 512, 486, 1);
+      drawLotusDark(ctx, 512, 512, 0.66);
+      for (const sx of [408, 616]) drawStar4(ctx, sx, 452, 11);
+
+      // Straight emblem lines (embossed: light offset pass, then dark)
+      if (hasLS) ctx.letterSpacing = '4px';
+      ctx.font = '600 57px Fraunces, Georgia, serif';
+      for (const pass of [0, 1]) {
+        ctx.fillStyle = pass === 0 ? 'rgba(240,214,140,0.55)' : '#503c13';
+        const oy = pass === 0 ? 1.6 : 0;
+        ctx.fillText('SACRED', 512, 592 + oy);
+        ctx.fillText('BOTANICALS', 512, 654 + oy);
+      }
+      // Divider
+      ctx.strokeStyle = '#503c13';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(402, 692);
+      ctx.lineTo(494, 692);
+      ctx.moveTo(530, 692);
+      ctx.lineTo(622, 692);
+      ctx.stroke();
+      ctx.save();
+      ctx.translate(512, 692);
+      ctx.rotate(Math.PI / 4);
+      ctx.fillStyle = '#503c13';
+      ctx.fillRect(-4.5, -4.5, 9, 9);
+      ctx.restore();
+      // Base line
+      if (hasLS) ctx.letterSpacing = '5px';
+      ctx.font = '600 27px Archivo, sans-serif';
+      for (const pass of [0, 1]) {
+        ctx.fillStyle = pass === 0 ? 'rgba(240,214,140,0.55)' : '#503c13';
+        const oy = pass === 0 ? 1.4 : 0;
+        ctx.fillText('HAND-POURED', 512, 726 + oy);
+        ctx.fillText('SOY CANDLE', 512, 758 + oy);
+      }
+      if (hasLS) ctx.letterSpacing = '0px';
+
+      // ---- Back seal (x=1536, faces away at rest): gold disc, wreath, lotus ----
+      const sealG = ctx.createRadialGradient(1536, 470, 20, 1536, 470, 150);
+      sealG.addColorStop(0, '#b08d3e');
+      sealG.addColorStop(1, '#86682c');
+      ctx.fillStyle = sealG;
+      ctx.beginPath();
+      ctx.arc(1536, 470, 148, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = '#e8ca7d';
+      ctx.lineWidth = 4;
+      ctx.stroke();
+      ctx.strokeStyle = 'rgba(70,52,16,0.85)';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.arc(1536, 470, 132, 0, Math.PI * 2);
+      ctx.stroke();
+      drawLotusDark(ctx, 1536, 486, 0.62);
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillStyle = '#503c13';
+      ctx.font = '600 38px Fraunces, Georgia, serif';
+      ctx.fillText('MORYA MELTS', 1536, 566);
+      if (hasLS) ctx.letterSpacing = '3px';
+      ctx.font = '600 24px Archivo, sans-serif';
+      ctx.fillText('SACRED BOTANICALS', 1536, 606);
+      if (hasLS) ctx.letterSpacing = '0px';
+
+      if (botTexture) botTexture.needsUpdate = true;
+    }
+
     function syncJarAppearance(state) {
       if (!THREE) return;
       targetWaxColor.set(state.waxHex);
       targetRimColor.set(state.rimHex);
+      updateJarVisibility();
       if (reducedMotion && glReady) {
         currentWaxColor.copy(targetWaxColor);
         currentRimColor.copy(targetRimColor);
@@ -1741,6 +2292,14 @@
         glassRimLight.color.copy(currentRimColor);
         renderer.render(scene, camera);
       }
+    }
+
+    // Per-state jar skin: Sacred Amber for the Citrus state, Sacred Botanicals otherwise
+    function updateJarVisibility() {
+      if (!amberJarGroup || !botJarGroup) return;
+      const isAmber = STATES[activeStateIdx].id === 3;
+      amberJarGroup.visible = isAmber;
+      botJarGroup.visible = !isAmber;
     }
 
     function createStudioEnvironment(glRenderer) {
@@ -1825,6 +2384,11 @@
 
       candleGroup = new THREE.Group();
       scene.add(candleGroup);
+      // Two-jar architecture: separate child groups for Sacred Amber (state 3) and Sacred Botanicals
+      amberJarGroup = new THREE.Group();
+      candleGroup.add(amberJarGroup);
+      botJarGroup = new THREE.Group();
+      candleGroup.add(botJarGroup);
 
       // 1. Fluted Amber-Tinted Glass Jar (LatheGeometry with vertical flutes per GLASS-STANDARD)
       const jarProfile = [
@@ -1869,7 +2433,7 @@
         depthWrite: false
       });
       const glassMesh = new THREE.Mesh(glassGeo, glassMat);
-      candleGroup.add(glassMesh);
+      amberJarGroup.add(glassMesh);
 
       // Thick Heavy Glass Base Disc with warm thickness shading (GLASS-STANDARD)
       const baseGeo = new THREE.CylinderGeometry(0.468, 0.432, 0.145, 32);
@@ -1884,7 +2448,7 @@
       });
       const baseMesh = new THREE.Mesh(baseGeo, baseMat);
       baseMesh.position.y = -0.565;
-      candleGroup.add(baseMesh);
+      amberJarGroup.add(baseMesh);
 
       // Top Curved Specular Glass Rim Ring
       const rimGeo = new THREE.TorusGeometry(0.525, 0.017, 10, 36);
@@ -1899,7 +2463,7 @@
       const rimMesh = new THREE.Mesh(rimGeo, rimMat);
       rimMesh.rotation.x = Math.PI / 2;
       rimMesh.position.y = 0.548;
-      candleGroup.add(rimMesh);
+      amberJarGroup.add(rimMesh);
 
       // 2. Sculpted Wax Body with subtle concave melt-pool surface
       const waxProfile = [
@@ -1955,7 +2519,72 @@
       });
       const labelMesh = new THREE.Mesh(labelGeo, labelFrontMat);
       labelMesh.position.y = -0.04;
-      candleGroup.add(labelMesh);
+      amberJarGroup.add(labelMesh);
+
+      // 3b. Sacred Botanicals Jar (smooth olive glass, gold rim band, painted floral wrap)
+      const botGlassGeo = new THREE.LatheGeometry(jarProfile, 36);
+      const botGlassMat = new THREE.MeshPhysicalMaterial({
+        color: '#86914c', roughness: 0.05, metalness: 0.02, clearcoat: 1.0,
+        clearcoatRoughness: 0.04, ior: 1.52, reflectivity: 1.0, envMapIntensity: 1.85,
+        transparent: true, opacity: 0.32, depthWrite: false
+      });
+      const botGlassMesh = new THREE.Mesh(botGlassGeo, botGlassMat);
+      botJarGroup.add(botGlassMesh);
+
+      const botBaseGeo = new THREE.CylinderGeometry(0.468, 0.432, 0.145, 32);
+      const botBaseMat = new THREE.MeshStandardMaterial({
+        color: '#66703a', roughness: 0.14, metalness: 0.12, envMapIntensity: 1.5,
+        transparent: true, opacity: 0.5, depthWrite: false
+      });
+      const botBaseMesh = new THREE.Mesh(botBaseGeo, botBaseMat);
+      botBaseMesh.position.y = -0.565;
+      botJarGroup.add(botBaseMesh);
+
+      const botRimGeo = new THREE.TorusGeometry(0.525, 0.015, 10, 36);
+      const botRimMat = new THREE.MeshStandardMaterial({
+        color: '#9a7b34', roughness: 0.32, metalness: 0.72, envMapIntensity: 1.6
+      });
+      const botRimMesh = new THREE.Mesh(botRimGeo, botRimMat);
+      botRimMesh.rotation.x = Math.PI / 2;
+      botRimMesh.position.y = 0.552;
+      botJarGroup.add(botRimMesh);
+
+      // Engraved antique-gold rim band canvas texture
+      bandCanvas = document.createElement('canvas');
+      bandCanvas.width = 2048;
+      bandCanvas.height = 128;
+      bandCtx = bandCanvas.getContext('2d');
+      bandTexture = new THREE.CanvasTexture(bandCanvas);
+      bandTexture.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+      bandTexture.colorSpace = THREE.SRGBColorSpace;
+      drawRimBand();
+
+      const bandGeo = new THREE.CylinderGeometry(0.549, 0.546, 0.115, 64, 1, true, -Math.PI / 2, Math.PI * 2);
+      const bandMat = new THREE.MeshStandardMaterial({
+        map: bandTexture, metalness: 0.55, roughness: 0.38, envMapIntensity: 1.4
+      });
+      const bandMesh = new THREE.Mesh(bandGeo, bandMat);
+      bandMesh.position.y = 0.4975;
+      botJarGroup.add(bandMesh);
+
+      // Hand-painted botanical wrap canvas texture + front medallion
+      botCanvas = document.createElement('canvas');
+      botCanvas.width = 2048;
+      botCanvas.height = 1024;
+      botCtx = botCanvas.getContext('2d');
+      botTexture = new THREE.CanvasTexture(botCanvas);
+      botTexture.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+      botTexture.colorSpace = THREE.SRGBColorSpace;
+      drawBotanicalWrap();
+
+      const wrapGeo = new THREE.CylinderGeometry(0.547, 0.500, 1.00, 64, 1, true, -Math.PI / 2, Math.PI * 2);
+      const wrapMat = new THREE.MeshStandardMaterial({
+        map: botTexture, transparent: false, roughness: 0.46, metalness: 0.06,
+        envMapIntensity: 0.7, depthWrite: true
+      });
+      const wrapMesh = new THREE.Mesh(wrapGeo, wrapMat);
+      wrapMesh.position.y = 0.02;
+      botJarGroup.add(wrapMesh);
 
       // 4. Braided Cotton Wick + Glowing Ember Tip
       const wickCurve = new THREE.CatmullRomCurve3([
@@ -2064,12 +2693,15 @@
       flameLight.position.set(0, 0.58, 0.05);
       candleGroup.add(flameLight);
 
+      updateJarVisibility();
       glReady = true;
 
-      // Redraw jar label once Fraunces & Archivo finish loading
+      // Redraw jar label, botanical wrap and rim band once Fraunces & Archivo finish loading
       if (document.fonts && document.fonts.ready) {
         document.fonts.ready.then(() => {
           drawJarLabel();
+          drawBotanicalWrap();
+          drawRimBand();
           if (reducedMotion) renderer.render(scene, camera);
         });
       }
