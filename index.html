@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Morya Melts — Handmade Scented Candles</title>
   <meta name="description" content="Morya Melts by Kajal — Handmade Scented Candles. Unique, budget-friendly, aesthetic creations with pan-India delivery. Order on WhatsApp." />
-  <meta name="theme-color" content="#2c0a12" />
+  <meta name="theme-color" content="#f2e9d8" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62.5..125,400..800&family=Fraunces:ital,opsz,wght@0,9..144,300..500;1,9..144,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62.5..125,400..800&family=Fraunces:ital,opsz,wght@0,9..144,300..500;1,9..144,400&family=Ms+Madi&display=swap" rel="stylesheet" />
 
   <script type="application/ld+json">
   {
@@ -43,83 +43,40 @@
 
   <style>
     :root {
-      /* VOLT Palette Tokens — Maroon Lead Story */
+      /* VOLT Palette Tokens */
       --cream: #f2e9d8;
       --soft-cream: #fffdf6;
       --cream-alt: #f6efdd;
       --ink: #16110b;
-      --ink-muted: rgba(22, 17, 11, 0.72);
+      --ink-muted: rgba(22, 17, 11, 0.64);
       --maroon: #40121c;
       --maroon-mid: #5c1a28;
-      --maroon-seaglass: #531825;
       --maroon-deep: #2c0a12;
       --bronze: #b4762a;
-      --amber: #e8a446;
       --pale-gold: #d9cba6;
-      --blush: #f4ccd4;
+      --clay: #c9a189;
       --olive-bronze: #6b5b3e;
 
-      /* Hero Variant Grounds (all inside maroon family) */
-      --ground-open: #2c0a12;
-      --ground-lotus: #40121c;
-      --ground-seaglass: #531825;
+      /* Hero Variant Grounds */
+      --ground-open: #f2e9d8;
+      --ground-lotus: #e1e9ed;
+      --ground-seaglass: #dce7e0;
       --ground-citrus: #40121c;
-
-      /* Claymorphism Component Tokens */
-      --clay-cream-bg: linear-gradient(165deg, #fbf6ec 0%, #eadbc0 100%);
-      --clay-cream-shadow:
-        0 12px 24px -6px rgba(16, 3, 6, 0.50),
-        0 4px 10px -2px rgba(16, 3, 6, 0.30),
-        inset 0 4px 7px rgba(255, 255, 255, 0.86),
-        inset 0 -5px 9px rgba(176, 146, 110, 0.44);
-
-      --clay-amber-bg: linear-gradient(165deg, #f8cf82 0%, #d48830 100%);
-      --clay-amber-shadow:
-        0 12px 26px -6px rgba(16, 3, 6, 0.54),
-        0 4px 10px -2px rgba(16, 3, 6, 0.32),
-        inset 0 4px 7px rgba(255, 246, 214, 0.80),
-        inset 0 -5px 9px rgba(140, 72, 12, 0.48);
-
-      --clay-blush-bg: linear-gradient(165deg, #fae0e5 0%, #dfabb6 100%);
-      --clay-blush-shadow:
-        0 12px 24px -6px rgba(16, 3, 6, 0.48),
-        0 4px 10px -2px rgba(16, 3, 6, 0.30),
-        inset 0 4px 7px rgba(255, 248, 250, 0.84),
-        inset 0 -5px 9px rgba(158, 90, 106, 0.44);
-
-      --clay-maroon-bg: linear-gradient(165deg, #6d2232 0%, #46121e 100%);
-      --clay-maroon-shadow:
-        0 14px 28px -6px rgba(12, 2, 5, 0.62),
-        0 4px 10px -2px rgba(12, 2, 5, 0.42),
-        inset 0 3px 6px rgba(242, 233, 216, 0.22),
-        inset 0 -5px 10px rgba(24, 4, 9, 0.68);
-
-      --clay-pressed-shadow:
-        0 2px 6px rgba(12, 2, 5, 0.45),
-        inset 0 4px 9px rgba(16, 3, 6, 0.52),
-        inset 0 -2px 5px rgba(255, 255, 255, 0.30);
-
-      /* Subtle stitched-ring maroon pattern (warm craft texture, no dot grid) */
-      --maroon-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23993046' stroke-opacity='0.24' stroke-width='1.15' stroke-dasharray='3 5'%3E%3Ccircle cx='36' cy='36' r='22'/%3E%3Cpath d='M0 36 Q18 22 36 36 T72 36'/%3E%3Cpath d='M36 27 L45 36 L36 45 L27 36 Z' stroke-dasharray='none' stroke-opacity='0.14'/%3E%3C/g%3E%3C/svg%3E");
 
       /* Typography */
       --font-display: 'Archivo', sans-serif;
       --font-serif: 'Fraunces', Georgia, serif;
       --font-sans: 'Archivo', sans-serif;
+      --font-script: 'Ms Madi', cursive;
 
       --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
       --ease-wipe: cubic-bezier(0.76, 0, 0.24, 1);
 
-      /* Active stage theme tokens (all maroon world with cream type) */
-      --stage-ink: #f2e9d8;
-      --stage-ink-soft: rgba(242, 233, 216, 0.80);
-      --stage-line: rgba(242, 233, 216, 0.24);
-      --stage-thumb-ring: #f5c878;
-
-      /* Live jar screen coordinates (updated dynamically by JS, defaults match desktop/mobile) */
-      --jar-x: 74%;
-      --jar-y: 50%;
-      --jar-base-y: 66%;
+      /* Active stage theme tokens (updated dynamically) */
+      --stage-ink: #16110b;
+      --stage-ink-soft: rgba(22, 17, 11, 0.66);
+      --stage-line: rgba(22, 17, 11, 0.14);
+      --stage-thumb-ring: #16110b;
     }
 
     *, *::before, *::after {
@@ -129,8 +86,8 @@
     }
 
     html {
-      background-color: var(--maroon-deep);
-      color: var(--cream);
+      background-color: var(--cream);
+      color: var(--ink);
       font-family: var(--font-sans);
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
@@ -138,8 +95,8 @@
     }
 
     body {
-      background-color: var(--maroon-deep);
-      color: var(--cream);
+      background-color: var(--cream);
+      color: var(--ink);
       overflow-x: clip;
       min-height: 100vh;
     }
@@ -155,92 +112,11 @@
     }
 
     :focus-visible {
-      outline: 2px solid var(--amber);
+      outline: 2px solid var(--bronze);
       outline-offset: 3px;
     }
 
-    /* CSS-Only Film Grain Overlay (SVG feTurbulence data-URI, opacity <= 0.05) */
-    .film-grain {
-      position: fixed;
-      inset: 0;
-      z-index: 32;
-      pointer-events: none;
-      opacity: 0.044;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
-      background-repeat: repeat;
-    }
-
-    /* Shared Claymorphism Helpers */
-    .clay-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      border-radius: 999px;
-      padding: 6px 13px;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      border: none;
-      white-space: nowrap;
-    }
-
-    .clay-cream {
-      background: var(--clay-cream-bg);
-      color: var(--ink);
-      box-shadow: var(--clay-cream-shadow);
-    }
-
-    .clay-amber {
-      background: var(--clay-amber-bg);
-      color: var(--ink);
-      box-shadow: var(--clay-amber-shadow);
-    }
-
-    .clay-blush {
-      background: var(--clay-blush-bg);
-      color: var(--maroon-deep);
-      box-shadow: var(--clay-blush-shadow);
-    }
-
-    .clay-maroon {
-      background: var(--clay-maroon-bg);
-      color: var(--cream);
-      box-shadow: var(--clay-maroon-shadow);
-    }
-
-    .clay-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 9px;
-      border-radius: 999px;
-      text-decoration: none;
-      font-weight: 700;
-      letter-spacing: 0.01em;
-      cursor: pointer;
-      border: none;
-      transition: transform 180ms var(--ease-editorial), box-shadow 180ms var(--ease-editorial), filter 180ms var(--ease-editorial);
-    }
-
-    .clay-btn--amber {
-      background: var(--clay-amber-bg);
-      color: var(--ink);
-      box-shadow: var(--clay-amber-shadow);
-    }
-
-    .clay-btn:hover {
-      transform: translateY(-2px);
-      filter: brightness(1.04);
-    }
-
-    .clay-btn:active {
-      transform: scale(0.95);
-      box-shadow: var(--clay-pressed-shadow);
-      filter: brightness(0.97);
-    }
-
-    /* Fixed Top Bar (Jakob's Law positions unchanged; skinned as puffy clay pills) */
+    /* Fixed Top Bar (Reel Choreography: tiny wordmark centered, two tiny links at edges) */
     .top-bar {
       position: fixed;
       top: 0;
@@ -250,51 +126,51 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 14px 18px;
+      padding: 16px 20px;
       pointer-events: none;
-      color: var(--cream);
+      color: var(--ink);
       background-color: transparent;
+      transition: background-color 280ms var(--ease-editorial);
+    }
+
+    .top-bar.is-scrolled {
+      background-color: rgba(242, 233, 216, 0.94);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    .top-bar.is-dark {
+      color: var(--cream);
+    }
+
+    .top-bar.is-dark.is-scrolled {
+      background-color: rgba(44, 10, 18, 0.94);
     }
 
     .top-bar__link,
     .top-bar__wordmark {
       pointer-events: auto;
       text-decoration: none;
-      border-radius: 999px;
-      transition: transform 180ms var(--ease-editorial), box-shadow 180ms var(--ease-editorial), filter 180ms var(--ease-editorial);
+      transition: opacity 240ms var(--ease-editorial);
     }
 
     .top-bar__link {
       font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.03em;
-      padding: 8px 14px;
-      background: var(--clay-maroon-bg);
-      color: var(--cream);
-      box-shadow: var(--clay-maroon-shadow);
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      opacity: 0.78;
+      padding: 4px 2px;
+    }
+
+    .top-bar__link:hover {
+      opacity: 1;
     }
 
     .top-bar__wordmark {
       font-family: var(--font-serif);
-      font-weight: 500;
-      font-size: 16px;
+      font-weight: 400;
+      font-size: 17px;
       letter-spacing: -0.01em;
-      padding: 7px 16px;
-      background: var(--clay-cream-bg);
-      color: var(--maroon-deep);
-      box-shadow: var(--clay-cream-shadow);
-    }
-
-    .top-bar__link:hover,
-    .top-bar__wordmark:hover {
-      transform: translateY(-1px);
-      filter: brightness(1.05);
-    }
-
-    .top-bar__link:active,
-    .top-bar__wordmark:active {
-      transform: scale(0.95);
-      box-shadow: var(--clay-pressed-shadow);
     }
 
     /* Fixed 3D Candle Canvas spanning Act 1 & Act 2 */
@@ -313,13 +189,14 @@
       opacity: 1;
     }
 
-    /* Poster-First Candle Fallback (aligned right for split hero) */
+    /* Poster-First Candle Fallback / Pre-WebGL Layer */
     .candle-poster {
       position: absolute;
-      left: var(--jar-x);
-      top: var(--jar-y);
-      transform: translate(-50%, -48%);
-      width: clamp(132px, 34vw, 228px);
+      /* Split hero (v3 revert): poster sits in the right column, where the jar lives */
+      left: 74%;
+      top: 52%;
+      transform: translate(-50%, -44%);
+      width: clamp(172px, 36vw, 254px);
       height: auto;
       z-index: 14;
       pointer-events: none;
@@ -332,16 +209,8 @@
       visibility: hidden;
     }
 
-    .candle-poster--land {
-      position: relative;
-      left: auto;
-      top: auto;
-      transform: none;
-      width: clamp(124px, 24vw, 192px);
-    }
-
     /* ================================================================
-       ACT 1: PINNED STAGE (Split Hero: Text LEFT, Candle Jar RIGHT)
+       ACT 1: PINNED STAGE (Scroll-scrubbed rotation + full-bleed wipe)
        ================================================================ */
     .hero-wrap {
       position: relative;
@@ -361,6 +230,13 @@
       color: var(--stage-ink);
     }
 
+    .hero-stage[data-theme="dark"] {
+      --stage-ink: #f2e9d8;
+      --stage-ink-soft: rgba(242, 233, 216, 0.74);
+      --stage-line: rgba(242, 233, 216, 0.24);
+      --stage-thumb-ring: #f2e9d8;
+    }
+
     .stage-bg {
       position: absolute;
       inset: 0;
@@ -377,75 +253,7 @@
       clip-path: inset(100% 0 0 0);
     }
 
-    .stage-pattern {
-      position: absolute;
-      inset: 0;
-      z-index: 2;
-      pointer-events: none;
-      background-image: var(--maroon-pattern);
-      opacity: 0.72;
-    }
-
-    /* Warm Candle-Glow Radial Vignette centred behind the RIGHT-side jar */
-    .stage-glows {
-      position: absolute;
-      inset: 0;
-      z-index: 3;
-      pointer-events: none;
-    }
-
-    .stage-glow {
-      position: absolute;
-      inset: 0;
-      opacity: 0;
-      transition: opacity 520ms var(--ease-editorial);
-    }
-
-    .stage-glow.is-active {
-      opacity: 1;
-    }
-
-    .stage-glow[data-glow="0"] {
-      background:
-        radial-gradient(ellipse 68% 62% at var(--jar-x) var(--jar-y), rgba(246, 178, 76, 0.44) 0%, rgba(180, 118, 42, 0.16) 44%, transparent 74%),
-        radial-gradient(ellipse 95% 85% at 22% 52%, rgba(92, 26, 40, 0.28) 0%, transparent 66%);
-    }
-
-    .stage-glow[data-glow="1"] {
-      background:
-        radial-gradient(ellipse 68% 62% at var(--jar-x) var(--jar-y), rgba(240, 168, 186, 0.42) 0%, rgba(196, 110, 136, 0.16) 44%, transparent 74%),
-        radial-gradient(ellipse 95% 85% at 22% 52%, rgba(92, 26, 40, 0.24) 0%, transparent 66%);
-    }
-
-    .stage-glow[data-glow="2"] {
-      background:
-        radial-gradient(ellipse 68% 62% at var(--jar-x) var(--jar-y), rgba(140, 206, 188, 0.36) 0%, rgba(92, 147, 130, 0.15) 44%, transparent 74%),
-        radial-gradient(ellipse 95% 85% at 22% 52%, rgba(92, 26, 40, 0.24) 0%, transparent 66%);
-    }
-
-    .stage-glow[data-glow="3"] {
-      background:
-        radial-gradient(ellipse 68% 62% at var(--jar-x) var(--jar-y), rgba(248, 178, 66, 0.48) 0%, rgba(180, 118, 42, 0.18) 44%, transparent 74%),
-        radial-gradient(ellipse 95% 85% at 22% 52%, rgba(92, 26, 40, 0.26) 0%, transparent 66%);
-    }
-
-    /* Soft Floor Shadow directly beneath the jar's right-side resting position */
-    .jar-floor-shadow {
-      position: absolute;
-      left: var(--jar-x);
-      top: var(--jar-base-y);
-      transform: translate(-50%, -25%);
-      width: clamp(132px, 34vw, 250px);
-      height: clamp(32px, 6.5vw, 54px);
-      z-index: 4;
-      pointer-events: none;
-      border-radius: 50%;
-      background: radial-gradient(ellipse at center, rgba(14, 2, 5, 0.72) 0%, rgba(14, 2, 5, 0.30) 48%, transparent 74%);
-      filter: blur(5px);
-      transition: opacity 240ms var(--ease-editorial);
-    }
-
-    /* Ingredient Parallax Layers (2 depth planes per state, transform-only) */
+    /* Ambient Floaters (per variant, subtle, behind candle) */
     .floaters {
       position: absolute;
       inset: 0;
@@ -465,24 +273,10 @@
       opacity: 1;
     }
 
-    .floater-plane {
-      position: absolute;
-      inset: 0;
-      will-change: transform;
-    }
-
-    .floater-plane[data-depth="back"] .floater {
-      opacity: 0.72;
-    }
-
-    .floater-plane[data-depth="front"] .floater {
-      opacity: 0.92;
-      filter: drop-shadow(0 8px 14px rgba(14, 2, 5, 0.42));
-    }
-
     .floater {
       position: absolute;
       will-change: transform;
+      opacity: 0.42;
       animation: floater-drift var(--dur, 12s) ease-in-out infinite alternate;
       animation-delay: var(--delay, 0s);
     }
@@ -492,47 +286,54 @@
         transform: translate3d(0, 0, 0) rotate(var(--r0, 0deg));
       }
       100% {
-        transform: translate3d(var(--dx, 10px), var(--dy, -16px), 0) rotate(var(--r1, 14deg));
+        transform: translate3d(var(--dx, 10px), var(--dy, -18px), 0) rotate(var(--r1, 14deg));
       }
     }
 
-    /* Split Foreground: LEFT Text Column + RIGHT Open Stage for WebGL Jar */
-    .hero-split {
-      position: relative;
-      z-index: 18;
-      width: 100%;
-      height: 100%;
-      max-width: 1240px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      padding: clamp(68px, 10vh, 92px) clamp(16px, 4vw, 52px) clamp(98px, 13vh, 118px);
+    /* Giant Two-Line Headline Behind the Candle */
+    .hero-headline-wrap {
+      position: absolute;
+      inset: 0;
+      z-index: 8;
       pointer-events: none;
-    }
-
-    .hero-left {
-      width: 53%;
-      max-width: 580px;
       display: flex;
       flex-direction: column;
-      align-items: flex-start;
-      gap: clamp(8px, 1.4vh, 14px);
-      pointer-events: auto;
+      justify-content: flex-start;
+      padding: clamp(72px, 12vh, 118px) clamp(16px, 4vw, 48px) 0;
+      transition: transform 640ms var(--ease-editorial);
     }
 
-    .hero-badge {
-      font-size: 10.5px;
-      padding: 5px 12px;
-      letter-spacing: 0.06em;
+    /* Split hero (v3 revert): the opening state uses the same LEFT text column
+       as the variant states — the jar sits right, never centred behind the type */
+    .hero-stage[data-state="0"] .hero-headline-wrap {
+      align-items: flex-start;
+      text-align: left;
+      padding-top: clamp(78px, 13.5vh, 126px);
+    }
+
+    .hero-stage:not([data-state="0"]) .hero-headline-wrap {
+      align-items: flex-start;
+      text-align: left;
+      padding-top: clamp(78px, 13.5vh, 126px);
+    }
+
+    .lockup-script {
+      font-family: var(--font-script);
+      font-size: clamp(28px, 8vw, 44px);
+      line-height: 1.1;
+      margin-bottom: 6px;
+      color: var(--stage-ink);
     }
 
     .hero-headline {
       font-family: var(--font-display);
-      font-weight: 800;
-      font-stretch: 86%;
-      font-size: clamp(46px, 7.6vw, 112px);
+      font-weight: 700;
+      font-stretch: 92%;
+      /* Split hero (v3 revert): capped so the longest line stays in the left
+         column and never runs under the jar on the right */
+      font-size: clamp(56px, 16vw, 200px);
       line-height: 0.88;
-      letter-spacing: -0.032em;
+      letter-spacing: -0.035em;
       text-transform: uppercase;
       color: var(--stage-ink);
       max-width: 100%;
@@ -540,18 +341,17 @@
 
     .hero-stage[data-state="1"] .hero-headline,
     .hero-stage[data-state="2"] .hero-headline {
-      font-size: clamp(44px, 7.2vw, 106px);
+      font-size: clamp(54px, 15.5vw, 196px);
     }
 
     .hero-stage[data-state="3"] .hero-headline {
-      font-stretch: 74%;
-      font-size: clamp(34px, 5.8vw, 88px);
+      font-stretch: 82%;
+      font-size: clamp(38px, 10.5vw, 150px);
     }
 
     .hero-line {
       display: block;
       overflow: hidden;
-      white-space: nowrap;
       padding-bottom: 0.04em;
     }
 
@@ -561,166 +361,88 @@
       white-space: pre;
     }
 
+    /* Bottom Stage UI: caption left, thumbnail switcher center, scroll hint right */
+    .hero-footer {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: clamp(20px, 4vh, 34px);
+      z-index: 22;
+      padding: 0 clamp(16px, 4vw, 48px);
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: end;
+      gap: 12px;
+      pointer-events: none;
+    }
+
     .hero-caption {
-      max-width: 100%;
+      justify-self: start;
+      max-width: 240px;
+      pointer-events: auto;
     }
 
     .hero-caption__title {
       font-family: var(--font-serif);
       font-weight: 400;
-      font-size: clamp(16px, 2vw, 22px);
-      line-height: 1.18;
+      font-size: clamp(15px, 2vw, 20px);
+      line-height: 1.2;
       color: var(--stage-ink);
     }
 
+    .hero-stage[data-state="0"] #caption-title {
+      text-transform: uppercase;
+      letter-spacing: 0.34em;
+      font-size: 12px;
+    }
+
     .hero-caption__sub {
-      margin-top: 3px;
-      font-size: clamp(11.5px, 1.3vw, 13px);
+      margin-top: 4px;
+      font-size: 12px;
       font-weight: 500;
       letter-spacing: 0.02em;
       color: var(--stage-ink-soft);
     }
 
-    /* Clay Spec Chips inside Left Block */
-    .hero-specs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-      max-width: 100%;
-    }
-
-    .spec-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 11.5px;
-      font-weight: 700;
-      letter-spacing: 0.015em;
-      white-space: nowrap;
-      line-height: 1.1;
-      transition: transform 180ms var(--ease-editorial), box-shadow 180ms var(--ease-editorial);
-    }
-
-    .spec-chip:active {
-      transform: scale(0.95);
-      box-shadow: var(--clay-pressed-shadow);
-    }
-
-    .spec-chip--cream {
-      background: var(--clay-cream-bg);
-      color: var(--ink);
-      box-shadow: var(--clay-cream-shadow);
-    }
-
-    .spec-chip--blush {
-      background: var(--clay-blush-bg);
-      color: var(--maroon-deep);
-      box-shadow: var(--clay-blush-shadow);
-    }
-
-    .spec-chip--amber {
-      background: var(--clay-amber-bg);
-      color: var(--ink);
-      box-shadow: var(--clay-amber-shadow);
-    }
-
-    .spec-chip--maroon {
-      background: var(--clay-maroon-bg);
-      color: var(--cream);
-      box-shadow: var(--clay-maroon-shadow);
-    }
-
-    .hero-cta-wrap {
-      margin-top: 2px;
-    }
-
-    .hero-cta {
-      padding: 12px 20px;
-      font-size: 13.5px;
-    }
-
-    /* Right-column subtle clay wax-seal accent in open corner (never overlaps jar) */
-    .hero-right-seals {
-      position: absolute;
-      right: clamp(14px, 4vw, 48px);
-      top: clamp(72px, 11vh, 96px);
-      z-index: 16;
-      pointer-events: none;
-    }
-
-    .hero-seal-chip {
-      font-size: 10px;
-      padding: 5px 11px;
-      letter-spacing: 0.06em;
-    }
-
-    /* Bottom Stage UI: Puffy Clay Thumbnail Tray + Scroll Hint */
-    .hero-footer {
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: clamp(16px, 3.2vh, 28px);
-      z-index: 22;
-      padding: 0 clamp(14px, 4vw, 48px);
-      display: grid;
-      grid-template-columns: 1fr auto 1fr;
-      align-items: center;
-      gap: 12px;
-      pointer-events: none;
-    }
-
-    .hero-switcher.clay-tray {
-      grid-column: 2;
+    .hero-switcher {
       justify-self: center;
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       pointer-events: auto;
-      padding: 8px 10px;
-      border-radius: 26px;
-      background: var(--clay-maroon-bg);
-      box-shadow: var(--clay-maroon-shadow);
+      padding: 5px;
+      border-radius: 10px;
+      background: rgba(255, 253, 246, 0.16);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid var(--stage-line);
     }
 
     .thumb-btn {
       position: relative;
-      width: 48px;
-      height: 48px;
-      border-radius: 16px;
+      width: 44px;
+      height: 44px;
+      border-radius: 7px;
       overflow: hidden;
-      border: 2px solid rgba(242, 233, 216, 0.35);
+      border: 1.5px solid transparent;
       background: var(--cream);
       cursor: pointer;
       padding: 0;
-      opacity: 0.86;
-      box-shadow:
-        0 6px 14px rgba(12, 2, 5, 0.45),
-        inset 0 2px 4px rgba(255, 255, 255, 0.65);
-      transform: scale(1);
-      transition: transform 200ms var(--ease-editorial), opacity 200ms var(--ease-editorial), border-color 200ms var(--ease-editorial), box-shadow 200ms var(--ease-editorial);
+      opacity: 0.66;
+      transform: scale(0.95);
+      transition: transform 280ms var(--ease-editorial), opacity 280ms var(--ease-editorial), border-color 280ms var(--ease-editorial);
     }
 
     .thumb-btn:hover {
-      opacity: 1;
-      transform: translateY(-2px);
+      opacity: 0.92;
+      transform: scale(1);
     }
 
-    .thumb-btn:active {
-      transform: scale(0.92);
-      box-shadow: var(--clay-pressed-shadow);
-    }
-
-    /* Active thumbnail reads pressed-in (inset shadow, slight scale-down) */
     .thumb-btn.is-active {
       opacity: 1;
-      transform: scale(0.93);
+      transform: scale(1.04);
       border-color: var(--stage-thumb-ring);
-      box-shadow:
-        0 0 0 2px rgba(245, 200, 120, 0.36),
-        inset 0 5px 10px rgba(14, 2, 5, 0.62),
-        inset 0 -2px 4px rgba(255, 255, 255, 0.25);
+      box-shadow: 0 4px 14px rgba(22, 17, 11, 0.22);
     }
 
     .thumb-btn img {
@@ -734,21 +456,16 @@
     }
 
     .scroll-hint {
-      grid-column: 3;
       justify-self: end;
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      padding: 7px 12px;
-      border-radius: 999px;
-      background: var(--clay-maroon-bg);
-      box-shadow: var(--clay-maroon-shadow);
-      font-size: 10.5px;
-      font-weight: 700;
-      letter-spacing: 0.1em;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: var(--cream);
-      transition: opacity 320ms var(--ease-editorial);
+      color: var(--stage-ink-soft);
+      transition: opacity 320ms var(--ease-editorial), color 360ms var(--ease-editorial);
     }
 
     .scroll-hint.is-faded {
@@ -756,145 +473,76 @@
     }
 
     .scroll-hint__line {
-      width: 1.5px;
-      height: 14px;
-      background: var(--amber);
-      border-radius: 2px;
+      width: 1px;
+      height: 18px;
+      background: currentColor;
       animation: scroll-pulse 1.8s var(--ease-editorial) infinite;
     }
 
     @keyframes scroll-pulse {
-      0%, 100% { transform: scaleY(0.5); opacity: 0.45; }
-      50% { transform: scaleY(1); opacity: 1; }
+      0%, 100% { transform: scaleY(0.5); opacity: 0.4; }
+      50% { transform: scaleY(1); opacity: 0.95; }
     }
 
     /* ================================================================
-       ACT 2: DESCENT (Maroon scene + clay editorial card, candle lands left)
+       ACT 2: DESCENT (Quiet light editorial section, candle lands here)
        ================================================================ */
     .descent-section {
       position: relative;
       z-index: 5;
-      background-color: var(--maroon);
-      background-image:
-        radial-gradient(ellipse 56% 62% at 28% 52%, rgba(244, 174, 72, 0.28) 0%, rgba(180, 118, 42, 0.10) 48%, transparent 74%),
-        var(--maroon-pattern);
-      color: var(--cream);
+      background-color: var(--cream);
+      color: var(--ink);
       min-height: 92vh;
       display: flex;
       align-items: center;
-      padding: clamp(68px, 11vh, 120px) clamp(16px, 5vw, 68px);
-      overflow: hidden;
+      padding: clamp(72px, 12vh, 132px) clamp(20px, 5vw, 72px);
     }
 
     .descent-inner {
-      position: relative;
       width: 100%;
-      max-width: 1120px;
+      max-width: 1100px;
       margin: 0 auto;
       display: grid;
-      grid-template-columns: minmax(140px, 0.85fr) 1.15fr;
+      grid-template-columns: minmax(136px, 0.85fr) 1.15fr;
       align-items: center;
-      gap: clamp(18px, 5vw, 64px);
+      gap: clamp(20px, 5vw, 72px);
     }
 
     .candle-land-slot {
       position: relative;
       width: 100%;
-      height: clamp(230px, 34vw, 390px);
+      height: clamp(220px, 34vw, 390px);
       display: flex;
       align-items: center;
       justify-content: center;
     }
 
-    /* Floor shadow & subtle clay plinth ring under landed candle */
-    .candle-land-slot::after {
-      content: '';
-      position: absolute;
-      left: 50%;
-      bottom: 14%;
-      transform: translateX(-50%);
-      width: clamp(132px, 26vw, 220px);
-      height: 36px;
-      border-radius: 50%;
-      background: radial-gradient(ellipse at center, rgba(12, 2, 5, 0.72) 0%, rgba(12, 2, 5, 0.28) 52%, transparent 76%);
-      filter: blur(4px);
-    }
-
-    .descent-card {
-      position: relative;
-      padding: clamp(24px, 4vw, 42px);
-      border-radius: 30px;
-      background: var(--clay-cream-bg);
-      color: var(--ink);
-      box-shadow: var(--clay-cream-shadow);
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 16px;
-    }
-
     .descent-line {
       font-family: var(--font-serif);
-      font-weight: 400;
-      font-size: clamp(26px, 4.2vw, 50px);
-      line-height: 1.12;
+      font-weight: 300;
+      font-size: clamp(28px, 4.4vw, 56px);
+      line-height: 1.14;
       letter-spacing: -0.02em;
-      color: var(--maroon-deep);
+      color: var(--ink);
       max-width: 13ch;
     }
 
-    .descent-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
     /* ================================================================
-       ACT 3: THE WAX PATH (Maroon ground + puffy clay nodes)
+       ACT 3: THE WAX PATH (Original winding vertical S-curve SVG)
        ================================================================ */
     .wax-section {
       position: relative;
       z-index: 6;
-      background-color: var(--maroon-deep);
-      background-image:
-        radial-gradient(ellipse 75% 55% at 50% 45%, rgba(92, 26, 40, 0.55) 0%, transparent 72%),
-        var(--maroon-pattern);
-      color: var(--cream);
-      padding: clamp(54px, 8vh, 88px) clamp(16px, 4vw, 48px);
-      overflow: hidden;
-    }
-
-    .section-header {
-      max-width: 1180px;
-      margin: 0 auto clamp(20px, 3vh, 32px);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .section-header__stack {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 10px;
-    }
-
-    .section-title {
-      font-family: var(--font-serif);
-      font-weight: 400;
-      font-size: clamp(28px, 4.2vw, 46px);
-      letter-spacing: -0.02em;
-      line-height: 1.08;
-      color: var(--cream);
+      background-color: var(--cream-alt);
+      color: var(--ink);
+      padding: clamp(76px, 12vh, 128px) clamp(16px, 4vw, 48px);
     }
 
     .wax-stage {
       position: relative;
       max-width: 820px;
       margin: 0 auto;
-      min-height: 740px;
+      min-height: 760px;
     }
 
     .wax-svg {
@@ -912,8 +560,8 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      min-height: 740px;
-      padding: 46px 0 58px;
+      min-height: 760px;
+      padding: 48px 0;
     }
 
     .wax-node {
@@ -924,161 +572,77 @@
 
     .wax-node:nth-child(odd) {
       justify-content: flex-start;
-      padding-left: 6%;
+      padding-left: 8%;
     }
 
     .wax-node:nth-child(even) {
       justify-content: flex-end;
-      padding-right: 6%;
+      padding-right: 8%;
     }
 
     .wax-card {
       display: inline-flex;
       align-items: center;
       gap: 14px;
-      max-width: 330px;
-      padding: 16px 20px;
-      border-radius: 26px;
-      background: var(--clay-cream-bg);
-      color: var(--maroon-deep);
-      box-shadow: var(--clay-cream-shadow);
+      max-width: 310px;
+      padding: 15px 19px;
+      border-radius: 14px;
+      background: rgba(255, 253, 246, 0.92);
+      border: 1px solid rgba(22, 17, 11, 0.12);
       transform: translateY(0);
       transition:
         transform 220ms var(--ease-editorial),
-        background 220ms var(--ease-editorial),
+        background-color 220ms var(--ease-editorial),
+        border-color 220ms var(--ease-editorial),
         box-shadow 220ms var(--ease-editorial);
     }
 
-    .wax-node:nth-child(even) .wax-card {
-      background: var(--clay-blush-bg);
-      box-shadow: var(--clay-blush-shadow);
-    }
-
     .wax-node.is-lit .wax-card {
-      transform: translateY(-4px) scale(1.02);
-      box-shadow:
-        0 18px 34px -6px rgba(12, 2, 5, 0.60),
-        0 0 0 2.5px rgba(245, 200, 120, 0.72),
-        inset 0 4px 8px rgba(255, 255, 255, 0.88),
-        inset 0 -5px 9px rgba(176, 130, 80, 0.42);
+      transform: translateY(-4px);
+      background: var(--soft-cream);
+      border-color: var(--bronze);
+      box-shadow: 0 14px 32px rgba(22, 17, 11, 0.08);
     }
 
     .wax-card__icon {
-      width: 42px;
-      height: 42px;
+      width: 36px;
+      height: 36px;
       flex-shrink: 0;
-      border-radius: 16px;
+      border-radius: 10px;
       display: grid;
       place-items: center;
-      background: var(--clay-maroon-bg);
-      color: var(--cream);
-      box-shadow:
-        0 5px 10px rgba(16, 3, 6, 0.35),
-        inset 0 2px 4px rgba(242, 233, 216, 0.25);
-      transition: background 220ms var(--ease-editorial), color 220ms var(--ease-editorial);
+      background-color: rgba(22, 17, 11, 0.06);
+      color: var(--olive-bronze);
+      transition: background-color 220ms var(--ease-editorial), color 220ms var(--ease-editorial);
     }
 
     .wax-node.is-lit .wax-card__icon {
-      background: var(--clay-amber-bg);
-      color: var(--ink);
+      background-color: var(--bronze);
+      color: var(--soft-cream);
     }
 
     .wax-card__label {
       font-family: var(--font-serif);
-      font-weight: 500;
+      font-weight: 400;
       font-size: clamp(16px, 2.2vw, 20px);
-      line-height: 1.22;
-      color: var(--maroon-deep);
+      line-height: 1.25;
+      color: rgba(22, 17, 11, 0.62);
+      transition: color 440ms var(--ease-editorial);
     }
 
-    /* Decorative clay wax shapes flanking open areas of Wax Path */
-    .wax-decor {
-      position: absolute;
-      pointer-events: none;
-      opacity: 0.75;
-      filter: drop-shadow(0 8px 14px rgba(12, 2, 5, 0.45));
+    .wax-node.is-lit .wax-card__label {
+      color: var(--ink);
     }
 
     /* ================================================================
-       MARQUEE STRIP (Puffy clay slab framing cream marquee on #2c0a12)
-       ================================================================ */
-    .marquee-section {
-      position: relative;
-      z-index: 6;
-      background-color: var(--maroon);
-      background-image: var(--maroon-pattern);
-      padding: clamp(18px, 3vh, 30px) clamp(14px, 4vw, 48px);
-    }
-
-    .marquee-frame {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 10px;
-      border-radius: 28px;
-      background: linear-gradient(165deg, #c28034 0%, #6d2232 52%, #44111d 100%);
-      box-shadow:
-        0 14px 30px -6px rgba(12, 2, 5, 0.62),
-        0 4px 10px -2px rgba(12, 2, 5, 0.38),
-        inset 0 3px 6px rgba(255, 236, 198, 0.36),
-        inset 0 -5px 10px rgba(22, 4, 8, 0.68);
-    }
-
-    .marquee-window {
-      overflow: hidden;
-      border-radius: 20px;
-      background-color: var(--maroon-deep);
-      padding: 16px 0;
-      box-shadow: inset 0 4px 10px rgba(10, 2, 4, 0.65);
-    }
-
-    .marquee-track {
-      display: flex;
-      width: max-content;
-      will-change: transform;
-      animation: marquee-scroll 26s linear infinite;
-    }
-
-    .marquee-group {
-      display: flex;
-      align-items: center;
-      gap: 18px;
-      padding-right: 18px;
-      white-space: nowrap;
-      font-family: var(--font-display);
-      font-weight: 700;
-      font-size: clamp(13px, 1.8vw, 17px);
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--cream);
-    }
-
-    .marquee-dot {
-      display: inline-block;
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: var(--clay-amber-bg);
-      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4), inset 0 1px 2px rgba(255, 255, 255, 0.7);
-      flex-shrink: 0;
-    }
-
-    @keyframes marquee-scroll {
-      0% { transform: translate3d(0, 0, 0); }
-      100% { transform: translate3d(-50%, 0, 0); }
-    }
-
-    /* ================================================================
-       ACT 4: PRODUCTS GRID (Collection in maroon world + clay cards)
+       ACT 4: PRODUCTS GRID + DARK MAROON CLOSE
        ================================================================ */
     .products-section {
       position: relative;
       z-index: 7;
-      background-color: var(--maroon);
-      background-image:
-        radial-gradient(ellipse 72% 48% at 50% 25%, rgba(244, 174, 72, 0.14) 0%, transparent 72%),
-        var(--maroon-pattern);
-      color: var(--cream);
-      padding: clamp(30px, 5vh, 54px) clamp(16px, 4vw, 48px) clamp(52px, 8vh, 84px);
+      background-color: var(--cream);
+      color: var(--ink);
+      padding: clamp(72px, 10vh, 116px) clamp(16px, 4vw, 48px) clamp(84px, 11vh, 128px);
     }
 
     .products-inner {
@@ -1086,386 +650,230 @@
       margin: 0 auto;
     }
 
+    .products-title {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: clamp(28px, 4vw, 44px);
+      letter-spacing: -0.02em;
+      margin-bottom: clamp(28px, 4vh, 48px);
+    }
+
+    .logo-frame {
+      background-color: #2c0a12;
+      border-radius: 18px;
+      text-align: center;
+      padding: clamp(44px, 7vh, 72px) 20px;
+      margin-bottom: clamp(36px, 6vh, 56px);
+    }
+
+    .logo-frame__script {
+      font-family: var(--font-script);
+      font-size: clamp(26px, 6vw, 36px);
+      color: #f2e9d8;
+      line-height: 1.1;
+    }
+
+    .logo-frame__word {
+      font-family: var(--font-serif);
+      font-weight: 300;
+      font-size: clamp(34px, 7vw, 52px);
+      color: #f2e9d8;
+      letter-spacing: -0.02em;
+      margin: 6px 0 10px;
+    }
+
+    .logo-frame__desc {
+      font-size: 11px;
+      letter-spacing: 0.34em;
+      text-transform: uppercase;
+      color: #f2e9d8;
+      opacity: 0.75;
+    }
+
     .products-grid {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: clamp(14px, 2vw, 24px);
+      gap: clamp(40px, 7vh, 64px);
     }
 
-    .product-card {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      padding: 10px 10px 14px;
-      border-radius: 26px;
-      background: var(--clay-cream-bg);
-      color: var(--maroon-deep);
-      box-shadow: var(--clay-cream-shadow);
-      transition: transform 220ms var(--ease-editorial), box-shadow 220ms var(--ease-editorial);
+    .world-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 8px;
+      height: clamp(280px, 76vw, 400px);
     }
 
-    .product-card:nth-child(3n+2) {
-      background: var(--clay-blush-bg);
-      box-shadow: var(--clay-blush-shadow);
-    }
-
-    .product-card:hover {
-      transform: translateY(-4px);
-    }
-
-    .product-card:active {
-      transform: scale(0.97);
-      box-shadow: var(--clay-pressed-shadow);
-    }
-
-    .product-card__media {
-      position: relative;
-      aspect-ratio: 1 / 1;
-      border-radius: 18px;
+    .world-tile {
+      border-radius: 14px;
       overflow: hidden;
-      background-color: var(--maroon-deep);
-      box-shadow: inset 0 2px 6px rgba(16, 3, 6, 0.20);
+      background-size: cover;
+      background-position: 50% 50%;
     }
 
-    .product-card__media img {
+    .world-tile--hero {
+      grid-row: 1 / 3;
+    }
+
+    .world-tile--hero img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      transition: transform 520ms var(--ease-editorial);
+      display: block;
     }
 
-    .product-card__media[data-crop="citrus"] img {
+    .world-tile--hero[data-crop="citrus"] img {
       object-position: 50% 8%;
       transform: scale(1.16);
     }
 
-    .product-card:hover .product-card__media img {
-      transform: scale(1.045);
+    .world-tile--detail {
+      background-size: 230% auto;
+      background-position: 50% 28%;
     }
 
-    .product-card:hover .product-card__media[data-crop="citrus"] img {
-      transform: scale(1.21);
+    .world-tile--wide {
+      background-position: 50% 72%;
     }
 
-    .product-card__foot {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 0 4px;
+    .product-world--flip .world-grid {
+      grid-template-columns: 1fr 1.35fr;
     }
 
-    .product-card__name {
+    .product-world--flip .world-tile--hero {
+      grid-column: 2;
+    }
+
+    .world-name {
       font-family: var(--font-serif);
-      font-size: 14.5px;
-      font-weight: 500;
-      letter-spacing: -0.01em;
-      color: var(--maroon-deep);
-    }
-
-    .product-card__idx {
-      font-size: 10.5px;
-      font-weight: 800;
-      padding: 3px 8px;
-      border-radius: 999px;
-      background: rgba(44, 10, 18, 0.12);
-      color: var(--maroon-deep);
-      flex-shrink: 0;
-    }
-
-    /* ================================================================
-       HOW IT'S MADE (3 distinct clay step cards)
-       ================================================================ */
-    .making-section {
-      position: relative;
-      z-index: 7;
-      background-color: var(--maroon-deep);
-      background-image:
-        radial-gradient(ellipse 68% 60% at 50% 48%, rgba(244, 174, 72, 0.14) 0%, transparent 72%),
-        var(--maroon-pattern);
-      color: var(--cream);
-      padding: clamp(46px, 6.5vh, 78px) clamp(16px, 4vw, 48px);
-    }
-
-    .making-inner {
-      max-width: 1180px;
-      margin: 0 auto;
-    }
-
-    .making-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: clamp(16px, 2.4vw, 26px);
-      align-items: stretch;
-    }
-
-    .making-card {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 14px;
-      padding: clamp(22px, 3vw, 30px);
-      border-radius: 28px;
-      color: var(--maroon-deep);
-      transition: transform 200ms var(--ease-editorial), box-shadow 200ms var(--ease-editorial);
-    }
-
-    .making-card--cream {
-      background: var(--clay-cream-bg);
-      box-shadow: var(--clay-cream-shadow);
-    }
-
-    .making-card--blush {
-      background: var(--clay-blush-bg);
-      box-shadow: var(--clay-blush-shadow);
-    }
-
-    .making-card--amber {
-      background: var(--clay-amber-bg);
-      box-shadow: var(--clay-amber-shadow);
+      font-size: 22px;
       color: var(--ink);
+      margin-top: 14px;
     }
 
-    .making-card:hover {
-      transform: translateY(-4px);
+    .world-desc {
+      display: block;
+      font-family: var(--font-sans, 'Archivo', sans-serif);
+      font-size: 10.5px;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--bronze, #b4762a);
+      margin-top: 5px;
     }
 
-    .making-card:active {
-      transform: scale(0.97);
-      box-shadow: var(--clay-pressed-shadow);
-    }
-
-    .making-card__top {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .making-card__icon {
-      width: 46px;
-      height: 46px;
-      border-radius: 16px;
-      display: grid;
-      place-items: center;
-      background: var(--clay-maroon-bg);
-      color: var(--cream);
-      box-shadow:
-        0 6px 12px rgba(16, 3, 6, 0.32),
-        inset 0 2px 4px rgba(242, 233, 216, 0.24);
-    }
-
-    .making-card__step {
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      padding: 5px 11px;
-      border-radius: 999px;
-      background: rgba(44, 10, 18, 0.12);
-      color: inherit;
-    }
-
-    .making-card__title {
-      font-family: var(--font-serif);
-      font-weight: 500;
-      font-size: clamp(20px, 2.4vw, 25px);
-      line-height: 1.15;
-    }
-
-    .making-card__copy {
-      font-size: 14px;
-      line-height: 1.5;
-      color: rgba(22, 17, 11, 0.84);
-    }
-
-    /* ================================================================
-       REVIEWS STRIP (3 clay cards, placeholder TO CONFIRM ruling)
-       ================================================================ */
-    .reviews-section {
-      position: relative;
-      z-index: 7;
-      background-color: var(--maroon);
-      background-image:
-        radial-gradient(ellipse 68% 58% at 50% 50%, rgba(235, 166, 184, 0.14) 0%, transparent 72%),
-        var(--maroon-pattern);
-      color: var(--cream);
-      padding: clamp(46px, 6.5vh, 78px) clamp(16px, 4vw, 48px);
-    }
-
-    .reviews-inner {
-      max-width: 1180px;
-      margin: 0 auto;
-    }
-
-    .reviews-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: clamp(16px, 2.4vw, 26px);
-    }
-
-    .review-card {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 18px;
-      padding: clamp(22px, 3vw, 28px);
-      border-radius: 28px;
-      color: var(--maroon-deep);
-      transition: transform 200ms var(--ease-editorial), box-shadow 200ms var(--ease-editorial);
-    }
-
-    .review-card--cream {
-      background: var(--clay-cream-bg);
-      box-shadow: var(--clay-cream-shadow);
-    }
-
-    .review-card--blush {
-      background: var(--clay-blush-bg);
-      box-shadow: var(--clay-blush-shadow);
-    }
-
-    .review-card--sand {
-      background: linear-gradient(165deg, #f8e3be 0%, #e1bd82 100%);
-      box-shadow:
-        0 12px 24px -6px rgba(16, 3, 6, 0.50),
-        0 4px 10px -2px rgba(16, 3, 6, 0.30),
-        inset 0 4px 7px rgba(255, 250, 232, 0.84),
-        inset 0 -5px 9px rgba(154, 108, 48, 0.44);
-    }
-
-    .review-card:hover {
-      transform: translateY(-4px);
-    }
-
-    .review-card__quote {
-      color: var(--bronze);
-      display: inline-flex;
-    }
-
-    .review-card__body {
-      font-family: var(--font-serif);
-      font-size: clamp(18px, 2.2vw, 22px);
-      font-weight: 400;
-      line-height: 1.35;
-      color: var(--maroon-deep);
-    }
-
-    .review-card__author {
-      font-size: 12.5px;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      color: rgba(44, 10, 18, 0.78);
-      padding: 6px 12px;
-      border-radius: 999px;
-      background: rgba(44, 10, 18, 0.09);
-      align-self: flex-start;
-    }
-
-    /* ================================================================
-       CLOSE + FOOTER (Giant MORYA MELTS wordmark + clay badges)
-       ================================================================ */
+    /* Close + Footer (Deep Maroon VOLT Dark Move) */
     .close-section {
       position: relative;
       z-index: 8;
       background-color: var(--maroon-deep);
-      background-image:
-        radial-gradient(ellipse 68% 52% at 50% 24%, rgba(244, 174, 72, 0.24) 0%, rgba(180, 118, 42, 0.08) 46%, transparent 72%),
-        var(--maroon-pattern);
       color: var(--cream);
-      padding: clamp(68px, 10vh, 114px) clamp(16px, 4vw, 48px) 36px;
+      padding: clamp(72px, 11vh, 120px) clamp(20px, 4vw, 48px) 36px;
       text-align: center;
-      overflow: hidden;
     }
 
     .close-inner {
-      max-width: 780px;
+      max-width: 720px;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 22px;
+      gap: 28px;
+    }
+
+    .close-lockup {
+      text-align: center;
+    }
+
+    .close-lockup__script {
+      font-family: var(--font-script);
+      font-size: clamp(26px, 6vw, 36px);
+      color: var(--cream, #f2e9d8);
+      line-height: 1.1;
+      margin-bottom: 4px;
     }
 
     .close-mark {
       font-family: var(--font-serif);
-      font-weight: 400;
+      font-weight: 300;
       font-size: clamp(32px, 5.5vw, 56px);
       letter-spacing: -0.02em;
       line-height: 1.08;
-      color: var(--cream);
+    }
+
+    .close-lockup__desc {
+      font-size: 11px;
+      letter-spacing: 0.34em;
+      text-transform: uppercase;
+      color: var(--pale-gold);
+      opacity: 0.85;
+      margin-top: 10px;
     }
 
     .wa-btn {
-      padding: 15px 30px;
-      font-size: 15.5px;
-    }
-
-    .footer-badges {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 10px;
-      margin-top: 4px;
-    }
-
-    .footer-badge {
-      text-decoration: none;
-      padding: 9px 15px;
-      border-radius: 999px;
-      font-size: 12.5px;
-      font-weight: 700;
-      letter-spacing: 0.02em;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      transition: transform 180ms var(--ease-editorial), box-shadow 180ms var(--ease-editorial);
+      gap: 10px;
+      padding: 15px 28px;
+      border-radius: 999px;
+      background-color: var(--bronze);
+      color: var(--soft-cream);
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+      transition: transform 280ms var(--ease-editorial), background-color 280ms var(--ease-editorial);
     }
 
-    a.footer-badge:hover {
+    .wa-btn:hover {
+      background-color: #c58434;
       transform: translateY(-2px);
-    }
-
-    a.footer-badge:active {
-      transform: scale(0.95);
-      box-shadow: var(--clay-pressed-shadow);
-    }
-
-    .footer-wordmark-wrap {
-      width: 100%;
-      max-width: 1220px;
-      margin: clamp(44px, 7vh, 76px) auto clamp(20px, 3vh, 30px);
-      padding: 0 4px;
-    }
-
-    .footer-wordmark {
-      font-family: var(--font-display);
-      font-weight: 800;
-      font-stretch: 75%;
-      font-size: clamp(38px, 13.4vw, 186px);
-      line-height: 0.88;
-      letter-spacing: -0.032em;
-      text-transform: uppercase;
-      color: var(--cream);
-      white-space: nowrap;
-      text-align: center;
-      user-select: none;
     }
 
     .close-meta {
       font-size: 13px;
       color: var(--pale-gold);
-      opacity: 0.92;
+      opacity: 0.88;
       letter-spacing: 0.02em;
     }
 
+    .giant-footer {
+      margin-top: clamp(48px, 7vh, 80px);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      column-gap: 0.28em;
+      row-gap: 0.42em;
+      font-family: var(--font-display);
+      font-size: clamp(38px, 11.6vw, 168px);
+      line-height: 0.95;
+      text-align: center;
+      overflow: hidden;
+      padding: 0 8px 0.38em;
+    }
+
+    .gf-word {
+      display: inline-block;
+      white-space: nowrap;
+    }
+
+    .gf-l {
+      display: inline-block;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-stretch: 110%;
+      font-size: clamp(38px, 11.6vw, 168px);
+      line-height: 0.95;
+      color: #f2e9d8;
+      transform-origin: 50% 0;
+      will-change: transform;
+    }
+
     .site-footer {
-      margin-top: 22px;
-      padding-top: 20px;
-      border-top: 1px solid rgba(242, 233, 216, 0.16);
+      margin-top: clamp(56px, 8vh, 88px);
+      padding-top: 24px;
+      border-top: 1px solid rgba(242, 233, 216, 0.14);
       font-size: 12px;
-      color: rgba(242, 233, 216, 0.68);
+      color: rgba(242, 233, 216, 0.62);
       letter-spacing: 0.02em;
     }
 
@@ -1473,130 +881,70 @@
        RESPONSIVE: 390px / 360px Phone-First Refinement
        ================================================================ */
     @media (max-width: 768px) {
-      :root {
-        --jar-x: 77.5%;
-        --jar-y: 50%;
-        --jar-base-y: 63.5%;
-      }
-
       .top-bar {
-        padding: 12px 12px;
+        padding: 14px 16px;
       }
 
-      .top-bar__link {
-        font-size: 11px;
-        padding: 7px 11px;
-      }
-
-      .top-bar__wordmark {
-        font-size: 14px;
-        padding: 6px 13px;
-      }
-
-      .hero-split {
-        padding: 62px 14px 86px;
-        align-items: center;
-      }
-
-      .hero-left {
-        width: 57%;
-        max-width: 245px;
-        gap: 8px;
-      }
-
-      .hero-badge {
-        font-size: 9.5px;
-        padding: 4px 10px;
-      }
-
+      /* Split hero (v3 revert): phone sizes keep each line inside the left column */
       .hero-headline {
-        font-size: clamp(36px, 11.4vw, 56px);
-        font-stretch: 82%;
+        font-size: clamp(50px, 15.5vw, 64px);
       }
 
       .hero-stage[data-state="1"] .hero-headline,
       .hero-stage[data-state="2"] .hero-headline {
-        font-size: clamp(36px, 11vw, 54px);
+        font-size: clamp(48px, 15vw, 62px);
       }
 
       .hero-stage[data-state="3"] .hero-headline {
-        font-stretch: 70%;
-        font-size: clamp(26px, 8.2vw, 42px);
+        font-size: clamp(34px, 10.5vw, 44px);
       }
 
-      .hero-caption__title {
-        font-size: clamp(14px, 3.8vw, 17px);
+      .hero-stage[data-state="0"] .hero-headline-wrap {
+        padding-top: 13vh;
       }
 
-      .hero-caption__sub {
-        font-size: 11px;
-      }
-
-      .hero-specs {
-        gap: 5px;
-      }
-
-      .spec-chip {
-        padding: 5px 9px;
-        font-size: 10.5px;
-      }
-
-      .hero-cta {
-        padding: 10px 14px;
-        font-size: 12px;
-        gap: 6px;
-      }
-
-      .hero-right-seals {
-        top: 62px;
-        right: 12px;
+      .hero-stage:not([data-state="0"]) .hero-headline-wrap {
+        padding-top: 13vh;
       }
 
       .hero-footer {
-        grid-template-columns: 1fr auto 1fr;
-        padding: 0 12px;
-        bottom: 14px;
-        gap: 6px;
+        grid-template-columns: 1fr auto;
+        grid-template-areas:
+          "caption hint"
+          "switcher switcher";
+        row-gap: 14px;
+        bottom: 18px;
       }
 
-      .hero-switcher.clay-tray {
-        padding: 6px 8px;
-        gap: 7px;
-        border-radius: 22px;
-      }
-
-      .thumb-btn {
-        width: 42px;
-        height: 42px;
-        border-radius: 13px;
+      .hero-caption {
+        grid-area: caption;
       }
 
       .scroll-hint {
-        padding: 5px 9px;
-        font-size: 9.5px;
+        grid-area: hint;
+      }
+
+      .hero-switcher {
+        grid-area: switcher;
+        justify-self: center;
       }
 
       .descent-inner {
-        grid-template-columns: 1fr;
-        gap: 18px;
+        grid-template-columns: minmax(128px, 0.8fr) 1fr;
+        gap: 14px;
       }
 
       .candle-land-slot {
-        height: 210px;
-      }
-
-      .descent-card {
-        padding: 22px 20px;
-        border-radius: 24px;
+        height: 220px;
       }
 
       .descent-line {
-        font-size: clamp(24px, 6.4vw, 32px);
+        font-size: clamp(23px, 6.2vw, 32px);
       }
 
       .wax-stage,
       .wax-nodes {
-        min-height: 660px;
+        min-height: 680px;
       }
 
       .wax-node:nth-child(odd) {
@@ -1610,64 +958,21 @@
       }
 
       .wax-card {
-        max-width: 72%;
-        padding: 12px 14px;
-        gap: 10px;
-        border-radius: 22px;
-      }
-
-      .candle-poster--land {
-        position: relative;
-        left: auto;
-        top: auto;
-        transform: none;
-        width: 124px;
-      }
-
-      .products-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 12px;
-      }
-
-      .product-card {
-        padding: 8px 8px 12px;
-        border-radius: 22px;
-        gap: 8px;
-      }
-
-      .product-card__media {
-        border-radius: 15px;
-      }
-
-      .product-card__name {
-        font-size: 13px;
-      }
-
-      .making-grid,
-      .reviews-grid {
-        grid-template-columns: 1fr;
-        gap: 14px;
-      }
-
-      .footer-wordmark {
-        font-size: clamp(34px, 12.8vw, 62px);
+        max-width: 76%;
+        padding: 13px 15px;
+        gap: 11px;
       }
     }
 
-    /* Reduced Motion Fallback: static candle visual + marquee & idle float paused */
+    /* Reduced Motion Fallback: static candle visual + wax path fully flowed with all nodes lit */
     @media (prefers-reduced-motion: reduce) {
       html {
         scroll-behavior: auto;
       }
 
       .floater,
-      .scroll-hint__line,
-      .marquee-track {
+      .scroll-hint__line {
         animation: none !important;
-      }
-
-      .floater-plane {
-        transform: none !important;
       }
 
       .hero-wrap {
@@ -1679,8 +984,6 @@
 </head>
 <body>
 
-  <div class="film-grain" aria-hidden="true"></div>
-
   <header class="top-bar" id="top-bar">
     <a class="top-bar__link" href="#products">Collection</a>
     <a class="top-bar__wordmark" href="#hero-stage-wrap">Morya Melts</a>
@@ -1690,179 +993,51 @@
   <canvas id="candle-canvas" aria-hidden="true"></canvas>
 
   <main>
-    <!-- ACT 1: PINNED STAGE (Split Hero: Text LEFT, Jar RIGHT) -->
+    <!-- ACT 1: PINNED STAGE -->
     <div class="hero-wrap" id="hero-stage-wrap">
-      <section class="hero-stage" id="hero-stage" data-state="0" data-theme="dark" aria-label="Featured Scented Candles">
+      <section class="hero-stage" id="hero-stage" data-state="0" data-theme="light" aria-label="Featured Scented Candles">
         <div class="stage-bg" id="stage-bg"></div>
         <div class="stage-wipe" id="stage-wipe"></div>
-        <div class="stage-pattern" aria-hidden="true"></div>
 
-        <!-- Warm Candle-Glow Vignette centred behind the RIGHT-side jar -->
-        <div class="stage-glows" id="stage-glows" aria-hidden="true">
-          <div class="stage-glow is-active" data-glow="0"></div>
-          <div class="stage-glow" data-glow="1"></div>
-          <div class="stage-glow" data-glow="2"></div>
-          <div class="stage-glow" data-glow="3"></div>
-        </div>
-
-        <!-- Soft Floor Shadow under jar's right-side resting position -->
-        <div class="jar-floor-shadow" id="jar-floor-shadow" aria-hidden="true"></div>
-
-        <!-- Ingredient Parallax Layers (2 depth planes per variant, flat sculpted inline SVG) -->
+        <!-- Ambient Floaters per variant (subtle, low opacity, candle world) -->
         <div class="floaters" id="floaters" aria-hidden="true">
-          <!-- State 0: Morya Melts brand mix (wax drops + cinnamon stick + petal) -->
+          <!-- State 0: Opening shards -->
           <div class="floater-group is-active" data-floaters="0">
-            <div class="floater-plane" data-depth="back" data-rate="-42">
-              <!-- Cream & amber wax drop (above right jar) -->
-              <svg class="floater" style="left:56%;top:12%;width:36px;--dur:14s;--dx:10px;--dy:-14px;--r0:-10deg;--r1:8deg" viewBox="0 0 44 56">
-                <path d="M22 4 C32 20, 40 31, 40 40 C40 49, 32 54, 22 54 C12 54, 4 49, 4 40 C4 31, 12 20, 22 4 Z" fill="#f2e9d8"/>
-                <path d="M16 26 C12 34, 12 42, 16 46" stroke="#fffdf6" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.7"/>
-              </svg>
-              <!-- Soft lotus petal (top-right margin) -->
-              <svg class="floater" style="right:6%;top:18%;width:40px;--dur:16s;--delay:-3s;--dx:-12px;--dy:14px;--r0:16deg;--r1:-8deg" viewBox="0 0 48 64">
-                <path d="M24 4 C38 20, 42 42, 24 60 C6 42, 10 20, 24 4 Z" fill="#f0bac5"/>
-                <path d="M24 12 C30 24, 31 38, 24 52" stroke="#fae0e5" stroke-width="2.5" stroke-linecap="round" fill="none"/>
-              </svg>
-              <!-- Cinnamon stick (lower-left pocket below CTA) -->
-              <svg class="floater" style="left:14%;bottom:16%;width:56px;--dur:15s;--delay:-5s;--dx:10px;--dy:-12px;--r0:-18deg;--r1:4deg" viewBox="0 0 72 30">
-                <rect x="4" y="6" width="64" height="18" rx="9" fill="#9e5326"/>
-                <rect x="8" y="9" width="56" height="4" rx="2" fill="#c97a3e" opacity="0.75"/>
-                <circle cx="11" cy="15" r="5" fill="#632f12"/>
-              </svg>
-            </div>
-            <div class="floater-plane" data-depth="front" data-rate="68">
-              <!-- Lit-amber wax droplet (upper-left pocket) -->
-              <svg class="floater" style="left:16%;top:12%;width:32px;--dur:13s;--delay:-2s;--dx:8px;--dy:12px;--r0:6deg;--r1:22deg" viewBox="0 0 44 56">
-                <path d="M22 4 C32 20, 40 31, 40 40 C40 49, 32 54, 22 54 C12 54, 4 49, 4 40 C4 31, 12 20, 22 4 Z" fill="#eeb052"/>
-                <ellipse cx="16" cy="36" rx="4" ry="7" fill="#ffe6b0" opacity="0.75"/>
-              </svg>
-              <!-- Cream wax drop (bottom-right below jar) -->
-              <svg class="floater" style="right:8%;bottom:17%;width:38px;--dur:12s;--delay:-6s;--dx:-9px;--dy:-14px;--r0:-12deg;--r1:10deg" viewBox="0 0 44 56">
-                <path d="M22 4 C32 20, 40 31, 40 40 C40 49, 32 54, 22 54 C12 54, 4 49, 4 40 C4 31, 12 20, 22 4 Z" fill="#eadbc0"/>
-                <path d="M16 26 C12 34, 12 42, 16 46" stroke="#fffdf6" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.78"/>
-              </svg>
-            </div>
+            <svg class="floater" style="left:9%;top:22%;width:58px;--dur:14s;--dx:12px;--dy:-18px;--r0:-12deg;--r1:8deg" viewBox="0 0 64 40"><path d="M4 26 L44 6 L60 18 L18 36 Z" fill="rgba(255,253,246,0.6)" stroke="rgba(180,118,42,0.18)"/></svg>
+            <svg class="floater" style="right:10%;top:28%;width:50px;--dur:16s;--delay:-4s;--dx:-14px;--dy:15px;--r0:16deg;--r1:-6deg" viewBox="0 0 64 40"><path d="M6 12 L52 4 L58 28 L12 32 Z" fill="rgba(255,253,246,0.55)" stroke="rgba(180,118,42,0.16)"/></svg>
+            <svg class="floater" style="left:16%;bottom:24%;width:44px;--dur:13s;--delay:-2s;--dx:9px;--dy:14px;--r0:8deg;--r1:24deg" viewBox="0 0 56 36"><path d="M8 24 C18 6, 40 4, 48 16 C38 28, 18 32, 8 24 Z" fill="rgba(217,203,166,0.45)"/></svg>
+            <svg class="floater" style="right:14%;bottom:22%;width:42px;--dur:15s;--delay:-6s;--dx:-10px;--dy:-14px;--r0:-8deg;--r1:10deg" viewBox="0 0 56 36"><path d="M4 18 L40 6 L52 24 L16 32 Z" fill="rgba(255,253,246,0.5)"/></svg>
           </div>
 
-          <!-- State 1: Lotus Pond (3-5 lotus petals, varied sizes/rotation) -->
+          <!-- State 1: Lotus Pond (soft lotus petals) -->
           <div class="floater-group" data-floaters="1">
-            <div class="floater-plane" data-depth="back" data-rate="-44">
-              <svg class="floater" style="left:56%;top:12%;width:38px;--dur:13s;--dx:12px;--dy:-14px;--r0:-16deg;--r1:10deg" viewBox="0 0 48 64">
-                <path d="M24 4 C38 20, 42 42, 24 60 C6 42, 10 20, 24 4 Z" fill="#f3c6cf"/>
-                <path d="M24 12 C30 24, 31 40, 24 52" stroke="#fff2f4" stroke-width="2" stroke-linecap="round" fill="none"/>
-              </svg>
-              <svg class="floater" style="right:6%;top:17%;width:46px;--dur:15s;--delay:-3s;--dx:-14px;--dy:12px;--r0:22deg;--r1:-6deg" viewBox="0 0 48 64">
-                <path d="M24 4 C39 18, 43 40, 24 60 C5 40, 9 18, 24 4 Z" fill="#e59fae"/>
-                <path d="M24 14 C19 26, 18 40, 24 52" stroke="#fae0e5" stroke-width="2" stroke-linecap="round" fill="none"/>
-              </svg>
-              <svg class="floater" style="left:16%;bottom:16%;width:38px;--dur:14s;--delay:-5s;--dx:10px;--dy:-16px;--r0:14deg;--r1:34deg" viewBox="0 0 48 64">
-                <path d="M24 6 C37 22, 39 42, 24 58 C9 42, 11 22, 24 6 Z" fill="#f7dce1"/>
-              </svg>
-            </div>
-            <div class="floater-plane" data-depth="front" data-rate="72">
-              <svg class="floater" style="left:16%;top:12%;width:32px;--dur:12s;--delay:-2s;--dx:9px;--dy:12px;--r0:-24deg;--r1:4deg" viewBox="0 0 48 64">
-                <path d="M24 4 C38 20, 42 42, 24 60 C6 42, 10 20, 24 4 Z" fill="#fae0e5"/>
-                <path d="M24 12 C28 24, 29 38, 24 50" stroke="#ffffff" stroke-width="2" stroke-linecap="round" fill="none"/>
-              </svg>
-              <svg class="floater" style="right:7%;bottom:17%;width:44px;--dur:16s;--delay:-7s;--dx:-10px;--dy:-14px;--r0:28deg;--r1:6deg" viewBox="0 0 56 64">
-                <path d="M28 6 C42 20, 46 40, 28 58 C10 40, 14 20, 28 6 Z" fill="#ebacb9"/>
-                <path d="M18 18 C28 26, 30 42, 22 56 C10 46, 10 28, 18 18 Z" fill="#f7d6dd" opacity="0.88"/>
-              </svg>
-            </div>
+            <svg class="floater" style="left:12%;top:54%;width:36px;--dur:13s;--dx:14px;--dy:-16px;--r0:-14deg;--r1:12deg" viewBox="0 0 48 64"><path d="M24 4 C38 20, 42 42, 24 60 C6 42, 10 20, 24 4 Z" fill="rgba(229,186,193,0.55)"/></svg>
+            <svg class="floater" style="left:42%;top:20%;width:28px;--dur:15s;--delay:-3s;--dx:-10px;--dy:14px;--r0:22deg;--r1:4deg" viewBox="0 0 48 64"><path d="M24 6 C36 22, 38 42, 24 58 C10 42, 12 22, 24 6 Z" fill="rgba(255,253,246,0.68)"/></svg>
+            <svg class="floater" style="right:10%;top:18%;width:38px;--dur:14s;--delay:-5s;--dx:-16px;--dy:12px;--r0:-20deg;--r1:8deg" viewBox="0 0 48 64"><path d="M24 4 C38 20, 42 42, 24 60 C6 42, 10 20, 24 4 Z" fill="rgba(218,175,184,0.48)"/></svg>
+            <svg class="floater" style="left:28%;bottom:20%;width:30px;--dur:16s;--delay:-7s;--dx:12px;--dy:-18px;--r0:10deg;--r1:32deg" viewBox="0 0 48 64"><path d="M24 8 C35 24, 37 42, 24 56 C11 42, 13 24, 24 8 Z" fill="rgba(255,253,246,0.6)"/></svg>
+            <svg class="floater" style="right:16%;bottom:24%;width:32px;--dur:12s;--delay:-2s;--dx:-8px;--dy:-14px;--r0:28deg;--r1:6deg" viewBox="0 0 48 64"><path d="M24 6 C36 22, 38 42, 24 58 C10 42, 12 22, 24 6 Z" fill="rgba(162,188,205,0.45)"/></svg>
           </div>
 
-          <!-- State 2: Sea Glass (eucalyptus sprig + sea-glass shards) -->
+          <!-- State 2: Sea Glass (pale wax drops / frosted sea-glass shards) -->
           <div class="floater-group" data-floaters="2">
-            <div class="floater-plane" data-depth="back" data-rate="-42">
-              <!-- Eucalyptus sprig -->
-              <svg class="floater" style="right:5%;top:15%;width:54px;--dur:15s;--dx:-12px;--dy:14px;--r0:14deg;--r1:-10deg" viewBox="0 0 64 76">
-                <path d="M32 70 Q34 38 30 8" stroke="#6f9c8c" stroke-width="3" stroke-linecap="round" fill="none"/>
-                <ellipse cx="20" cy="48" rx="11" ry="8" transform="rotate(-24 20 48)" fill="#8ac2ae"/>
-                <ellipse cx="44" cy="40" rx="11" ry="8" transform="rotate(24 44 40)" fill="#9fd2bf"/>
-                <ellipse cx="20" cy="28" rx="10" ry="7.5" transform="rotate(-22 20 28)" fill="#9fd2bf"/>
-                <ellipse cx="42" cy="20" rx="9" ry="7" transform="rotate(20 42 20)" fill="#7bb39f"/>
-              </svg>
-              <!-- Sea-glass shard 1 -->
-              <svg class="floater" style="left:55%;top:12%;width:42px;--dur:13s;--delay:-3s;--dx:10px;--dy:-12px;--r0:-12deg;--r1:10deg" viewBox="0 0 54 44">
-                <path d="M10 14 L38 4 L48 26 L18 38 Z" fill="#89c4b2"/>
-                <path d="M14 16 L36 8 L40 20 L18 28 Z" fill="#c7ebe0" opacity="0.55"/>
-              </svg>
-              <!-- Sea-glass shard 2 (lower-left pocket below CTA) -->
-              <svg class="floater" style="left:15%;bottom:16%;width:42px;--dur:14s;--delay:-5s;--dx:11px;--dy:-14px;--r0:18deg;--r1:-6deg" viewBox="0 0 54 44">
-                <path d="M8 20 L34 6 L46 22 L22 38 Z" fill="#6da896"/>
-                <path d="M14 20 L33 10 L38 18 L22 30 Z" fill="#b4e0d2" opacity="0.45"/>
-              </svg>
-            </div>
-            <div class="floater-plane" data-depth="front" data-rate="70">
-              <!-- Small eucalyptus pair (upper-left pocket) -->
-              <svg class="floater" style="left:16%;top:11%;width:38px;--dur:12s;--delay:-2s;--dx:8px;--dy:12px;--r0:-8deg;--r1:16deg" viewBox="0 0 48 44">
-                <path d="M24 38 L24 12" stroke="#6f9c8c" stroke-width="2.5" stroke-linecap="round" fill="none"/>
-                <ellipse cx="14" cy="24" rx="9" ry="6.5" transform="rotate(-24 14 24)" fill="#a5d8c6"/>
-                <ellipse cx="34" cy="18" rx="9" ry="6.5" transform="rotate(24 34 18)" fill="#84bca8"/>
-              </svg>
-              <!-- Sea-glass shard 3 (bottom-right) -->
-              <svg class="floater" style="right:7%;bottom:17%;width:44px;--dur:16s;--delay:-6s;--dx:-10px;--dy:-15px;--r0:20deg;--r1:-4deg" viewBox="0 0 54 44">
-                <path d="M12 10 L44 12 L38 36 L6 30 Z" fill="#a7dbd0"/>
-                <path d="M15 14 L38 15 L34 26 L12 24 Z" fill="#e2f7f1" opacity="0.55"/>
-              </svg>
-            </div>
+            <svg class="floater" style="left:10%;top:58%;width:42px;--dur:14s;--dx:10px;--dy:-15px;--r0:-10deg;--r1:10deg" viewBox="0 0 54 44"><path d="M10 14 L38 4 L48 26 L18 38 Z" fill="rgba(132,175,163,0.42)" stroke="rgba(255,253,246,0.5)"/></svg>
+            <svg class="floater" style="left:44%;top:22%;width:24px;--dur:12s;--delay:-3s;--dx:8px;--dy:16px;--r0:0deg;--r1:18deg" viewBox="0 0 36 44"><path d="M18 4 C26 18, 32 28, 18 40 C4 28, 10 18, 18 4 Z" fill="rgba(255,253,246,0.65)"/></svg>
+            <svg class="floater" style="right:12%;top:20%;width:36px;--dur:15s;--delay:-4s;--dx:-14px;--dy:12px;--r0:14deg;--r1:-12deg" viewBox="0 0 54 44"><path d="M8 20 L34 6 L46 22 L22 38 Z" fill="rgba(155,191,179,0.48)"/></svg>
+            <svg class="floater" style="left:26%;bottom:22%;width:28px;--dur:13s;--delay:-6s;--dx:12px;--dy:-12px;--r0:-16deg;--r1:8deg" viewBox="0 0 36 44"><path d="M18 5 C25 18, 30 28, 18 39 C6 28, 11 18, 18 5 Z" fill="rgba(220,235,228,0.7)"/></svg>
+            <svg class="floater" style="right:15%;bottom:25%;width:38px;--dur:16s;--delay:-1s;--dx:-10px;--dy:-16px;--r0:20deg;--r1:-4deg" viewBox="0 0 54 44"><path d="M12 10 L44 12 L38 36 L6 30 Z" fill="rgba(132,175,163,0.38)"/></svg>
           </div>
 
-          <!-- State 3: Citrus & Cinnamon (citrus slice, 2 cinnamon sticks, star anise) -->
+          <!-- State 3: Citrus & Cinnamon (warm dust motes / cinnamon-toned flecks) -->
           <div class="floater-group" data-floaters="3">
-            <div class="floater-plane" data-depth="back" data-rate="-45">
-              <!-- Dried citrus wheel slice -->
-              <svg class="floater" style="right:5%;top:15%;width:54px;--dur:15s;--dx:-12px;--dy:14px;--r0:-10deg;--r1:12deg" viewBox="0 0 64 64">
-                <circle cx="32" cy="32" r="28" fill="#e89434"/>
-                <circle cx="32" cy="32" r="23" fill="#f6d8a6"/>
-                <path d="M32 32 L32 12 A20 20 0 0 1 49 22 Z" fill="#d96b27"/>
-                <path d="M32 32 L50 26 A20 20 0 0 1 46 46 Z" fill="#e67e2e"/>
-                <path d="M32 32 L42 49 A20 20 0 0 1 22 49 Z" fill="#d96b27"/>
-                <path d="M32 32 L18 46 A20 20 0 0 1 14 26 Z" fill="#e67e2e"/>
-                <path d="M32 32 L15 22 A20 20 0 0 1 30 12 Z" fill="#d96b27"/>
-                <circle cx="32" cy="32" r="3.5" fill="#f6d8a6"/>
-              </svg>
-              <!-- Cinnamon stick 1 -->
-              <svg class="floater" style="left:55%;top:13%;width:50px;--dur:14s;--delay:-2s;--dx:10px;--dy:-12px;--r0:-18deg;--r1:8deg" viewBox="0 0 72 30">
-                <rect x="4" y="6" width="64" height="18" rx="9" fill="#9e5326"/>
-                <rect x="8" y="9" width="56" height="4" rx="2" fill="#cf8042" opacity="0.8"/>
-                <circle cx="11" cy="15" r="5" fill="#5e2c10"/>
-              </svg>
-              <!-- Cinnamon stick 2 (lower-left pocket below CTA) -->
-              <svg class="floater" style="left:15%;bottom:16%;width:50px;--dur:13s;--delay:-5s;--dx:12px;--dy:-14px;--r0:22deg;--r1:-6deg" viewBox="0 0 72 30">
-                <rect x="4" y="6" width="64" height="18" rx="9" fill="#b4632c"/>
-                <rect x="8" y="9" width="56" height="4" rx="2" fill="#df9352" opacity="0.75"/>
-                <circle cx="61" cy="15" r="5" fill="#632f12"/>
-              </svg>
-            </div>
-            <div class="floater-plane" data-depth="front" data-rate="74">
-              <!-- Half citrus wedge (upper-left pocket) -->
-              <svg class="floater" style="left:16%;top:11%;width:40px;--dur:12s;--delay:-3s;--dx:8px;--dy:11px;--r0:8deg;--r1:24deg" viewBox="0 0 60 36">
-                <path d="M4 8 A26 26 0 0 0 56 8 Z" fill="#e89434"/>
-                <path d="M9 9 A21 21 0 0 0 51 9 Z" fill="#f6d8a6"/>
-                <path d="M30 10 L14 12 A17 17 0 0 0 28 27 Z" fill="#d96b27"/>
-                <path d="M30 10 L32 27 A17 17 0 0 0 46 12 Z" fill="#e67e2e"/>
-              </svg>
-              <!-- Star anise (bottom-right below jar) -->
-              <svg class="floater" style="right:7%;bottom:17%;width:46px;--dur:15s;--delay:-6s;--dx:-10px;--dy:-14px;--r0:0deg;--r1:20deg" viewBox="0 0 64 64">
-                <g fill="#7d381d">
-                  <ellipse cx="32" cy="14" rx="5.5" ry="12"/>
-                  <ellipse cx="32" cy="50" rx="5.5" ry="12"/>
-                  <ellipse cx="14" cy="32" rx="12" ry="5.5"/>
-                  <ellipse cx="50" cy="32" rx="12" ry="5.5"/>
-                  <ellipse cx="19" cy="19" rx="5.5" ry="11.5" transform="rotate(-45 19 19)"/>
-                  <ellipse cx="45" cy="45" rx="5.5" ry="11.5" transform="rotate(-45 45 45)"/>
-                  <ellipse cx="45" cy="19" rx="5.5" ry="11.5" transform="rotate(45 45 19)"/>
-                  <ellipse cx="19" cy="45" rx="5.5" ry="11.5" transform="rotate(45 19 45)"/>
-                </g>
-                <circle cx="32" cy="32" r="7" fill="#a8562b"/>
-                <circle cx="32" cy="32" r="3" fill="#e29d58"/>
-              </svg>
-            </div>
+            <svg class="floater" style="left:11%;top:56%;width:22px;--dur:11s;--dx:12px;--dy:-20px;--r0:0deg;--r1:25deg" viewBox="0 0 28 28"><circle cx="14" cy="14" r="7" fill="rgba(217,203,166,0.58)"/></svg>
+            <svg class="floater" style="left:40%;top:22%;width:32px;--dur:14s;--delay:-2s;--dx:-12px;--dy:14px;--r0:-18deg;--r1:12deg" viewBox="0 0 44 26"><rect x="6" y="7" width="30" height="10" rx="5" fill="rgba(180,118,42,0.55)"/></svg>
+            <svg class="floater" style="right:11%;top:22%;width:18px;--dur:12s;--delay:-5s;--dx:-8px;--dy:-16px;--r0:0deg;--r1:10deg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5.5" fill="rgba(242,233,216,0.5)"/></svg>
+            <svg class="floater" style="left:28%;bottom:22%;width:26px;--dur:15s;--delay:-4s;--dx:14px;--dy:-12px;--r0:24deg;--r1:-8deg" viewBox="0 0 40 24"><rect x="5" y="7" width="28" height="8" rx="4" fill="rgba(201,161,137,0.48)"/></svg>
+            <svg class="floater" style="right:14%;bottom:24%;width:20px;--dur:13s;--delay:-7s;--dx:-10px;--dy:-18px;--r0:0deg;--r1:18deg" viewBox="0 0 28 28"><circle cx="14" cy="14" r="6" fill="rgba(180,118,42,0.6)"/></svg>
           </div>
         </div>
 
-        <!-- Poster Candle for instant paint before WebGL ready (aligned right) -->
+        <!-- Poster Candle for instant paint before WebGL ready -->
         <svg class="candle-poster" id="candle-poster" viewBox="0 0 220 300" aria-hidden="true">
           <defs>
             <radialGradient id="posterGlow" cx="50%" cy="22%" r="36%">
@@ -1894,40 +1069,23 @@
           <text x="110" y="184" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="14" fill="#16110b" opacity="0.72">Morya Melts</text>
         </svg>
 
-        <!-- Split Foreground: Left Text Block (Headline + Caption + Spec Chips + Order CTA) -->
-        <div class="hero-split">
-          <div class="hero-left">
-            <span class="hero-badge clay-pill clay-maroon">By Kajal · Small Batch</span>
-            <h1 class="hero-headline" id="hero-headline" aria-live="polite">
-              <span class="hero-line" data-line="0">MORYA</span>
-              <span class="hero-line" data-line="1">MELTS</span>
-            </h1>
-
-            <div class="hero-caption" id="hero-caption">
-              <div class="hero-caption__title" id="caption-title">Handmade Scented Candles</div>
-              <div class="hero-caption__sub" id="caption-sub">Soy wax · Pan-India delivery</div>
-            </div>
-
-            <div class="hero-specs" id="hero-specs" aria-live="polite">
-              <span class="spec-chip spec-chip--cream">Handmade</span>
-              <span class="spec-chip spec-chip--blush">Small Batch</span>
-              <span class="spec-chip spec-chip--amber">Soy Wax</span>
-            </div>
-
-            <div class="hero-cta-wrap">
-              <a class="clay-btn clay-btn--amber hero-cta" id="hero-order-cta" href="https://wa.me/917724979101?text=Hello%20Morya%20Melts!%20I%27d%20love%20to%20order%20a%20handmade%20candle." target="_blank" rel="noopener noreferrer">
-                <svg width="18" height="18" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M45.43 177a95.94 95.94 0 1 1 33.57 33.57l-38.74 11.07a6 6 0 0 1-7.4-7.4z"/>
-                </svg>
-                <span>Order on WhatsApp</span>
-              </a>
-            </div>
-          </div>
+        <!-- Giant Two-Line Headline -->
+        <div class="hero-headline-wrap">
+          <div class="lockup-script" aria-hidden="true">handmade, in small batches.</div>
+          <h1 class="hero-headline" id="hero-headline" aria-live="polite">
+            <span class="hero-line" data-line="0">MORYA</span>
+            <span class="hero-line" data-line="1">MELTS</span>
+          </h1>
         </div>
 
-        <!-- Bottom Puffy Clay Thumbnail Tray + Scroll Hint -->
+        <!-- Bottom Caption + Variant Switcher + Scroll Hint -->
         <div class="hero-footer">
-          <nav class="hero-switcher clay-tray" aria-label="Candle variants">
+          <div class="hero-caption" id="hero-caption">
+            <div class="hero-caption__title" id="caption-title">Handmade Scented Candles</div>
+            <div class="hero-caption__sub" id="caption-sub"></div>
+          </div>
+
+          <nav class="hero-switcher" aria-label="Candle variants">
             <button type="button" class="thumb-btn" data-variant="1" aria-label="Lotus Pond" aria-pressed="false">
               <img src="assets/p1-lotus-pond.jpg" alt="Lotus Pond candle" />
             </button>
@@ -1947,52 +1105,17 @@
       </section>
     </div>
 
-    <!-- ACT 2: DESCENT (Maroon scene + clay editorial card, candle lands here) -->
+    <!-- ACT 2: DESCENT (Quiet light editorial section) -->
     <section class="descent-section" id="descent" aria-label="Craftsmanship">
       <div class="descent-inner">
-        <div class="candle-land-slot" id="candle-land-target" aria-hidden="true">
-          <svg class="candle-poster candle-poster--land" id="candle-poster-land" viewBox="0 0 220 300" aria-hidden="true">
-            <circle cx="110" cy="64" r="56" fill="url(#posterGlow)"/>
-            <path d="M110 28 C117 44, 120 58, 110 66 C100 58, 103 44, 110 28 Z" fill="#f09234"/>
-            <path d="M110 38 C114 48, 115 58, 110 64 C105 58, 106 48, 110 38 Z" fill="#fff6d2"/>
-            <rect x="108.5" y="65" width="3" height="16" rx="1.5" fill="#2a1810"/>
-            <path d="M52 104 L168 104 L162 246 C161 258, 152 264, 110 264 C68 264, 59 258, 58 246 Z" fill="url(#posterWax)"/>
-            <ellipse cx="110" cy="104" rx="58" ry="12" fill="#f3ead8"/>
-            <path d="M44 90 L176 90 L169 254 C168 270, 156 278, 110 278 C64 278, 52 270, 51 254 Z" fill="url(#posterGlass)" stroke="rgba(255,255,255,0.5)" stroke-width="1.5"/>
-            <ellipse cx="110" cy="90" rx="66" ry="14" fill="none" stroke="rgba(255,255,255,0.68)" stroke-width="2"/>
-            <text x="110" y="184" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="14" fill="#16110b" opacity="0.72">Morya Melts</text>
-          </svg>
-        </div>
-        <div class="descent-card">
-          <span class="clay-pill clay-maroon">Small-Batch Studio</span>
-          <p class="descent-line">Handmade, in small batches.</p>
-          <div class="descent-chips">
-            <span class="spec-chip spec-chip--blush">Soy Wax</span>
-            <span class="spec-chip spec-chip--amber">Hand-Poured</span>
-            <span class="spec-chip spec-chip--maroon">Pan-India</span>
-          </div>
-        </div>
+        <div class="candle-land-slot" id="candle-land-target" aria-hidden="true"></div>
+        <p class="descent-line">Handmade, in small batches.</p>
       </div>
     </section>
 
     <!-- ACT 3: THE WAX PATH -->
     <section class="wax-section" id="wax-path" aria-label="Morya Melts Highlights">
-      <div class="section-header">
-        <div class="section-header__stack">
-          <span class="clay-pill clay-amber">Craft</span>
-          <h2 class="section-title">From Pour to Glow</h2>
-        </div>
-      </div>
-
       <div class="wax-stage" id="wax-stage">
-        <!-- Decorative clay wax drops flanking open corners -->
-        <svg class="wax-decor" style="right:4%;top:6%;width:36px;" viewBox="0 0 44 56" aria-hidden="true">
-          <path d="M22 4 C32 20, 40 31, 40 40 C40 49, 32 54, 22 54 C12 54, 4 49, 4 40 C4 31, 12 20, 22 4 Z" fill="#e8a446"/>
-        </svg>
-        <svg class="wax-decor" style="left:4%;bottom:8%;width:34px;" viewBox="0 0 48 64" aria-hidden="true">
-          <path d="M24 4 C38 20, 42 42, 24 60 C6 42, 10 20, 24 4 Z" fill="#f4ccd4"/>
-        </svg>
-
         <!-- SVG built at exact 1:1 stage aspect ratio in JS for crisp non-distorted dots & tip -->
         <svg class="wax-svg" id="wax-svg" aria-hidden="true">
           <defs>
@@ -2002,19 +1125,19 @@
               <stop offset="100%" stop-color="#b4762a" stop-opacity="0"/>
             </radialGradient>
             <linearGradient id="wax-bronze-grad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#f5c878"/>
-              <stop offset="55%" stop-color="#d48830"/>
-              <stop offset="100%" stop-color="#b4762a"/>
+              <stop offset="0%" stop-color="#c98936"/>
+              <stop offset="55%" stop-color="#b4762a"/>
+              <stop offset="100%" stop-color="#925b1b"/>
             </linearGradient>
           </defs>
 
-          <path id="wax-track" fill="none" stroke="rgba(217, 203, 166, 0.28)" stroke-width="5" stroke-linecap="round" />
+          <path id="wax-track" fill="none" stroke="rgba(217, 203, 166, 0.72)" stroke-width="5" stroke-linecap="round" />
           <path id="wax-flow" fill="none" stroke="url(#wax-bronze-grad)" stroke-width="6.5" stroke-linecap="round" />
 
-          <circle class="wax-dot" data-dot="0" cx="0" cy="0" r="8" fill="#40121c" stroke="#b4762a" stroke-width="2.5" />
-          <circle class="wax-dot" data-dot="1" cx="0" cy="0" r="8" fill="#40121c" stroke="#b4762a" stroke-width="2.5" />
-          <circle class="wax-dot" data-dot="2" cx="0" cy="0" r="8" fill="#40121c" stroke="#b4762a" stroke-width="2.5" />
-          <circle class="wax-dot" data-dot="3" cx="0" cy="0" r="8" fill="#40121c" stroke="#b4762a" stroke-width="2.5" />
+          <circle class="wax-dot" data-dot="0" cx="0" cy="0" r="7.5" fill="#f6efdd" stroke="#d9cba6" stroke-width="2.5" />
+          <circle class="wax-dot" data-dot="1" cx="0" cy="0" r="7.5" fill="#f6efdd" stroke="#d9cba6" stroke-width="2.5" />
+          <circle class="wax-dot" data-dot="2" cx="0" cy="0" r="7.5" fill="#f6efdd" stroke="#d9cba6" stroke-width="2.5" />
+          <circle class="wax-dot" data-dot="3" cx="0" cy="0" r="7.5" fill="#f6efdd" stroke="#d9cba6" stroke-width="2.5" />
 
           <g id="wax-tip" transform="translate(0, 0)" opacity="0">
             <circle cx="0" cy="0" r="18" fill="url(#wax-tip-glow)" />
@@ -2080,245 +1203,101 @@
       </div>
     </section>
 
-    <!-- MARQUEE STRIP (Puffy clay slab framing cream marquee on #2c0a12) -->
-    <section class="marquee-section" id="marquee" aria-label="Studio Highlights">
-      <div class="marquee-frame">
-        <div class="marquee-window">
-          <div class="marquee-track">
-            <div class="marquee-group">
-              <span>HANDMADE &middot; SMALL BATCH &middot; SOY WAX &middot; PAN-INDIA DELIVERY &middot;</span>
-              <span class="marquee-dot" aria-hidden="true"></span>
-              <span>HANDMADE &middot; SMALL BATCH &middot; SOY WAX &middot; PAN-INDIA DELIVERY &middot;</span>
-              <span class="marquee-dot" aria-hidden="true"></span>
-              <span>HANDMADE &middot; SMALL BATCH &middot; SOY WAX &middot; PAN-INDIA DELIVERY &middot;</span>
-              <span class="marquee-dot" aria-hidden="true"></span>
-            </div>
-            <div class="marquee-group" aria-hidden="true">
-              <span>HANDMADE &middot; SMALL BATCH &middot; SOY WAX &middot; PAN-INDIA DELIVERY &middot;</span>
-              <span class="marquee-dot"></span>
-              <span>HANDMADE &middot; SMALL BATCH &middot; SOY WAX &middot; PAN-INDIA DELIVERY &middot;</span>
-              <span class="marquee-dot"></span>
-              <span>HANDMADE &middot; SMALL BATCH &middot; SOY WAX &middot; PAN-INDIA DELIVERY &middot;</span>
-              <span class="marquee-dot"></span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ACT 4: PRODUCTS GRID (Clay product cards on maroon ground) -->
+    <!-- ACT 4: PRODUCTS GRID -->
     <section class="products-section" id="products" aria-label="Candle Collection">
       <div class="products-inner">
-        <div class="section-header">
-          <div class="section-header__stack">
-            <span class="clay-pill clay-blush">Morya Melts</span>
-            <h2 class="section-title">Collection</h2>
-          </div>
-          <span class="clay-pill clay-amber">8 Handmade Creations</span>
+        <h2 class="products-title">Collection</h2>
+        <div class="logo-frame">
+          <div class="logo-frame__script" aria-hidden="true">handmade, in small batches.</div>
+          <div class="logo-frame__word">Morya Melts</div>
+          <div class="logo-frame__desc">HANDMADE SCENTED CANDLES</div>
         </div>
         <div class="products-grid">
-          <figure class="product-card">
-            <div class="product-card__media">
-              <img src="assets/p1-lotus-pond.jpg" alt="Lotus Pond handmade scented candle" loading="lazy" />
+          <figure class="product-world">
+            <div class="world-grid">
+              <div class="world-tile world-tile--hero"><img src="assets/p1-lotus-pond.jpg" alt="Lotus Pond handmade scented candle" loading="lazy" /></div>
+              <div class="world-tile world-tile--detail" style="background-image: url('assets/p1-lotus-pond.jpg');" role="img" aria-label="Lotus Pond candle, detail"></div>
+              <div class="world-tile world-tile--wide" style="background-image: url('assets/p1-lotus-pond.jpg');" role="img" aria-label="Lotus Pond candle, scene"></div>
             </div>
-            <div class="product-card__foot">
-              <figcaption class="product-card__name">Lotus Pond</figcaption>
-              <span class="product-card__idx" aria-hidden="true">01</span>
-            </div>
+            <figcaption class="world-name">Lotus Pond<span class="world-desc">Handmade Scented Candles</span></figcaption>
           </figure>
-          <figure class="product-card">
-            <div class="product-card__media">
-              <img src="assets/p2-sea-glass.jpg" alt="Sea Glass handmade scented candle" loading="lazy" />
+          <figure class="product-world product-world--flip">
+            <div class="world-grid">
+              <div class="world-tile world-tile--hero"><img src="assets/p2-sea-glass.jpg" alt="Sea Glass handmade scented candle" loading="lazy" /></div>
+              <div class="world-tile world-tile--detail" style="background-image: url('assets/p2-sea-glass.jpg');" role="img" aria-label="Sea Glass candle, detail"></div>
+              <div class="world-tile world-tile--wide" style="background-image: url('assets/p2-sea-glass.jpg');" role="img" aria-label="Sea Glass candle, scene"></div>
             </div>
-            <div class="product-card__foot">
-              <figcaption class="product-card__name">Sea Glass</figcaption>
-              <span class="product-card__idx" aria-hidden="true">02</span>
-            </div>
+            <figcaption class="world-name">Sea Glass<span class="world-desc">Handmade Scented Candles</span></figcaption>
           </figure>
-          <figure class="product-card">
-            <div class="product-card__media" data-crop="citrus">
-              <img src="assets/p3-citrus-cinnamon.jpg" alt="Citrus &amp; Cinnamon handmade scented candle" loading="lazy" />
+          <figure class="product-world">
+            <div class="world-grid">
+              <div class="world-tile world-tile--hero" data-crop="citrus"><img src="assets/p3-citrus-cinnamon.jpg" alt="Citrus &amp; Cinnamon handmade scented candle" loading="lazy" /></div>
+              <div class="world-tile world-tile--detail" style="background-image: url('assets/p3-citrus-cinnamon.jpg');" role="img" aria-label="Citrus &amp; Cinnamon candle, detail"></div>
+              <div class="world-tile world-tile--wide" style="background-image: url('assets/p3-citrus-cinnamon.jpg');" role="img" aria-label="Citrus &amp; Cinnamon candle, scene"></div>
             </div>
-            <div class="product-card__foot">
-              <figcaption class="product-card__name">Citrus &amp; Cinnamon</figcaption>
-              <span class="product-card__idx" aria-hidden="true">03</span>
-            </div>
+            <figcaption class="world-name">Citrus &amp; Cinnamon<span class="world-desc">Handmade Scented Candles</span></figcaption>
           </figure>
-          <figure class="product-card">
-            <div class="product-card__media">
-              <img src="assets/p4-rose.jpg" alt="Rose handmade scented candle" loading="lazy" />
+          <figure class="product-world product-world--flip">
+            <div class="world-grid">
+              <div class="world-tile world-tile--hero"><img src="assets/p4-rose.jpg" alt="Rose handmade scented candle" loading="lazy" /></div>
+              <div class="world-tile world-tile--detail" style="background-image: url('assets/p4-rose.jpg');" role="img" aria-label="Rose candle, detail"></div>
+              <div class="world-tile world-tile--wide" style="background-image: url('assets/p4-rose.jpg');" role="img" aria-label="Rose candle, scene"></div>
             </div>
-            <div class="product-card__foot">
-              <figcaption class="product-card__name">Rose</figcaption>
-              <span class="product-card__idx" aria-hidden="true">04</span>
-            </div>
+            <figcaption class="world-name">Rose<span class="world-desc">Handmade Scented Candles</span></figcaption>
           </figure>
-          <figure class="product-card">
-            <div class="product-card__media">
-              <img src="assets/p5-tulip-bouquet.jpg" alt="Tulip Bouquet handmade scented candle" loading="lazy" />
+          <figure class="product-world">
+            <div class="world-grid">
+              <div class="world-tile world-tile--hero"><img src="assets/p5-tulip-bouquet.jpg" alt="Tulip Bouquet handmade scented candle" loading="lazy" /></div>
+              <div class="world-tile world-tile--detail" style="background-image: url('assets/p5-tulip-bouquet.jpg');" role="img" aria-label="Tulip Bouquet candle, detail"></div>
+              <div class="world-tile world-tile--wide" style="background-image: url('assets/p5-tulip-bouquet.jpg');" role="img" aria-label="Tulip Bouquet candle, scene"></div>
             </div>
-            <div class="product-card__foot">
-              <figcaption class="product-card__name">Tulip Bouquet</figcaption>
-              <span class="product-card__idx" aria-hidden="true">05</span>
-            </div>
+            <figcaption class="world-name">Tulip Bouquet<span class="world-desc">Handmade Scented Candles</span></figcaption>
           </figure>
-          <figure class="product-card">
-            <div class="product-card__media">
-              <img src="assets/p6-bear-dessert.jpg" alt="Bear Dessert handmade scented candle" loading="lazy" />
+          <figure class="product-world product-world--flip">
+            <div class="world-grid">
+              <div class="world-tile world-tile--hero"><img src="assets/p6-bear-dessert.jpg" alt="Bear Dessert handmade scented candle" loading="lazy" /></div>
+              <div class="world-tile world-tile--detail" style="background-image: url('assets/p6-bear-dessert.jpg');" role="img" aria-label="Bear Dessert candle, detail"></div>
+              <div class="world-tile world-tile--wide" style="background-image: url('assets/p6-bear-dessert.jpg');" role="img" aria-label="Bear Dessert candle, scene"></div>
             </div>
-            <div class="product-card__foot">
-              <figcaption class="product-card__name">Bear Dessert</figcaption>
-              <span class="product-card__idx" aria-hidden="true">06</span>
-            </div>
+            <figcaption class="world-name">Bear Dessert<span class="world-desc">Handmade Scented Candles</span></figcaption>
           </figure>
-          <figure class="product-card">
-            <div class="product-card__media">
-              <img src="assets/p7-floral-urli.jpg" alt="Floral Urli handmade scented candle" loading="lazy" />
+          <figure class="product-world">
+            <div class="world-grid">
+              <div class="world-tile world-tile--hero"><img src="assets/p7-floral-urli.jpg" alt="Floral Urli handmade scented candle" loading="lazy" /></div>
+              <div class="world-tile world-tile--detail" style="background-image: url('assets/p7-floral-urli.jpg');" role="img" aria-label="Floral Urli candle, detail"></div>
+              <div class="world-tile world-tile--wide" style="background-image: url('assets/p7-floral-urli.jpg');" role="img" aria-label="Floral Urli candle, scene"></div>
             </div>
-            <div class="product-card__foot">
-              <figcaption class="product-card__name">Floral Urli</figcaption>
-              <span class="product-card__idx" aria-hidden="true">07</span>
-            </div>
+            <figcaption class="world-name">Floral Urli<span class="world-desc">Handmade Scented Candles</span></figcaption>
           </figure>
-          <figure class="product-card">
-            <div class="product-card__media">
-              <img src="assets/p8-floral-car.jpg" alt="Floral Car handmade scented candle" loading="lazy" />
+          <figure class="product-world product-world--flip">
+            <div class="world-grid">
+              <div class="world-tile world-tile--hero"><img src="assets/p8-floral-car.jpg" alt="Floral Car handmade scented candle" loading="lazy" /></div>
+              <div class="world-tile world-tile--detail" style="background-image: url('assets/p8-floral-car.jpg');" role="img" aria-label="Floral Car candle, detail"></div>
+              <div class="world-tile world-tile--wide" style="background-image: url('assets/p8-floral-car.jpg');" role="img" aria-label="Floral Car candle, scene"></div>
             </div>
-            <div class="product-card__foot">
-              <figcaption class="product-card__name">Floral Car</figcaption>
-              <span class="product-card__idx" aria-hidden="true">08</span>
-            </div>
+            <figcaption class="world-name">Floral Car<span class="world-desc">Handmade Scented Candles</span></figcaption>
           </figure>
         </div>
       </div>
     </section>
 
-    <!-- HOW IT'S MADE (3 distinct clay process cards) -->
-    <section class="making-section" id="how-its-made" aria-label="How it is made">
-      <div class="making-inner">
-        <div class="section-header">
-          <div class="section-header__stack">
-            <span class="clay-pill clay-cream">Small-Batch Process</span>
-            <h2 class="section-title">How it's made</h2>
-          </div>
-        </div>
-        <div class="making-grid">
-          <article class="making-card making-card--cream">
-            <div class="making-card__top">
-              <div class="making-card__icon" aria-hidden="true">
-                <!-- Phosphor-style Flame icon -->
-                <svg width="22" height="22" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="18" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M136 228c39.76 0 72-32.24 72-72 0-56-64-112-80-128-16 16-80 72-80 128 0 39.76 32.24 72 72 72z"/>
-                  <path d="M128 228c-17.67 0-32-14.33-32-32 0-24 32-52 32-52s32 28 32 52c0 17.67-14.33 32-32 32z"/>
-                </svg>
-              </div>
-              <span class="making-card__step">STEP 01</span>
-            </div>
-            <h3 class="making-card__title">Hand-poured</h3>
-            <p class="making-card__copy">Handmade soy wax scented candles poured carefully by hand.</p>
-          </article>
-
-          <article class="making-card making-card--blush">
-            <div class="making-card__top">
-              <div class="making-card__icon" aria-hidden="true">
-                <!-- Phosphor-style Lotus / Flower Craft icon -->
-                <svg width="22" height="22" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="18" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M128 208c-44 0-80-36-80-80 0-32 24-64 80-96 56 32 80 64 80 96 0 44-36 80-80 80z"/>
-                  <path d="M128 208c-22-32-22-80 0-128 22 48 22 96 0 128z"/>
-                </svg>
-              </div>
-              <span class="making-card__step">STEP 02</span>
-            </div>
-            <h3 class="making-card__title">Small batches</h3>
-            <p class="making-card__copy">Crafted in small batches by Kajal for unique aesthetic detail.</p>
-          </article>
-
-          <article class="making-card making-card--amber">
-            <div class="making-card__top">
-              <div class="making-card__icon" aria-hidden="true">
-                <!-- Phosphor-style Package icon -->
-                <svg width="22" height="22" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="18" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M224 177.32V78.68a8 8 0 0 0-4.08-6.97l-88-49.5a8 8 0 0 0-7.84 0l-88 49.5A8 8 0 0 0 32 78.68v98.64a8 8 0 0 0 4.08 6.97l88 49.5a8 8 0 0 0 7.84 0l88-49.5a8 8 0 0 0 4.08-6.97z"/>
-                  <polyline points="33.2 74.4 128 128 222.8 74.4"/>
-                  <line x1="128" y1="128" x2="128" y2="233.1"/>
-                </svg>
-              </div>
-              <span class="making-card__step">STEP 03</span>
-            </div>
-            <h3 class="making-card__title">Cured &amp; packed</h3>
-            <p class="making-card__copy">Finished and packed ready for pan-India delivery.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- REVIEWS STRIP (3 clay cards with exact TO CONFIRM ruling) -->
-    <section class="reviews-section" id="reviews" aria-label="Reviews">
-      <div class="reviews-inner">
-        <div class="section-header">
-          <div class="section-header__stack">
-            <span class="clay-pill clay-amber">Customer Notes</span>
-            <h2 class="section-title">Reviews</h2>
-          </div>
-        </div>
-        <div class="reviews-grid">
-          <article class="review-card review-card--cream">
-            <span class="review-card__quote" aria-hidden="true">
-              <svg width="28" height="28" viewBox="0 0 256 256" fill="currentColor">
-                <path d="M108 144H76v-16a36 36 0 0 1 36-36 12 12 0 0 0 0-24 60.07 60.07 0 0 0-60 60v64a16 16 0 0 0 16 16h40a16 16 0 0 0 16-16v-32a16 16 0 0 0-16-16zm104 0h-32v-16a36 36 0 0 1 36-36 12 12 0 0 0 0-24 60.07 60.07 0 0 0-60 60v64a16 16 0 0 0 16 16h40a16 16 0 0 0 16-16v-32a16 16 0 0 0-16-16z"/>
-              </svg>
-            </span>
-            <p class="review-card__body">TO CONFIRM</p>
-            <p class="review-card__author">&mdash; TO CONFIRM</p>
-          </article>
-
-          <article class="review-card review-card--blush">
-            <span class="review-card__quote" aria-hidden="true">
-              <svg width="28" height="28" viewBox="0 0 256 256" fill="currentColor">
-                <path d="M108 144H76v-16a36 36 0 0 1 36-36 12 12 0 0 0 0-24 60.07 60.07 0 0 0-60 60v64a16 16 0 0 0 16 16h40a16 16 0 0 0 16-16v-32a16 16 0 0 0-16-16zm104 0h-32v-16a36 36 0 0 1 36-36 12 12 0 0 0 0-24 60.07 60.07 0 0 0-60 60v64a16 16 0 0 0 16 16h40a16 16 0 0 0 16-16v-32a16 16 0 0 0-16-16z"/>
-              </svg>
-            </span>
-            <p class="review-card__body">TO CONFIRM</p>
-            <p class="review-card__author">&mdash; TO CONFIRM</p>
-          </article>
-
-          <article class="review-card review-card--sand">
-            <span class="review-card__quote" aria-hidden="true">
-              <svg width="28" height="28" viewBox="0 0 256 256" fill="currentColor">
-                <path d="M108 144H76v-16a36 36 0 0 1 36-36 12 12 0 0 0 0-24 60.07 60.07 0 0 0-60 60v64a16 16 0 0 0 16 16h40a16 16 0 0 0 16-16v-32a16 16 0 0 0-16-16zm104 0h-32v-16a36 36 0 0 1 36-36 12 12 0 0 0 0-24 60.07 60.07 0 0 0-60 60v64a16 16 0 0 0 16 16h40a16 16 0 0 0 16-16v-32a16 16 0 0 0-16-16z"/>
-              </svg>
-            </span>
-            <p class="review-card__body">TO CONFIRM</p>
-            <p class="review-card__author">&mdash; TO CONFIRM</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- CLOSE + FOOTER (Clay badges + giant MORYA MELTS wordmark above verbatim lines) -->
+    <!-- CLOSE + FOOTER -->
     <footer class="close-section" id="close">
       <div class="close-inner">
-        <span class="clay-pill clay-maroon">Order Direct</span>
-        <p class="close-mark">Morya Melts</p>
-        <a class="clay-btn clay-btn--amber wa-btn" href="https://wa.me/917724979101?text=Hello%20Morya%20Melts!%20I%27d%20love%20to%20order%20a%20handmade%20candle." target="_blank" rel="noopener noreferrer">
+        <div class="close-lockup">
+          <div class="close-lockup__script" aria-hidden="true">handmade, in small batches.</div>
+          <p class="close-mark">Morya Melts</p>
+          <div class="close-lockup__desc">HANDMADE SCENTED CANDLES</div>
+        </div>
+        <a class="wa-btn" href="https://wa.me/917724979101?text=Hello%20Morya%20Melts!%20I%27d%20love%20to%20order%20a%20handmade%20candle." target="_blank" rel="noopener noreferrer">
           <svg width="20" height="20" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M45.43 177a95.94 95.94 0 1 1 33.57 33.57l-38.74 11.07a6 6 0 0 1-7.4-7.4z"/>
           </svg>
           <span>Order on WhatsApp</span>
         </a>
-        <div class="footer-badges">
-          <span class="footer-badge clay-cream">Kajal</span>
-          <a class="footer-badge clay-blush" href="https://www.instagram.com/_morya_melts_/" target="_blank" rel="noopener noreferrer">@_morya_melts_</a>
-          <a class="footer-badge clay-amber" href="https://wa.me/917724979101?text=Hello%20Morya%20Melts!%20I%27d%20love%20to%20order%20a%20handmade%20candle." target="_blank" rel="noopener noreferrer">+91 77249 79101</a>
-          <span class="footer-badge clay-maroon">Pan-India delivery</span>
-        </div>
+        <p class="close-meta">Kajal · @_morya_melts_ · +91 77249 79101 · Pan-India delivery</p>
       </div>
-
-      <div class="footer-wordmark-wrap">
-        <p class="footer-wordmark" aria-hidden="true">MORYA MELTS</p>
-      </div>
-
-      <p class="close-meta">Kajal · @_morya_melts_ · +91 77249 79101 · Pan-India delivery</p>
+      <div class="giant-footer" aria-hidden="true"><span class="gf-word"><span class="gf-l">M</span><span class="gf-l">O</span><span class="gf-l">R</span><span class="gf-l">Y</span><span class="gf-l">A</span></span> <span class="gf-word"><span class="gf-l">M</span><span class="gf-l">E</span><span class="gf-l">L</span><span class="gf-l">T</span><span class="gf-l">S</span></span></div>
       <div class="site-footer">
         Demo website concept by Vitrine Labs
       </div>
@@ -2329,66 +1308,47 @@
     let THREE = null;
 
     /* ================================================================
-       STATE DEFINITIONS (Maroon World + Spec Chips + Wax Palette)
+       STATE DEFINITIONS (Choreography + VOLT Palette Tokens)
        ================================================================ */
     const STATES = [
       {
         id: 0,
         lines: ['MORYA', 'MELTS'],
         captionTitle: 'Handmade Scented Candles',
-        captionSub: 'Soy wax · Pan-India delivery',
-        ground: '#2c0a12',
-        theme: 'dark',
+        captionSub: '',
+        ground: '#f2e9d8',
+        theme: 'light',
         waxHex: '#d9c29f',
         rimHex: '#fff0d0',
         labelText: 'Handmade Scented Candles',
         labelInk: '#16110b',
-        labelDark: false,
-        chips: [
-          { text: 'Handmade', tone: 'cream' },
-          { text: 'Small Batch', tone: 'blush' },
-          { text: 'Soy Wax', tone: 'amber' }
-        ]
+        labelDark: false
       },
       {
         id: 1,
         lines: ['LOTUS', 'POND'],
         captionTitle: 'Lotus Pond',
         captionSub: 'Handmade Scented Candles',
-        ground: '#40121c',
-        theme: 'dark',
+        ground: '#e1e9ed',
+        theme: 'light',
         waxHex: '#6c95b8',
         rimHex: '#c9ddec',
         labelText: 'Lotus Pond',
         labelInk: '#16110b',
-        labelDark: false,
-        chips: [
-          { text: 'Lotus', tone: 'blush' },
-          { text: 'Petal', tone: 'cream' },
-          { text: 'Soy Wax', tone: 'amber' },
-          { text: 'Burn time · TO CONFIRM', tone: 'maroon' },
-          { text: 'Size · TO CONFIRM', tone: 'cream' }
-        ]
+        labelDark: false
       },
       {
         id: 2,
         lines: ['SEA', 'GLASS'],
         captionTitle: 'Sea Glass',
         captionSub: 'Handmade Scented Candles',
-        ground: '#531825',
-        theme: 'dark',
+        ground: '#dce7e0',
+        theme: 'light',
         waxHex: '#5c9382',
         rimHex: '#cce0d7',
         labelText: 'Sea Glass',
         labelInk: '#16110b',
-        labelDark: false,
-        chips: [
-          { text: 'Sea Glass', tone: 'cream' },
-          { text: 'Eucalyptus', tone: 'blush' },
-          { text: 'Soy Wax', tone: 'amber' },
-          { text: 'Burn time · TO CONFIRM', tone: 'maroon' },
-          { text: 'Size · TO CONFIRM', tone: 'cream' }
-        ]
+        labelDark: false
       },
       {
         id: 3,
@@ -2401,14 +1361,7 @@
         rimHex: '#f0b868',
         labelText: 'Citrus & Cinnamon',
         labelInk: '#fffdf6',
-        labelDark: true,
-        chips: [
-          { text: 'Citrus', tone: 'amber' },
-          { text: 'Cinnamon', tone: 'cream' },
-          { text: 'Star Anise', tone: 'blush' },
-          { text: 'Burn time · TO CONFIRM', tone: 'maroon' },
-          { text: 'Size · TO CONFIRM', tone: 'cream' }
-        ]
+        labelDark: true
       }
     ];
 
@@ -2420,16 +1373,12 @@
     const heroStage = document.getElementById('hero-stage');
     const stageBg = document.getElementById('stage-bg');
     const stageWipe = document.getElementById('stage-wipe');
-    const stageGlows = Array.from(document.querySelectorAll('.stage-glow'));
-    const jarFloorShadow = document.getElementById('jar-floor-shadow');
     const headlineEl = document.getElementById('hero-headline');
     const captionTitle = document.getElementById('caption-title');
     const captionSub = document.getElementById('caption-sub');
-    const heroSpecsEl = document.getElementById('hero-specs');
     const scrollHint = document.getElementById('scroll-hint');
     const thumbBtns = Array.from(document.querySelectorAll('.thumb-btn'));
     const floaterGroups = Array.from(document.querySelectorAll('.floater-group'));
-    const floaterPlanes = Array.from(document.querySelectorAll('.floater-plane'));
     const descentSection = document.getElementById('descent');
     const landTarget = document.getElementById('candle-land-target');
     const candleCanvas = document.getElementById('candle-canvas');
@@ -2619,21 +1568,7 @@
         morphCaption(nextState.captionTitle, nextState.captionSub);
       }
 
-      // Update glow vignette, clay spec chips, floaters, thumbnail switcher & scroll hint
-      stageGlows.forEach((glow) => {
-        glow.classList.toggle('is-active', Number(glow.dataset.glow) === nextIdx);
-      });
-
-      if (heroSpecsEl && nextState.chips) {
-        heroSpecsEl.innerHTML = '';
-        nextState.chips.forEach((chip) => {
-          const span = document.createElement('span');
-          span.className = `spec-chip spec-chip--${chip.tone}`;
-          span.textContent = chip.text;
-          heroSpecsEl.appendChild(span);
-        });
-      }
-
+      // Update floaters, thumbnail switcher & scroll hint
       floaterGroups.forEach((grp) => {
         grp.classList.toggle('is-active', Number(grp.dataset.floaters) === nextIdx);
       });
@@ -3152,8 +2087,6 @@
       renderer.render(scene, camera);
       candleCanvas.classList.add('is-ready');
       candlePoster.classList.add('is-hidden');
-      const landPoster = document.getElementById('candle-poster-land');
-      if (landPoster) landPoster.classList.add('is-hidden');
       checkWebGLVisibility();
     }
 
@@ -3197,17 +2130,6 @@
       return 3;
     }
 
-    function updateIngredientParallax(stageP) {
-      if (reducedMotion) return;
-      const clampedP = Math.max(0, Math.min(1, stageP));
-      const offsetNorm = clampedP - 0.45;
-      floaterPlanes.forEach((plane) => {
-        const rate = Number(plane.dataset.rate || 0);
-        const yPx = offsetNorm * rate * 0.65;
-        plane.style.transform = `translate3d(0, ${yPx.toFixed(1)}px, 0)`;
-      });
-    }
-
     function updateCandlePose(stageP, elapsedSec, lerpFactor) {
       if (!glReady) return;
       const isMobile = window.innerWidth < 768;
@@ -3215,22 +2137,25 @@
       const visH = 2 * Math.tan(vFOV / 2) * camera.position.z;
       const visW = visH * camera.aspect;
 
-      // Split Hero: jar stays cleanly in the RIGHT ~45% column across all states 0..3
+      // Opening vs Variant X/Y/Scale/Tilt inside Act 1
       const inVariant = smoothstep(0.11, 0.22, stageP);
-      const baseScale = isMobile ? Math.min(0.76, visW * 0.365) : Math.min(1.42, visW * 0.24);
+      const baseScale = isMobile ? Math.min(0.92, visW * 0.50) : Math.min(1.36, visW * 0.24);
 
-      const rightX = isMobile ? visW * 0.275 : Math.min(1.68, visW * 0.24);
-      const openX = rightX;
-      const openY = isMobile ? 0.04 : 0.04;
+      // Split hero (v3 revert): the jar lives in the RIGHT column in every hero
+      // state, opening included — text block left, jar never behind the headline
+      const splitX = isMobile ? visW * 0.24 : Math.min(1.22, visW * 0.23);
+      const openX = splitX;
+      const openY = isMobile ? -0.08 : -0.18;
 
-      const variantX = rightX;
-      const variantY = isMobile ? 0.03 : 0.05;
+      // Variant pose: same right column, subtle dial-reel tilt, never clipped
+      const variantX = splitX;
+      const variantY = isMobile ? -0.34 : -0.14;
 
       let targetX = THREE.MathUtils.lerp(openX, variantX, inVariant);
       let targetY = THREE.MathUtils.lerp(openY, variantY, inVariant);
-      let targetScale = baseScale * THREE.MathUtils.lerp(0.98, isMobile ? 1.0 : 1.03, inVariant);
-      let targetTiltZ = THREE.MathUtils.lerp(-0.02, -0.07, inVariant);
-      let targetTiltX = THREE.MathUtils.lerp(0.03, 0.07, inVariant);
+      let targetScale = baseScale * THREE.MathUtils.lerp(1.0, isMobile ? 0.94 : 1.02, inVariant);
+      let targetTiltZ = THREE.MathUtils.lerp(0.0, -0.09, inVariant);
+      let targetTiltX = THREE.MathUtils.lerp(0.03, 0.08, inVariant);
 
       // Act 2 Descent: blend smoothly into #candle-land-target live viewport rect
       const landRect = landTarget.getBoundingClientRect();
@@ -3241,7 +2166,7 @@
       const descentBlend = smoothstep(0.95, 1.15, stageP);
 
       if (descentBlend > 0.001) {
-        const landedScale = isMobile ? Math.min(0.72, visW * 0.38) : baseScale * 0.86;
+        const landedScale = baseScale * (isMobile ? 0.68 : 0.86);
         targetX = THREE.MathUtils.lerp(targetX, targetCenter.x, descentBlend);
         targetY = THREE.MathUtils.lerp(targetY, targetCenter.y, descentBlend);
         targetScale = THREE.MathUtils.lerp(targetScale, landedScale, descentBlend);
@@ -3260,21 +2185,6 @@
       candleGroup.rotation.y = THREE.MathUtils.lerp(candleGroup.rotation.y, scrollSpin, lerpFactor);
       candleGroup.rotation.z = THREE.MathUtils.lerp(candleGroup.rotation.z, targetTiltZ, lerpFactor);
       candleGroup.rotation.x = THREE.MathUtils.lerp(candleGroup.rotation.x, targetTiltX, lerpFactor);
-
-      // Keep hero glow vignette and floor shadow centred on the jar's live screen coordinates
-      if (heroStage && descentBlend < 0.08) {
-        const halfW = visW * 0.5;
-        const halfH = visH * 0.5;
-        const xPct = 50 + (candleGroup.position.x / halfW) * 50;
-        const yPct = 50 - ((candleGroup.position.y - camera.position.y) / halfH) * 50;
-        const baseYPct = 50 - (((candleGroup.position.y - 0.64 * s) - camera.position.y) / halfH) * 50;
-        heroStage.style.setProperty('--jar-x', `${xPct.toFixed(2)}%`);
-        heroStage.style.setProperty('--jar-y', `${yPct.toFixed(2)}%`);
-        heroStage.style.setProperty('--jar-base-y', `${baseYPct.toFixed(2)}%`);
-      }
-      if (jarFloorShadow) {
-        jarFloorShadow.style.opacity = String(Math.max(0, 1 - descentBlend * 1.4).toFixed(3));
-      }
 
       // Color & light interpolation (speed-matched to dt)
       const colorFactor = Math.min(1, lerpFactor * 1.35);
@@ -3345,7 +2255,7 @@
         waxTip.setAttribute('opacity', '0');
         waxNodes.forEach((n) => n.classList.add('is-lit'));
         waxDots.forEach((d) => {
-          d.setAttribute('fill', '#f5c878');
+          d.setAttribute('fill', '#b4762a');
           d.setAttribute('stroke', '#fffdf6');
         });
       } else {
@@ -3380,8 +2290,8 @@
         node.classList.toggle('is-lit', lit);
         const dot = waxDots[idx];
         if (dot) {
-          dot.setAttribute('fill', lit ? '#f5c878' : '#40121c');
-          dot.setAttribute('stroke', lit ? '#fffdf6' : '#b4762a');
+          dot.setAttribute('fill', lit ? '#b4762a' : '#f6efdd');
+          dot.setAttribute('stroke', lit ? '#fffdf6' : '#d9cba6');
         }
       });
     }
@@ -3429,7 +2339,6 @@
         applyHeroState(nextState, true);
       }
       updateTopBarTheme();
-      updateIngredientParallax(rawStageProgress);
       updateWaxPath();
       checkWebGLVisibility();
     }
@@ -3446,7 +2355,6 @@
         updateCandlePose(smoothStageProgress, elapsedSec, k);
         renderer.render(scene, camera);
       }
-      updateIngredientParallax(smoothStageProgress);
       rafId = requestAnimationFrame(tick);
     }
 
@@ -3478,12 +2386,54 @@
     applyHeroState(pickVariantFromProgress(Math.min(1, rawStageProgress)), false);
     initCandleScene();
     updateTopBarTheme();
-    updateIngredientParallax(rawStageProgress);
     updateWaxPath();
     checkWebGLVisibility();
     if (!reducedMotion && renderActive) {
       scheduleTick();
     }
+  </script>
+
+  <script>
+    (function () {
+      const footerEl = document.querySelector('.giant-footer');
+      if (!footerEl) return;
+      const letters = Array.from(footerEl.querySelectorAll('.gf-l'));
+      const targets = [1.00, 1.38, 0.92, 1.52, 1.14, 1.28, 0.96, 1.46, 1.08, 1.34];
+
+      function applyStretch(p) {
+        for (let i = 0; i < letters.length; i++) {
+          const target = targets[i] !== undefined ? targets[i] : 1;
+          letters[i].style.transform = 'scaleY(' + (1 + (target - 1) * p) + ')';
+        }
+      }
+
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        applyStretch(1);
+        return;
+      }
+
+      function update() {
+        const rect = footerEl.getBoundingClientRect();
+        const vh = window.innerHeight || document.documentElement.clientHeight;
+        const p = Math.max(0, Math.min(1, (vh - rect.top) / Math.max(1, vh * 0.30)));
+        applyStretch(p);
+      }
+
+      let rafPending = false;
+      function scheduleUpdate() {
+        if (rafPending) return;
+        rafPending = true;
+        requestAnimationFrame(function () {
+          rafPending = false;
+          update();
+        });
+      }
+
+      update();
+      window.addEventListener('load', scheduleUpdate, { passive: true });
+      window.addEventListener('scroll', scheduleUpdate, { passive: true });
+      window.addEventListener('resize', scheduleUpdate, { passive: true });
+    })();
   </script>
 </body>
 </html>
