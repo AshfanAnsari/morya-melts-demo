@@ -196,8 +196,11 @@
       left: 74%;
       top: 52%;
       transform: translate(-50%, -44%);
-      width: clamp(172px, 36vw, 254px);
+      width: clamp(190px, 40vw, 280px);
       height: auto;
+      border-radius: 20px;
+      -webkit-mask-image: radial-gradient(ellipse 74% 70% at 50% 46%, #000 56%, transparent 78%);
+      mask-image: radial-gradient(ellipse 74% 70% at 50% 46%, #000 56%, transparent 78%);
       z-index: 14;
       pointer-events: none;
       opacity: 1;
@@ -1038,36 +1041,7 @@
         </div>
 
         <!-- Poster Candle for instant paint before WebGL ready -->
-        <svg class="candle-poster" id="candle-poster" viewBox="0 0 220 300" aria-hidden="true">
-          <defs>
-            <radialGradient id="posterGlow" cx="50%" cy="22%" r="36%">
-              <stop offset="0%" stop-color="#ffd98c" stop-opacity="0.72"/>
-              <stop offset="55%" stop-color="#b4762a" stop-opacity="0.18"/>
-              <stop offset="100%" stop-color="#b4762a" stop-opacity="0"/>
-            </radialGradient>
-            <linearGradient id="posterGlass" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stop-color="#ffffff" stop-opacity="0.58"/>
-              <stop offset="18%" stop-color="#ffffff" stop-opacity="0.16"/>
-              <stop offset="78%" stop-color="#ffffff" stop-opacity="0.08"/>
-              <stop offset="92%" stop-color="#ffffff" stop-opacity="0.45"/>
-              <stop offset="100%" stop-color="#ffffff" stop-opacity="0.22"/>
-            </linearGradient>
-            <linearGradient id="posterWax" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stop-color="#d8ccb4"/>
-              <stop offset="45%" stop-color="#eee3cd"/>
-              <stop offset="100%" stop-color="#cbbba0"/>
-            </linearGradient>
-          </defs>
-          <circle cx="110" cy="64" r="56" fill="url(#posterGlow)"/>
-          <path d="M110 28 C117 44, 120 58, 110 66 C100 58, 103 44, 110 28 Z" fill="#f09234"/>
-          <path d="M110 38 C114 48, 115 58, 110 64 C105 58, 106 48, 110 38 Z" fill="#fff6d2"/>
-          <rect x="108.5" y="65" width="3" height="16" rx="1.5" fill="#2a1810"/>
-          <path d="M52 104 L168 104 L162 246 C161 258, 152 264, 110 264 C68 264, 59 258, 58 246 Z" fill="url(#posterWax)"/>
-          <ellipse cx="110" cy="104" rx="58" ry="12" fill="#f3ead8"/>
-          <path d="M44 90 L176 90 L169 254 C168 270, 156 278, 110 278 C64 278, 52 270, 51 254 Z" fill="url(#posterGlass)" stroke="rgba(255,255,255,0.5)" stroke-width="1.5"/>
-          <ellipse cx="110" cy="90" rx="66" ry="14" fill="none" stroke="rgba(255,255,255,0.68)" stroke-width="2"/>
-          <text x="110" y="184" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="14" fill="#16110b" opacity="0.72">Morya Melts</text>
-        </svg>
+        <img class="candle-poster" id="candle-poster" src="assets/sacred-amber-poster.webp" alt="" aria-hidden="true" />
 
         <!-- Giant Two-Line Headline -->
         <div class="hero-headline-wrap">
@@ -1318,7 +1292,7 @@
         captionSub: '',
         ground: '#f2e9d8',
         theme: 'light',
-        waxHex: '#d9c29f',
+        waxHex: '#eeddb9',
         rimHex: '#fff0d0',
         labelText: 'Handmade Scented Candles',
         labelInk: '#16110b',
@@ -1331,7 +1305,7 @@
         captionSub: 'Handmade Scented Candles',
         ground: '#e1e9ed',
         theme: 'light',
-        waxHex: '#6c95b8',
+        waxHex: '#eeddb9',
         rimHex: '#c9ddec',
         labelText: 'Lotus Pond',
         labelInk: '#16110b',
@@ -1344,7 +1318,7 @@
         captionSub: 'Handmade Scented Candles',
         ground: '#dce7e0',
         theme: 'light',
-        waxHex: '#5c9382',
+        waxHex: '#eeddb9',
         rimHex: '#cce0d7',
         labelText: 'Sea Glass',
         labelInk: '#16110b',
@@ -1357,7 +1331,7 @@
         captionSub: 'Handmade Scented Candles',
         ground: '#40121c',
         theme: 'dark',
-        waxHex: '#b87024',
+        waxHex: '#eeddb9',
         rimHex: '#f0b868',
         labelText: 'Citrus & Cinnamon',
         labelInk: '#fffdf6',
@@ -1631,86 +1605,127 @@
        THREE.JS PROCEDURAL LIT CANDLE (<= 600 KB gzipped layer)
        ================================================================ */
     let renderer, scene, camera, candleGroup, waxMat, glassRimLight, flameLight, flameMat, flameMesh, haloSprite;
-    let labelFrontMat, labelBackMat, labelCanvas, labelCtx, labelTexture;
+    let labelFrontMat, labelCanvas, labelCtx, labelTexture;
     let glReady = false;
     let renderActive = true;
     let rafId = null;
 
     let currentWaxColor, targetWaxColor, currentRimColor, targetRimColor;
 
-    function drawJarLabel(variantName, inkColor, isDarkBg) {
+    function drawLotusMark(ctx, cx, baseY, scale) {
+      const angles = [-54, -36, -18, 0, 18, 36, 54];
+      const scales = [0.55, 0.72, 0.88, 1.0, 0.88, 0.72, 0.55];
+      ctx.save();
+      ctx.translate(cx, baseY);
+      ctx.scale(scale, scale);
+      ctx.strokeStyle = '#d8b25c';
+      ctx.fillStyle = '#d8b25c';
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.lineWidth = 5;
+      angles.forEach((deg, idx) => {
+        const s = scales[idx];
+        ctx.save();
+        ctx.rotate((deg * Math.PI) / 180);
+        ctx.scale(s, s);
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.quadraticCurveTo(17, -40, 0, -82);
+        ctx.quadraticCurveTo(-17, -40, 0, 0);
+        ctx.stroke();
+        ctx.restore();
+      });
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.arc(0, -72, 76, Math.PI * 0.22, Math.PI * 0.78);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(0, 6, 3.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function drawJarLabel() {
       if (!labelCtx) return;
+      const ctx = labelCtx;
       const w = labelCanvas.width;
       const h = labelCanvas.height;
-      labelCtx.clearRect(0, 0, w, h);
 
-      // Refined warm linen/deep-maroon apothecary label badge with crisp hairline border
-      labelCtx.fillStyle = isDarkBg ? 'rgba(44, 10, 18, 0.88)' : 'rgba(255, 253, 246, 0.88)';
-      const rx = 56, ry = 56, rw = w - 112, rh = h - 112;
-      labelCtx.beginPath();
-      labelCtx.roundRect(rx, ry, rw, rh, 14);
-      labelCtx.fill();
+      // Full-wrap warm charcoal band
+      ctx.fillStyle = '#242019';
+      ctx.fillRect(0, 0, w, h);
 
-      labelCtx.strokeStyle = isDarkBg ? 'rgba(217, 203, 166, 0.72)' : 'rgba(180, 118, 42, 0.45)';
-      labelCtx.lineWidth = 3;
-      labelCtx.stroke();
+      // Subtle vertical rib shading matching the fluted glass underneath
+      for (let x = 0; x < w; x += 8) {
+        ctx.fillStyle = (x / 8) % 2 === 0 ? 'rgba(255,255,255,0.020)' : 'rgba(0,0,0,0.045)';
+        ctx.fillRect(x, 0, 4, h);
+      }
 
-      // Delicate 5-petal Lotus Emblem (faithful to Morya Melts brand photo p2 & p6)
-      const cx = w / 2;
-      const ly = 132;
-      labelCtx.save();
-      labelCtx.strokeStyle = inkColor;
-      labelCtx.lineWidth = 4;
-      labelCtx.lineCap = 'round';
-      labelCtx.lineJoin = 'round';
-      labelCtx.beginPath();
-      labelCtx.moveTo(cx, ly - 32);
-      labelCtx.quadraticCurveTo(cx + 16, ly - 12, cx, ly + 8);
-      labelCtx.quadraticCurveTo(cx - 16, ly - 12, cx, ly - 32);
-      labelCtx.stroke();
-      [-1, 1].forEach((dir) => {
-        labelCtx.beginPath();
-        labelCtx.moveTo(cx, ly + 8);
-        labelCtx.quadraticCurveTo(cx + dir * 24, ly - 24, cx + dir * 32, ly - 16);
-        labelCtx.quadraticCurveTo(cx + dir * 26, ly + 6, cx, ly + 8);
-        labelCtx.stroke();
-        labelCtx.beginPath();
-        labelCtx.moveTo(cx, ly + 8);
-        labelCtx.quadraticCurveTo(cx + dir * 40, ly - 12, cx + dir * 48, ly - 2);
-        labelCtx.quadraticCurveTo(cx + dir * 34, ly + 14, cx, ly + 8);
-        labelCtx.stroke();
-      });
-      labelCtx.restore();
+      // Top & bottom gold trim bands with seamless 32px diamond border
+      ctx.fillStyle = '#c9a24d';
+      ctx.fillRect(0, 16, w, 3);
+      ctx.fillRect(0, 61, w, 3);
+      ctx.fillRect(0, 448, w, 3);
+      ctx.fillRect(0, 493, w, 3);
 
-      // Brand Wordmark
-      labelCtx.fillStyle = inkColor;
-      labelCtx.textAlign = 'center';
-      labelCtx.textBaseline = 'middle';
-      labelCtx.font = 'italic 500 72px Fraunces, Georgia, serif';
-      labelCtx.fillText('Morya Melts', cx, 224);
+      ctx.strokeStyle = '#c9a24d';
+      ctx.lineWidth = 2;
+      const dHalf = 5.5;
+      for (let x = 16; x < w; x += 32) {
+        for (const cy of [40, 472]) {
+          ctx.beginPath();
+          ctx.moveTo(x, cy - dHalf);
+          ctx.lineTo(x + dHalf, cy);
+          ctx.lineTo(x, cy + dHalf);
+          ctx.lineTo(x - dHalf, cy);
+          ctx.closePath();
+          ctx.stroke();
+        }
+      }
 
-      // Divider with Tiny Heart
-      labelCtx.strokeStyle = isDarkBg ? 'rgba(242, 233, 216, 0.72)' : 'rgba(22, 17, 11, 0.55)';
-      labelCtx.lineWidth = 2.5;
-      labelCtx.beginPath();
-      labelCtx.moveTo(cx - 165, 286);
-      labelCtx.lineTo(cx - 24, 286);
-      labelCtx.moveTo(cx + 24, 286);
-      labelCtx.lineTo(cx + 165, 286);
-      labelCtx.stroke();
+      // Front Sacred Amber design centred at x=512 (u=0.25 faces camera)
+      drawLotusMark(ctx, 512, 190, 1);
 
-      // Tiny Heart
-      labelCtx.beginPath();
-      const hy = 288;
-      labelCtx.moveTo(cx, hy + 8);
-      labelCtx.bezierCurveTo(cx - 14, hy - 4, cx - 10, hy - 14, cx, hy - 6);
-      labelCtx.bezierCurveTo(cx + 10, hy - 14, cx + 14, hy - 4, cx, hy + 8);
-      labelCtx.stroke();
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      const hasLetterSpacing = 'letterSpacing' in ctx;
+      if (hasLetterSpacing) ctx.letterSpacing = '10px';
+      ctx.font = '500 96px Fraunces, Georgia, serif';
+      ctx.fillStyle = '#dcb96a';
+      ctx.fillText('MORYA MELTS', 512, 272);
 
-      // Variant / Tagline
-      labelCtx.font = '700 32px Archivo, sans-serif';
-      labelCtx.fillStyle = isDarkBg ? '#e8d9b5' : '#6b5b3e';
-      labelCtx.fillText(variantName.toUpperCase(), cx, 354);
+      if (hasLetterSpacing) ctx.letterSpacing = '9px';
+      ctx.font = '600 30px Archivo, sans-serif';
+      ctx.fillStyle = '#c8ab6d';
+      ctx.fillText('HAND-POURED BOTANICAL WAX', 512, 326);
+
+      ctx.strokeStyle = '#c9a24d';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(402, 366);
+      ctx.lineTo(494, 366);
+      ctx.moveTo(530, 366);
+      ctx.lineTo(622, 366);
+      ctx.stroke();
+      ctx.fillStyle = '#c9a24d';
+      ctx.beginPath();
+      ctx.arc(512, 366, 4, 0, Math.PI * 2);
+      ctx.fill();
+
+      if (hasLetterSpacing) ctx.letterSpacing = '6px';
+      ctx.font = '600 34px Archivo, sans-serif';
+      ctx.fillStyle = '#dcb96a';
+      ctx.fillText('No. 01 — SACRED AMBER', 512, 410);
+      if (hasLetterSpacing) ctx.letterSpacing = '0px';
+
+      // Back seal centred at x=1536 (u=0.75 faces away at rest)
+      drawLotusMark(ctx, 1536, 215, 0.55);
+      ctx.font = '500 46px Fraunces, Georgia, serif';
+      ctx.fillStyle = '#dcb96a';
+      ctx.fillText('MORYA MELTS', 1536, 268);
+      ctx.font = '600 24px Archivo, sans-serif';
+      ctx.fillStyle = '#c8ab6d';
+      ctx.fillText('HAND-POURED · No. 01', 1536, 312);
 
       if (labelTexture) labelTexture.needsUpdate = true;
     }
@@ -1719,9 +1734,6 @@
       if (!THREE) return;
       targetWaxColor.set(state.waxHex);
       targetRimColor.set(state.rimHex);
-      if (labelCtx) {
-        drawJarLabel(state.labelText, state.labelInk, state.labelDark);
-      }
       if (reducedMotion && glReady) {
         currentWaxColor.copy(targetWaxColor);
         currentRimColor.copy(targetRimColor);
@@ -1814,7 +1826,7 @@
       candleGroup = new THREE.Group();
       scene.add(candleGroup);
 
-      // 1. Thick Crystal-Bottom Glass Jar (LatheGeometry with smooth rounded lip per GLASS-STANDARD)
+      // 1. Fluted Amber-Tinted Glass Jar (LatheGeometry with vertical flutes per GLASS-STANDARD)
       const jarProfile = [
         new THREE.Vector2(0.0, -0.64),
         new THREE.Vector2(0.42, -0.64),
@@ -1829,8 +1841,22 @@
         new THREE.Vector2(0.0, -0.49)
       ];
       const glassGeo = new THREE.LatheGeometry(jarProfile, 36);
+      const gPos = glassGeo.attributes.position;
+      for (let i = 0; i < gPos.count; i++) {
+        const gx = gPos.getX(i), gy = gPos.getY(i), gz = gPos.getZ(i);
+        const gr = Math.hypot(gx, gz);
+        if (gr < 1e-4) continue;
+        const gth = Math.atan2(gx, gz);
+        let amp = 0.006;
+        amp += 0.022 * smoothstep(0.30, 0.46, gy);        // strong flutes in the rim band
+        amp += 0.010 * (1 - smoothstep(-0.46, -0.30, gy)); // flutes through the thick base
+        const gf = 1 + amp * Math.cos(gth * 44);
+        gPos.setX(i, gx * gf);
+        gPos.setZ(i, gz * gf);
+      }
+      glassGeo.computeVertexNormals();
       const glassMat = new THREE.MeshPhysicalMaterial({
-        color: '#ebe4d6',
+        color: '#e9d6ae',
         roughness: 0.05,
         metalness: 0.02,
         clearcoat: 1.0,
@@ -1839,7 +1865,7 @@
         reflectivity: 1.0,
         envMapIntensity: 1.85,
         transparent: true,
-        opacity: 0.30,
+        opacity: 0.34,
         depthWrite: false
       });
       const glassMesh = new THREE.Mesh(glassGeo, glassMat);
@@ -1848,7 +1874,7 @@
       // Thick Heavy Glass Base Disc with warm thickness shading (GLASS-STANDARD)
       const baseGeo = new THREE.CylinderGeometry(0.468, 0.432, 0.145, 32);
       const baseMat = new THREE.MeshStandardMaterial({
-        color: '#9c8669',
+        color: '#a8895a',
         roughness: 0.12,
         metalness: 0.14,
         envMapIntensity: 1.6,
@@ -1863,7 +1889,7 @@
       // Top Curved Specular Glass Rim Ring
       const rimGeo = new THREE.TorusGeometry(0.525, 0.017, 10, 36);
       const rimMat = new THREE.MeshStandardMaterial({
-        color: '#dcd3c2',
+        color: '#e3cf9f',
         roughness: 0.08,
         metalness: 0.18,
         envMapIntensity: 2.1,
@@ -1896,73 +1922,40 @@
       candleGroup.add(waxMesh);
 
       // Subtle glossy wax melt pool disc around the wick
-      const poolGeo = new THREE.CircleGeometry(0.36, 32);
+      const poolGeo = new THREE.CircleGeometry(0.30, 32);
       const poolMat = new THREE.MeshStandardMaterial({
-        color: '#fff6de',
-        roughness: 0.14,
+        color: '#f3d9a0',
+        roughness: 0.08,
         metalness: 0.06,
         transparent: true,
-        opacity: 0.24
+        opacity: 0.5
       });
       const poolMesh = new THREE.Mesh(poolGeo, poolMat);
       poolMesh.rotation.x = -Math.PI / 2;
-      poolMesh.position.y = 0.362;
+      poolMesh.position.y = 0.360;
       candleGroup.add(poolMesh);
 
-      // 3. Canvas-Drawn Jar Label (Front curved patch + minimal back seal)
+      // 3. Canvas-Drawn Jar Label (Fixed full-wrap Sacred Amber charcoal & gold band)
       labelCanvas = document.createElement('canvas');
-      labelCanvas.width = 1024;
+      labelCanvas.width = 2048;
       labelCanvas.height = 512;
       labelCtx = labelCanvas.getContext('2d');
       labelTexture = new THREE.CanvasTexture(labelCanvas);
       labelTexture.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
       labelTexture.colorSpace = THREE.SRGBColorSpace;
-      drawJarLabel(STATES[0].labelText, STATES[0].labelInk, STATES[0].labelDark);
+      drawJarLabel();
 
-      const labelGeo = new THREE.CylinderGeometry(0.515, 0.493, 0.48, 42, 1, true, -Math.PI * 0.34, Math.PI * 0.68);
+      const labelGeo = new THREE.CylinderGeometry(0.540, 0.503, 0.78, 64, 1, true, -Math.PI / 2, Math.PI * 2);
       labelFrontMat = new THREE.MeshStandardMaterial({
         map: labelTexture,
-        transparent: true,
-        roughness: 0.34,
-        metalness: 0.02,
-        depthWrite: false
+        transparent: false,
+        roughness: 0.42,
+        metalness: 0.05,
+        depthWrite: true
       });
       const labelMesh = new THREE.Mesh(labelGeo, labelFrontMat);
-      labelMesh.position.y = -0.05;
+      labelMesh.position.y = -0.04;
       candleGroup.add(labelMesh);
-
-      // Back subtle small-batch monogram so full 360° scroll rotation looks detailed all around
-      const backCanvas = document.createElement('canvas');
-      backCanvas.width = 512;
-      backCanvas.height = 256;
-      const bCtx = backCanvas.getContext('2d');
-      bCtx.fillStyle = 'rgba(255, 253, 246, 0.28)';
-      bCtx.beginPath();
-      bCtx.roundRect(70, 52, 372, 152, 16);
-      bCtx.fill();
-      bCtx.strokeStyle = 'rgba(22, 17, 11, 0.22)';
-      bCtx.lineWidth = 2;
-      bCtx.stroke();
-      bCtx.fillStyle = '#16110b';
-      bCtx.textAlign = 'center';
-      bCtx.font = 'italic 400 34px Fraunces, Georgia, serif';
-      bCtx.fillText('Morya Melts', 256, 116);
-      bCtx.font = '600 18px Archivo, sans-serif';
-      bCtx.fillStyle = '#6b5b3e';
-      bCtx.fillText('BY KAJAL · HANDMADE', 256, 158);
-      const backTex = new THREE.CanvasTexture(backCanvas);
-      backTex.colorSpace = THREE.SRGBColorSpace;
-
-      const backLabelGeo = new THREE.CylinderGeometry(0.514, 0.492, 0.24, 28, 1, true, Math.PI - Math.PI * 0.22, Math.PI * 0.44);
-      labelBackMat = new THREE.MeshStandardMaterial({
-        map: backTex,
-        transparent: true,
-        roughness: 0.4,
-        depthWrite: false
-      });
-      const backLabelMesh = new THREE.Mesh(backLabelGeo, labelBackMat);
-      backLabelMesh.position.y = -0.08;
-      candleGroup.add(backLabelMesh);
 
       // 4. Braided Cotton Wick + Glowing Ember Tip
       const wickCurve = new THREE.CatmullRomCurve3([
@@ -2076,8 +2069,7 @@
       // Redraw jar label once Fraunces & Archivo finish loading
       if (document.fonts && document.fonts.ready) {
         document.fonts.ready.then(() => {
-          const st = STATES[activeStateIdx];
-          drawJarLabel(st.labelText, st.labelInk, st.labelDark);
+          drawJarLabel();
           if (reducedMotion) renderer.render(scene, camera);
         });
       }
